@@ -1,0 +1,53 @@
+What are controllers used for?
+  A controller handles incoming HTTP requests and returns HTTP responses. In a Web API, it commonly:
+
+  Receives a request for a particular route and HTTP method.
+  Reads and validates the incoming data.
+  Calls application or business logic (often through injected services).
+  Returns a result with an appropriate HTTP status code and, usually, data.
+
+  Controllers are best kept focused on handling HTTP concerns; substantial business logic generally belongs in services or other application-layer classes.
+
+
+Below is an example of the OrdersAPI Controller
+
+  using Microsoft.AspNetCore.Mvc;
+
+  namespace OrdersAPI.Controllers
+  {
+      [Route("api/[controller]")]
+      [ApiController]
+      public class OrdersController : ControllerBase
+      {
+          [HttpGet]
+          public IActionResult GetOrders()
+          {
+              var orders = new List<Object>
+              {
+                  new {id = 1, TotalAmount = 500},
+                  new {Id = 2, TotalAmount = 300}
+              };
+              return Ok(orders);
+          }
+      }
+  }
+
+  OrdersController is a controller class. By convention, the Controller suffix helps ASP.NET Core identify its name for routing.
+
+  public class OrdersController : ControllerBase
+    ControllerBase provides API-oriented features, including helpers such as Ok(...), NotFound(...), and BadRequest(...). It’s commonly used for Web API controllers because it does not include support for rendering MVC views. The MVC Controller class includes ControllerBase functionality plus view-related features.
+
+
+
+  [Route("api/[controller]")]
+   Sets the controller’s route template. [controller] is a token that ASP.NET Core replaces with the controller name without the Controller suffix. Here, OrdersController becomes Orders, so the route is: api/orders
+
+  [ApiController]
+   Enables API-specific conventions, including automatic HTTP 400 responses for invalid model state, inference of parameter binding sources in common cases, and a requirement to use attribute routing. 
+
+   The action’s [HttpGet] says it handles GET requests. Since it has no additional route template, the complete endpoint is: GET /api/orders
+
+   
+
+
+

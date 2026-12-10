@@ -1,0 +1,46 @@
+ASP.NET Web API Core - Endpoints (Actions Methods)
+  A public method inside that controller that handles an incoming request and returns a response 
+
+  using Microsoft.AspNetCore.Mvc;
+
+  namespace OrdersAPI.Controllers
+  {
+      [Route("api/[controller]")]
+      [ApiController]
+      public class OrdersController : ControllerBase
+      {
+          [HttpGet]
+          public IActionResult GetOrders()
+          {
+              var orders = new List<Object>
+              {
+                  new {Id = 1, TotalAmount = 500},
+                  new {Id = 2, TotalAmount = 300}
+              };
+              return Ok(orders);
+          }
+      }
+  }
+
+  public IActionResult GetOrders()
+
+    IActionResult lets the action return different kinds of HTTP results. Ok(orders) returns 200 OK with the orders as the response body.
+
+    The action’s [HttpGet] says it handles GET requests. Since it has no additional route template, the complete endpoint is: GET /api/orders
+
+
+    HTTP Verb Attribute 
+     A C# attributes attached to an action method. It acts as a routing rule, telling ASP.NET Core which specific HTTP request method (verb) triggers that action
+
+    Please Mr Fusion explain the below HTTP verb attributes
+    
+    [HttpGet]
+    
+    [HttpPost]
+
+    [HttpPut]
+
+    [HttpDelete]
+
+
+   

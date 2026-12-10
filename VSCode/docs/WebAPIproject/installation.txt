@@ -1,0 +1,19 @@
+ASP.NET Web API installation with VS Code
+
+In the desired folder:
+Create a new .NET Web API project
+$ dotnet new webapi -n ProjectName
+
+Create a new solution file (which should be located right next to the newly created project folder, not inside it.)
+$ dotnet new sln --name OrdersAPI --format slnx
+
+Register the prject and Add it to the solution
+$ dotnet sln OrdersAPI.slnx add .\OrdersAPI\OrdersAPI.csproj
+
+Verify your project by running: 
+$ dotnet sln OrdersAPI.slnx list
+$ dotnet build OrdersAPI.slnx
+
+Run the project
+$ dotnet run
+
