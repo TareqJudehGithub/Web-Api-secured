@@ -19,11 +19,17 @@ namespace OrdersAPI.Controllers
         [HttpPost]
         public IActionResult CreateOrder([FromBody] CreateOrderRequest request)
         {
+            if (request is null || request.Items is null || request.Items.Any() == false)
+            {
+                return BadRequest("Invalid Order");
+            }
+
             var order = new
             {
                 Id = _orders.Count() + 1,
                 Items = request.Items
             };
+
             _orders.Add(order);
 
             return Ok(request);

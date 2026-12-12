@@ -33,3 +33,4 @@ E:\WebDev\WebApI\VSCode\OrdersAPI\obj\Debug\net10.0\refint\OrdersAPI.dll
 E:\WebDev\WebApI\VSCode\OrdersAPI\obj\Debug\net10.0\OrdersAPI.pdb
 E:\WebDev\WebApI\VSCode\OrdersAPI\obj\Debug\net10.0\OrdersAPI.genruntimeconfig.cache
 E:\WebDev\WebApI\VSCode\OrdersAPI\obj\Debug\net10.0\ref\OrdersAPI.dll
+E:\WebDev\WebApI\VSCode\OrdersAPI\obj\Debug\net10.0\OrdersAPI.sourcelink.json
