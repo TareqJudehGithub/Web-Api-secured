@@ -49,17 +49,21 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
-            "Swashbuckle.AspNetCore.Swagger": {
+            "FluentValidation": {
               "target": "Package",
-              "version": "[11.0.1, )"
+              "version": "[12.2.0, )"
             },
-            "Swashbuckle.AspNetCore.SwaggerGen": {
+            "FluentValidation.DependencyInjectionExtensions": {
               "target": "Package",
-              "version": "[11.0.1, )"
+              "version": "[12.2.0, )"
             },
-            "Swashbuckle.AspNetCore.SwaggerUI": {
+            "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
-              "version": "[11.0.1, )"
+              "version": "[10.0.16, )"
+            },
+            "Scalar.AspNetCore": {
+              "target": "Package",
+              "version": "[3.5.1, )"
             }
           },
           "imports": [
