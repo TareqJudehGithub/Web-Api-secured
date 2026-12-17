@@ -1,0 +1,31 @@
+Minimal APIs Response Type Returned 
+
+In Minimal APIs, the response type returned by an endpoint can vary depending on the logic within the handler. You can return different types of responses such as `Results.Ok()`, `Results.NotFound()`, `Results.BadRequest()`, etc.
+
+Example:
+
+  ```csharp
+  app.MapGet("/api/resources/{id}", (int id) =>
+  {
+      var resource = GetResourceById(id);
+      return resource is not null ? Results.Ok(resource) : Results.NotFound(new { error = "Resource not found" });
+  });
+  ```
+
+Produces() method
+
+The `Produces()` method is used to specify the type of response an endpoint can return. This helps with API documentation and tooling, such as Swagger, to understand the possible response types.
+
+Producers are exclusive to Minimal APIs and are not used in traditional controller-based APIs. They provide a way to explicitly declare the response types and status codes that an endpoint can return, which is particularly useful for generating accurate API documentation and improving client understanding of the API's behavior.
+
+Example:
+
+  ```csharp
+  app.MapGet("/api/resources/{id}", (int id) =>
+  {
+      var resource = GetResourceById(id);
+      return resource is not null ? Results.Ok(resource) : Results.NotFound(new { error = "Resource not found" });
+  })
+  .Produces<Resource>(StatusCodes.Status200OK)
+  .Produces(StatusCodes.Status404NotFound);
+  ```

@@ -1,0 +1,25 @@
+Middleware Order
+================
+
+The CORS middleware should be placed after HTTPS redirection and before
+authorization and controller endpoints:
+
+  app.UseHttpsRedirection();
+  app.UseCors("AllowReactApp");
+  app.UseAuthorization();
+
+  app.UseMiddleware<RequestLoggingMiddleware>();
+  app.MapControllers();
+
+The important rule is that UseCors runs before components that require the CORS
+headers or may stop request processing, and before the endpoints execute.
+
+If explicit UseRouting is present, the order should be:
+
+  app.UseRouting();
+  app.UseCors("AllowReactApp");
+  app.UseAuthorization();
+  app.MapControllers();
+
+This project uses minimal hosting without an explicit UseRouting call.
+ASP.NET Core adds routing automatically around the pipeline where needed.

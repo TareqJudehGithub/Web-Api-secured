@@ -1,0 +1,28 @@
+Why Is CORS Important?
+======================
+
+Browsers enforce a security rule called the Same-Origin Policy. This rule
+prevents JavaScript running on one origin from freely reading data from another
+origin.
+
+For example:
+
+  React application: http://localhost:5173
+  ASP.NET Core API:  https://localhost:7171
+
+Because the ports are different, this is a cross-origin request. The browser
+will block the frontend from reading the API response unless the API sends the
+appropriate CORS response headers.
+
+CORS is important because it:
+
+  - Protects users from malicious websites reading responses from other sites.
+  - Allows a backend to explicitly permit trusted frontend applications.
+  - Controls which origins can call the API from a browser.
+  - Controls which HTTP methods and request headers are allowed.
+  - Supports browser-based frontend applications that are hosted separately
+    from the backend.
+
+CORS is enforced by browsers. It is not an authentication or authorization
+mechanism and it does not prevent clients such as Postman, curl, mobile
+applications, or server-side applications from sending requests.

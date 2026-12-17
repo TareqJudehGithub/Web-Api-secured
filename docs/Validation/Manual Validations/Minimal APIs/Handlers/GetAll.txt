@@ -1,0 +1,12 @@
+private static async Task<Ok<List<Category>>> GetAll()
+  {
+    var categories = _categories;
+    return TypedResults.Ok(categories);
+  }
+
+Explaination:
+The GetAll method retrieves all categories from the _categories collection and returns them wrapped in an Ok result. The return type is Ok<List<Category>>, indicating a successful response containing a list of Category objects.
+
+OK<List<Category>> represents a successful HTTP response containing a list of Category objects.
+
+ return TypedResults.Ok(categories); // Returns an HTTP 200 OK response with the list of categories

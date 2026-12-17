@@ -1,0 +1,40 @@
+Type-safe responses in Minimal APIs
+
+Minimal APIs provide type-safe responses using the `TypedResults` class. This allows you to return specific response types with the correct HTTP status codes, improving both readability and maintainability of your API endpoints.
+
+Example:
+
+ private static async Task<Ok<List<Category>>> GetAll()
+ {
+     var categories = await GetCategoriesAsync();
+     return TypedResults.Ok(categories);
+ }
+
+ Explaination:
+ Ok<List<Category>> indicates that the response will be an HTTP 200 OK status with a payload of type List<Category>. 
+
+ The TypedResults.Ok method is used to create this response, ensuring type safety and correct status code 200.
+
+List<Category> is the type of the payload that will be returned in the HTTP 200 OK response. This ensures that the client knows exactly what type of data to expect when the request is successful.
+
+
+Now let's see this example with GetById
+
+ private static async Task<Results<Ok<Category>, NotFound>> GetById(int id)
+  {
+    var category = _categories.FirstOrDefault(q => q.Id == id);
+    if (category == null)
+    {
+      return TypedResults.NotFound();
+    }
+    return TypedResults.Ok(category);
+  }
+
+Explaination:
+Results<Ok<Category>, NotFound> indicates that the response can either be an HTTP 200 OK with a payload of type Category or an HTTP 404 Not Found.
+
+The TypedResults.Ok method is used to create the 200 OK response, while TypedResults.NotFound is used to create the 404 Not Found response.
+
+Category is the type of the payload that will be returned in the HTTP 200 OK response, ensuring type safety and clear expectations for the client.
+
+We could either use Type-safe responses or Producers to define the possible responses for our Minimal API endpoints. Producers provide a way to explicitly declare the response types and status codes, which is particularly useful for API documentation and tooling like Swagger.

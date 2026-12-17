@@ -1,0 +1,104 @@
+launchSettings.json 
+
+{
+	"$schema": "https://json.schemastore.org/launchsettings.json",
+	"profiles": {
+		"https": {
+			"commandName": "Project",
+			"dotnetRunMessages": true,
+			"launchBrowser": false,
+			"applicationUrl": "https://localhost:7253;http://localhost:5071",
+			"environmentVariables": {
+				"ASPNETCORE_ENVIRONMENT": "Development"
+			}
+		},
+		"http": {
+			"commandName": "Project",
+			"dotnetRunMessages": true,
+			"launchBrowser": false,
+			"applicationUrl": "http://localhost:5071",
+			"environmentVariables": {
+				"ASPNETCORE_ENVIRONMENT": "Development"
+			}
+		}
+	}
+}
+
+1. What is launchSettings.json?
+
+This file defines settings used by development tools when they launch the
+application locally. It is located in the project's Properties folder. It
+contains named launch profiles, so you can choose different settings when
+starting the same API.
+
+The file is intended for local development. It is not published with the app
+and does not configure a deployed server. Configure the environment and
+listening addresses separately in the deployment environment.
+
+2. What does each setting mean?
+
+  "$schema"
+    Points editors to the JSON schema for this file. Editors can use it for
+    validation, suggestions, and descriptions while you edit the file.
+
+  "profiles"
+    Contains named sets of launch settings. This project has an "https"
+    profile and an "http" profile. Their names help you select them; the
+    settings inside each profile determine how the application is launched.
+
+  "commandName": "Project"
+    Tells the launch tool to run this project using the selected profile's
+    settings.
+
+  "dotnetRunMessages": true
+    Enables additional messages from dotnet run during startup, such as a
+    message that the project is being built.
+
+  "launchBrowser": false
+    Prevents the launch tool from automatically opening a browser. You can
+    still open the API or Swagger UI manually. Setting this to true allows a
+    supported launch tool to open a browser when the app starts.
+  
+  "launchUrl": "scalar/v1",
+    Launches automatically in a new browser page url https://localhost:7253/scalar/v1 when our application starts.
+
+  "applicationUrl"
+    Specifies the local addresses the application should listen on when
+    launched with that profile. Multiple addresses are separated by a
+    semicolon. In this example, the https profile uses
+    https://localhost:7253 and http://localhost:5071; the http profile uses
+    only http://localhost:5071. localhost refers to your own machine, and
+    the numbers are the ports. Ports may differ in other projects.
+
+  "environmentVariables"
+    Sets environment variables for the launched application process.
+    ASPNETCORE_ENVIRONMENT is set to Development in both profiles.
+    In Program.cs, app.Environment.IsDevelopment() checks this environment;
+    for example, the current project enables Swagger and Swagger UI inside
+    that check.
+
+3. How do I choose a profile?
+
+From the folder containing OrdersAPI.csproj, run one of these commands:
+
+  dotnet run --launch-profile https
+  dotnet run --launch-profile http
+
+The selected profile supplies its settings for that run. You can also choose
+a profile in a development tool that supports launch profiles. To run without
+applying a launch profile, use dotnet run --no-launch-profile; the app then
+uses configuration from other sources and defaults.
+
+The project's Program.cs enables HTTPS redirection. When using the http
+profile, an HTTP request may be redirected to HTTPS if an HTTPS port can be
+determined; make sure an HTTPS listener is available if a redirect is used.
+The https profile provides an HTTPS listener and normally uses the ASP.NET
+Core development certificate for local HTTPS.
+
+4. Important notes
+
+Changing the file does not change an application that is already running.
+Stop and restart it with the desired profile to apply the new settings.
+Profile environment variables apply to that launch and can override values
+inherited from your shell. Do not store passwords, API keys, or other secrets
+in this file, since it can be committed to source control.

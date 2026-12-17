@@ -1,0 +1,18 @@
+What Is JSON?
+=============
+
+JSON stands for JavaScript Object Notation.
+
+It is a lightweight text format used to store and exchange data. Web APIs
+commonly send JSON between a server and clients such as web applications,
+mobile applications, and other services.
+
+Example:
+
+  {
+    "name": "Tareq",
+    "isActive": true
+  }
+
+Although JSON originated with JavaScript, it is language-independent and is
+supported by ASP.NET Core and many other platforms.

@@ -1,0 +1,166 @@
+What is MapCategoryEndpoints?
+MapCategoryEndpoints is a custom extension method that registers all category-related Minimal API endpoints.
+
+Its signature is:
+public static void MapCategoryEndpoints(
+    this IEndpointRouteBuilder app)
+
+It is an extension method because the first parameter begins with this. It can therefore be called as:
+  app.MapCategoryEndpoints();
+
+This is done in Program.cs.
+
+Conceptually, this is equivalent to:
+  CategoriesEndpoints.MapCategoryEndpoints(app);
+
+MapCategoryEndpoints is not a special ASP.NET Core method. It is an application-defined method used to organize endpoint registrations.
+
+IEndpointRouteBuilder
+It represents an object that can have HTTP endpoints registered with it. The ASP.NET Core application implements this interface, which is why app can be passed to MapCategoryEndpoints.
+
+The interface has three main responsibilities:
+  Provides access to the application services through ServiceProvider.
+  Stores endpoint data sources through DataSources.
+  Creates application builders for building endpoint middleware pipelines.
+  Methods such as MapGet, MapPost, MapPut, and MapGroup are normally provided as extension methods for IEndpointRouteBuilder.
+
+For example:
+  IEndpointRouteBuilder app
+
+does not inherently contain a MapGet declaration. ASP.NET Core adds that functionality through extension methods.
+
+A simplified conceptual view is:
+  public interface IEndpointRouteBuilder
+  {
+      IApplicationBuilder CreateApplicationBuilder();
+      IServiceProvider ServiceProvider { get; }
+      ICollection<EndpointDataSource> DataSources { get; }
+  }
+
+Using IEndpointRouteBuilder is more flexible than accepting only WebApplication, because endpoint registration can also be performed against other compatible builders, including route groups.
+
+What the method does
+  1. Creates a route group
+    var group = app
+        .MapGroup("/api/categories")
+        .WithTags("Categories");
+
+MapGroup 
+Creates a common route prefix: 
+  /api/categories
+
+WithTags("Categories")
+ Attaches OpenAPI metadata. Documentation tools such as Scalar or Swagger can use this tag to organize the endpoints under a Categories section.
+
+The following: group.MapGet("/", GetAll);
+therefore registers: GET /api/categories/
+
+
+2. Registers the CRUD endpoints
+The method registers these routes:
+
+HTTP method	Route	                    Handler	        Purpose
+GET	        /api/categories/	        GetAll	        ReturnsAllCategories
+GET	        /api/categories/{id:int}	GetById	        Returns one category
+POST	      /api/categories/	        CreateCategory	Creates a category
+PUT	        /api/categories/{id:int}	UpdateCategory	Updates a category
+DELETE	    /api/categories/{id:int}	RemoveCategory	Deletes a category
+
+
+The {id:int} syntax means that the route value:
+  Is named id.
+  Must be convertible to an integer.
+  For example, this route matches:
+    /api/categories/5
+
+  but not:
+    /api/categories/books
+
+
+3. Connects routes to handler methods
+The following registers a GET route:
+  group.MapGet("/{id:int}", GetById);
+
+GetById is the handler:
+  private static async Task<Results<Ok<Category>, ProblemHttpResult>>
+    GetById(int id)
+
+ASP.NET Core:
+  Receives an HTTP request.
+  Matches its URL to the registered route.
+  Extracts the id route value.
+  Converts it to an int.
+  Calls GetById(id).
+  Converts the returned IResult into an HTTP response.
+
+This is the Minimal API equivalent of a controller action, but without a controller class.
+
+4. Adds OpenAPI response metadata
+Calls such as:
+  .ProducesProblem(StatusCodes.Status404NotFound)
+
+document possible responses for OpenAPI tools.
+
+They do not create the response themselves. For example, this call only describes that the endpoint may return a 404 response:
+  .ProducesProblem(StatusCodes.Status404NotFound)
+
+The actual 404 response is created by:
+  return TypedResults.Problem(
+    title: "Not Found",
+    detail: $"Item with Id: {id} is not found",
+    statusCode: StatusCodes.Status404NotFound
+);
+
+Similarly, .WithName("GetCategoryById") gives the endpoint a name. That name is later used by:
+  TypedResults.CreatedAtRoute(
+    category,
+    "GetCategoryById",
+    new { id = category.Id });
+
+This produces a 201 Created response with a Location header pointing to the newly created category’s GET route.
+
+Startup registration versus request handling
+  It is important to distinguish these two operations.
+
+  During application startup
+    app.MapCategoryEndpoints();
+
+  This runs once during startup and adds the category routes to ASP.NET Core’s routing table. It does not handle an HTTP request at that point.
+
+  During an HTTP request
+    When a matching request arrives, ASP.NET Core executes one of the registered handlers:
+      GetAll
+      GetById
+      CreateCategory
+      UpdateCategory
+      RemoveCategory
+
+
+Why use this extension method?
+  Without MapCategoryEndpoints, all endpoint registrations would likely be placed directly in Program.cs:
+    app.MapGet("/api/categories", GetAll);
+    app.MapPost("/api/categories", CreateCategory);
+
+Moving them into MapCategoryEndpoints provides:
+
+  Better organization.
+  A smaller Program.cs.
+  One registration method per feature.
+  Reusable endpoint-registration logic.
+  Easier maintenance as the API grows.
+
+A typical feature-based structure is:
+  Endpoints/
+    CategoriesEndpoints.cs
+    BooksEndpoints.cs
+    MembersEndpoints.cs
+
+Each feature then exposes its own registration extension:
+  app.MapCategoryEndpoints();
+  app.MapBookEndpoints();
+  app.MapMemberEndpoints();
+
+
+Summary
+  MapCategoryEndpoints is an extension method for IEndpointRouteBuilder. It is called once during application startup to organize and register all category endpoints under the /api/categories route prefix. The IEndpointRouteBuilder abstraction allows ASP.NET Core endpoint-mapping extension methods to register route handlers without the category feature depending directly on WebApplication.
+

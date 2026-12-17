@@ -1,0 +1,17 @@
+HTTP verb attributes
+
+  HTTP verb attributes or action method selector attributes are placed on action methods (often simply called actions), which are public methods inside a Controller class.
+
+  [HttpGet]
+  Handles HTTP GET requests. Use it to retrieve a resource or a collection of resources, such as getting a product by ID or listing all products. GET requests should not change server data and are considered safe and idempotent. Data is usually identified with route or query parameters; request bodies are generally not used with GET.
+
+  [HttpPost]
+  Handles HTTP POST requests. Use it to submit data for processing, commonly to create a new resource. The submitted data is usually sent in the request body. Repeating a POST may create multiple resources or repeat an action, so POST is generally not idempotent.
+
+  [HttpPut]
+  Handles HTTP PUT requests. Use it to replace a resource at a specific URI, often identified by a route parameter such as an ID. PUT is intended to be idempotent: sending the same request repeatedly should leave the resource in the same state. Use PATCH when you want to update only selected fields.
+
+  [HttpDelete]
+  Handles HTTP DELETE requests. Use it to request removal of a resource, usually identified by its URI or ID. DELETE is intended to be a: repeating the request should leave the resource removed, though the response (for example, success or not found) may differ. The application determines whether removal is permanent or a soft delete.
+
+  

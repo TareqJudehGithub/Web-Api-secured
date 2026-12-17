@@ -1,0 +1,21 @@
+Running the Full Application
+============================
+
+Use two terminals:
+
+Terminal 1 - Start the API:
+
+  cd E:\WebDev\WebApI\VSCode\OrdersAPI
+  dotnet run
+
+Terminal 2 - Start React:
+
+  cd E:\WebDev\WebApI\OrdersUI
+  npm run dev
+
+Open the React URL in the browser and keep the API running while making
+requests.
+
+If the API uses an HTTPS development certificate, ensure that the ASP.NET Core
+development certificate is trusted. It may also be necessary to open the API
+URL once and accept the development certificate warning.

@@ -1,0 +1,82 @@
+FluentValidation v12.2.0
+
+FluentValidation is a popular .NET library for building strongly-typed validation rules for your models. It allows you to define validation logic in a fluent, readable manner, making it easier to maintain and test.
+
+Key Features:
+- Strongly-typed validation rules
+- Fluent interface for defining rules
+- Support for complex object graphs
+- Integration with ASP.NET Core and other .NET frameworks
+- Customizable error messages
+- Support for asynchronous validation
+- Extensible with custom validators
+
+Installing and setting up FluentValidation
+
+To install FluentValidation in your .NET project, you can use the NuGet Package Manager or the .NET CLI. Look for the package `FluentValidation.AspNetCore` by Jeremy Skinner.
+
+For example, using the .NET CLI:
+```
+dotnet add package FluentValidation v 12.2.0
+dotnet add package FluentValidation.DependencyInjectionExtensions
+```
+Please do note that v11 are not deprecated, but this guide focuses on v12.2.0.
+
+Next, in Program.cs you need to configure FluentValidation with the dependency injection container. Add the following lines:
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+// Add services to the Dependency Injection (DI) container.
+builder.Services.AddValidatorsFromAssemblyContaining<YourValidatorClass>();
+```
+
+After that, create a separate folder (validators) in your project to store all your validator classes. Each validator should inherit from `AbstractValidator<T>` where `T` is the type of the model you want to validate.
+
+For example:
+
+```csharp
+using FluentValidation;
+
+public class YourModelValidator : AbstractValidator<YourModel>
+{
+    public YourModelValidator()
+    {
+        RuleFor(x => x.PropertyName).NotEmpty().WithMessage("PropertyName is required.");
+        // Add more rules as needed
+    }
+}
+```
+
+Refer to file CreateOrderRequestValidator for an example of how to implement a validator for the `CreateOrderRequest` model.
+
+Finally, in the controller, you can inject the validator and use it to validate incoming requests. For example:
+
+```csharp
+using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/[controller]")]
+public class YourController : ControllerBase
+{
+    private readonly IValidator<YourModel> _validator;
+
+    public YourController(IValidator<YourModel> validator)
+    {
+        _validator = validator;
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] YourModel model)
+    {
+        var validationResult = await _validator.ValidateAsync(model);
+        if (!validationResult.IsValid)
+        {
+            return BadRequest(validationResult.Errors);
+        }
+
+        // Proceed with your logic
+        return Ok();
+    }
+}
+```

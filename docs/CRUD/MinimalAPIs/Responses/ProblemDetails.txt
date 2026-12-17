@@ -1,0 +1,34 @@
+Problem Details
+
+Problem Details is a standardized way to represent errors in HTTP APIs using the `application/problem+json` media type. It provides a consistent structure for error responses, making it easier for clients to understand and handle errors.
+
+Problem Details is an industry standard that describes exactly how APIs should communicate errors to their clients. 
+
+It defines a common format for error responses, including fields such as:
+  `title` "Bad Request",
+  `status`: 400,
+  `detail`: "Invalid request",
+  
+  which helps clients programmatically understand and handle errors consistently.
+
+Example:
+
+```csharp
+app.MapGet("/api/categories/{id}", (int id) =>
+{
+    var category = _categories.FirstOrDefault(q => q.Id == id);
+    if (category == null)
+    {
+        return Results.Problem(
+            detail: "Category not found",
+            statusCode: 404,
+            title: "Not Found"
+        );
+    }
+    return Results.Ok(category);
+});
+```
+
+What is ProblemHttpResult?
+
+`ProblemHttpResult` is a type in ASP.NET Core that represents an HTTP response containing Problem Details. It is used to return standardized error responses from Minimal APIs, ensuring that clients receive consistent and structured error information.

@@ -1,0 +1,28 @@
+What Data Can JSON Hold?
+========================
+
+JSON supports six value types:
+
+  1. String
+     "Hello"
+
+  2. Number
+     42 or 9.5
+
+  3. Boolean
+     true or false
+
+  4. Object
+     { "id": 1 }
+
+  5. Array
+     [1, 2, 3]
+
+  6. Null
+     null
+
+JSON does not have values for dates, functions, classes, undefined, comments,
+or trailing commas. For example, dates are usually represented as ISO 8601
+strings:
+
+  "2026-12-13T20:44:18Z"

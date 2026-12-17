@@ -1,0 +1,43 @@
+CORS Documentation
+==================
+
+This folder contains the CORS documentation split by topic.
+
+Contents
+--------
+
+  1. What Is CORS?
+     01-What-Is-CORS.txt
+
+  2. Why Is CORS Important?
+     02-Why-CORS-Is-Important.txt
+
+  3. Configuring CORS in Program.cs
+     03-Configuring-CORS-In-ProgramCS.txt
+
+  4. CORS Configuration in OrdersAPI
+     04-OrdersAPI-CORS-Configuration.txt
+
+  5. Middleware Order
+     05-Middleware-Order.txt
+
+  6. What Is a CORS Preflight Request?
+     06-CORS-Preflight-Requests.txt
+
+  7. Where Should the React Frontend Be Installed?
+     07-React-Project-Location.txt
+
+  8. Consuming the Orders API from React
+     08-Consuming-OrdersAPI-From-React.txt
+
+  9. Recommended API URL Configuration for React
+     09-React-API-URL-Configuration.txt
+
+  10. Running the Full Application
+      10-Running-The-Application.txt
+
+  11. Common CORS Problems and Solutions
+      11-Common-CORS-Problems.txt
+
+  12. Key Takeaways
+      12-Key-Takeaways.txt

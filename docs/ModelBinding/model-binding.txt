@@ -1,0 +1,18 @@
+Model Binding
+
+Model binding is a mechanism by which the framework automatically maps incoming HTTP request data to the parameters of your endpoint methods.
+
+Model Binding in Minimal APIs
+Model binding in Minimal APIs allows you to automatically map incoming HTTP request data to your endpoint/method parameters. This includes data from the route, query string, headers, cookies, and the request body.
+
+Example:
+
+```csharp
+app.MapGet("/api/resources/{id}", (int id, [FromQuery] string filter) =>
+{
+    var resource = GetResourceById(id);
+    return resource is not null ? Results.Ok(resource) : Results.NotFound(new { error = "Resource not found" });
+});
+
+
+```

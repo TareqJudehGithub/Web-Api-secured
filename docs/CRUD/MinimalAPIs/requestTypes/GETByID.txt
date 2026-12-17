@@ -1,0 +1,74 @@
+GET By ID
+
+This endpoint retrieves a single resource by its unique identifier (ID).
+
+Example:
+
+GET /api/resources/{id}
+
+Response:
+200 OK
+{
+  "id": 1,
+  "name": "Resource Name",
+  "description": "Resource Description"
+}
+404 Not Found
+{
+  "error": "Resource not found"
+}
+
+Router parameter binding
+
+In Minimal APIs, you can bind the route parameter directly to a method parameter. For example:
+
+  ```csharp
+  app.MapGet("/api/resources/{id}", (int id) =>
+  {
+      var resource = GetResourceById(id);
+      return resource is not null ? Results.Ok(resource) : Results.NotFound(new { error = "Resource not found" });
+  });
+  ```
+Route Constraints
+
+You can also apply route constraints to ensure the ID is of a specific type. For example, to enforce that the ID must be an integer:
+
+  ```csharp
+  app.MapGet("/api/resources/{id:int}", (int id) =>
+  {
+      var resource = GetResourceById(id);
+      return resource is not null ? Results.Ok(resource) : Results.NotFound(new { error = "Resource not found" });
+  });
+  ```
+
+ Route Constraints returns cleaner error messages when the route parameter does not match the expected type. For example, if a non-integer value is provided for the ID, the request will automatically result in a 404 Not Found response without hitting the handler.
+
+types of route constraints you can use include:
+- `int` for integers
+- `long` for long integers
+- `guid` for GUIDs
+- `bool` for boolean values
+- `datetime` for DateTime values
+- `decimal` for decimal values
+
+For example, to enforce that the ID must be a GUID:
+Can you please re-write the below example without using arrow functions? Here is the modified version:
+
+  ```csharp
+  app.MapGet("/api/resources/{id:guid}", delegate (Guid id)
+  {
+      var resource = GetResourceById(id);
+      return resource is not null ? Results.Ok(resource) : Results.NotFound(new { error = "Resource not found" });
+  });
+  ```
+
+
+  ```csharp
+  app.MapGet("/api/resources/{id:guid}", (Guid id) =>
+  {
+      var resource = GetResourceById(id);
+      return resource is not null ? Results.Ok(resource) : Results.NotFound(new { error = "Resource not found" });
+  });
+  ```
+
+  

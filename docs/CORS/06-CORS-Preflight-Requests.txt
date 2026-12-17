@@ -1,0 +1,26 @@
+What Is a CORS Preflight Request?
+=================================
+
+Some cross-origin requests cause the browser to send an OPTIONS request first.
+This is called a preflight request.
+
+The browser normally sends a preflight when the request:
+
+  - Uses PUT, PATCH, or DELETE.
+  - Sends a Content-Type other than a simple content type.
+  - Sends custom headers.
+  - Includes an Authorization header.
+
+A React POST request using JSON will usually trigger a preflight because it
+uses Content-Type: application/json.
+
+The browser asks the server:
+
+  "Is this origin allowed to send this method and these headers?"
+
+If the CORS policy allows the request, ASP.NET Core returns the necessary CORS
+headers and the browser sends the real request. The CORS middleware handles
+this OPTIONS exchange before the controller action is called.
+
+This flow is automatic from the frontend developer's perspective. React does
+not need to send the OPTIONS request manually.

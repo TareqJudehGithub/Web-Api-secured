@@ -1,0 +1,19 @@
+PUT
+
+The HTTP PUT method is used to update an existing resource on the server. In Minimal APIs, you can define a PUT endpoint to handle updates to resources, typically by specifying the resource ID in the route and accepting the updated data in the request body.
+
+Example:
+
+```csharp
+app.MapPut("/api/categories/{id}", (int id, Category updatedCategory) =>
+{
+    var category = _categories.FirstOrDefault(q => q.Id == id);
+    if (category == null)
+    {
+        return Results.NotFound();
+    }
+    category.Name = updatedCategory.Name;
+    return Results.Ok(category);
+});
+```
+

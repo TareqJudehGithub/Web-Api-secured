@@ -1,0 +1,76 @@
+Middlewares in Program.cs
+
+  Program.cs is the application entry point and startup configuration file for the Web API.
+
+  It performs three main tasks:
+
+  1. Creates the WebApplication builder.
+  2. Registers application services with dependency injection.
+  3. Builds the application and configures the HTTP request pipeline.
+
+    using OrdersAPI.Middleware;
+
+    var builder = WebApplication.CreateBuilder(args);
+
+  The using statement makes RequestLoggingMiddleware available in Program.cs.
+
+  WebApplication.CreateBuilder(args):
+    - Reads application configuration.
+    - Initializes the hosting environment.
+    - Creates the dependency injection container.
+    - Creates the WebApplicationBuilder used to configure services and the application.
+
+  builder.Services.AddControllers();  
+    Registers MVC controller support and related services.
+
+  builder.Services.AddEndpointsApiExplorer();
+   Registers metadata support for API endpoints.
+
+  builder.Services.AddSwaggerGen();
+    Registers Swagger/OpenAPI document generation services.
+
+  var app = builder.Build();
+  Builds the WebApplication and creates the HTTP request pipeline. Services can no longer be added after this point.
+
+  if (app.Environment.IsDevelopment())
+  {
+      app.UseSwagger();
+      app.UseSwaggerUI();
+  }
+    In the Development environment only:
+
+    - app.UseSwagger() serves the Swagger/OpenAPI JSON document.
+    - app.UseSwaggerUI() serves the Swagger browser interface.
+
+  app.UseHttpsRedirection();
+    Redirects HTTP requests to HTTPS when a HTTPS endpoint is available.
+
+  app.UseAuthorization();
+    Processes authorization policies and access rules for endpoints.
+
+  app.UseMiddleware<RequestLoggingMiddleware>();
+    Registers our custom middleware in the pipeline. It receives HttpContext and calls the next middleware.
+
+  app.MapControllers();
+    Maps controller actions to routes and endpoint handlers.
+
+  app.Run();
+    Starts the web server and begins accepting HTTP requests.
+
+  Middleware order in this example:
+
+  1. Swagger middleware is registered first.
+  2. HTTPS redirection middleware is registered next.
+  3. Authorization middleware is registered next.
+  4. RequestLoggingMiddleware is registered after authorization.
+  5. Controller endpoints are mapped last.
+
+  Registration order is important because changing it changes behavior.
+  For example, if RequestLoggingMiddleware is registered before UseHttpsRedirection:
+    - "Before Request" will run for an HTTP request.
+    - HTTPS redirection may stop or redirect the request.
+    - "After Request" will run when processing returns through the logging middleware.
+
+  In the current order, the request reaches UseAuthorization before RequestLoggingMiddleware. If authorization creates a response and short-circuits the pipeline, the custom middleware is not reached for that request.
+
+  MapControllers should normally remain after middleware that needs to inspect or transform requests and responses. MapControllers or other terminal endpoints execute the selected controller action and mark the effective end of this pipeline example.

@@ -1,0 +1,47 @@
+REST APIs Best Practices  
+
+1. Use Nouns for Resource URIs:
+   - Use nouns to represent resources, not verbs.
+   - Example: `/users` instead of `/getUsers`.
+
+2. Use HTTP Methods Correctly:
+   - GET for retrieving resources.
+   - POST for creating resources.
+   - PUT for updating resources.
+   - PATCH for partial updates.
+   - DELETE for removing resources.
+
+3. Use Proper Status Codes:
+   - 200 OK for successful GET, PUT, PATCH, DELETE.
+   - 201 Created for successful POST.
+   - 400 Bad Request for client errors.
+   - 404 Not Found when resource is not found.
+   - 500 Internal Server Error for server errors.
+
+4. Use Consistent Naming Conventions:
+   - Use plural nouns for resource names.
+   - Example: `/users` instead of `/user`.
+
+5. Version Your API:
+   - Include the version number in the URI.
+   - Example: `/v1/users`.
+
+6. Use Query Parameters for Filtering, Sorting, and Pagination:
+   - Use query parameters to filter, sort, and paginate resources.
+   - Example: `/users?sort=asc&limit=10&page=2`.
+
+7. Use Proper Error Handling:
+   - Provide meaningful error messages and status codes.
+   - Example: Return `404 Not Found` with a message when a resource is not found.
+
+8. Use Authentication and Authorization:
+   - Protect your API endpoints with proper authentication and authorization mechanisms.
+   - Example: Use OAuth 2.0 or JWT for securing your API.
+
+9. Use Rate Limiting:
+   - Implement rate limiting to prevent abuse and ensure fair usage of your API.
+   - Example: Limit clients to 100 requests per minute.
+
+10. Use Caching:
+   - Implement caching to improve performance and reduce server load.
+   - Example: Use HTTP headers like `Cache-Control` and `ETag` to manage caching.

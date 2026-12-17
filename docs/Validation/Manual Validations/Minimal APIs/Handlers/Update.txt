@@ -1,0 +1,54 @@
+private static async Task<Results<Ok<Category>, ProblemHttpResult>>
+  UpdateCategory(int id, Category updatedCategory)
+  {
+    if (string.IsNullOrWhiteSpace(updatedCategory.Name))
+    {
+      TypedResults.Problem(
+        title: "Bad Request",
+        detail: $"Item name cannot be empty.",
+        statusCode: StatusCodes.Status400BadRequest
+      );
+    }
+
+    var existingCategory = _categories.FirstOrDefault(q => q.Id == id);
+
+    if (existingCategory is null)
+    {
+      return TypedResults.Problem(
+         title: "Bad Request",
+         detail: $"A category with Id: {id} does not exist.",
+         statusCode: StatusCodes.Status400BadRequest
+       );
+    }
+
+    // Check for name duplication
+    if (_categories
+    .Any(category => category.Id != id && category.Name == updatedCategory.Name))
+    {
+      return TypedResults.Problem(
+        title: "Item name Conflict",
+        detail: $"Item name: {updatedCategory.Name} already exists.",
+        statusCode: StatusCodes.Status409Conflict
+      );
+    }
+
+    if (existingCategory is not null && id != existingCategory.Id)
+    {
+      return TypedResults.Problem(
+        title: "Not Found",
+        detail: $"Item with Id {id} was not found",
+        statusCode: StatusCodes.Status404NotFound
+      );
+    }
+
+    existingCategory!.Name = updatedCategory.Name;
+
+    return TypedResults.Ok(existingCategory);
+  }
+  Explanation:
+
+  The UpdateCategory method validates the provided updatedCategory object. It checks if the Name is null or whitespace, if the category with the specified Id exists, and if the Name already exists in the _categories collection. If any validation fails, it returns a ProblemHttpResult with the appropriate status code and message. If all validations pass, it updates the existing category's Name and returns an Ok result containing the updated category.
+
+  Results<Ok<Category>, ProblemHttpResult> represents a response that can either be a successful HTTP 200 OK response containing the updated Category object or a ProblemHttpResult indicating an error.
+
+  return TypedResults.Ok(existingCategory); // Returns an HTTP 200 OK response with the updated category

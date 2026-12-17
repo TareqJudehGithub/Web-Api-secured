@@ -1,0 +1,15 @@
+Web API
+API - Application Programming Interface
+
+1. What is Web API?
+A web API is mechanism available over a network where specific data can be queried.
+ A web API is essentially a handle, a structured control point that lets applications
+ communicate with each other over a network.
+ The structured control point is what we call an interface.
+Web API works over HTTP and HTTPS
+
+2. How or Why we need Web API?
+
+
+
+

@@ -1,0 +1,10 @@
+REST APIs
+
+What is REST APIS?
+ REST - Representational State Transfer
+ It is an architectural style for designing networked applications.
+ REST was described by Roy Fielding in his doctoral dissertation in 2000.
+Why it matters?
+Following it leads to APIs that are scalable, stateless, and easy to maintain.
+It ensures that the API is easy to understand and use, promoting consistency and interoperability across different systems.
+

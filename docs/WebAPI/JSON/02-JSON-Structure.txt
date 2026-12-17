@@ -1,0 +1,41 @@
+How Is JSON Structured?
+=======================
+
+JSON data uses objects and arrays.
+
+Object
+------
+
+An object contains key-value pairs inside braces. Keys must use double quotes,
+and each pair is separated by a comma.
+
+  {
+    "id": 1,
+    "name": "Keyboard"
+  }
+
+Array
+-----
+
+An array contains an ordered list of values inside square brackets.
+
+  [
+    "Apple",
+    "Banana",
+    "Orange"
+  ]
+
+Objects and arrays can be nested:
+
+  {
+    "orderId": 10,
+    "items": [
+      {
+        "productId": 1,
+        "quantity": 2
+      }
+    ]
+  }
+
+JSON uses double quotes for property names and text values. It does not allow
+comments or trailing commas.

@@ -1,0 +1,46 @@
+Common CORS Problems and Solutions
+==================================
+
+Problem:
+  The browser reports that "No 'Access-Control-Allow-Origin' header is present."
+
+Solution:
+  - Verify that app.UseCors(...) exists in Program.cs.
+  - Verify that the policy name passed to UseCors matches AddPolicy.
+  - Verify that CORS middleware runs before authorization and endpoints.
+  - Confirm that the API is running.
+
+Problem:
+  The configured React origin is not allowed.
+
+Solution:
+  Check the complete origin, including scheme and port. For example, these are
+  different origins:
+
+    http://localhost:5173
+    https://localhost:5173
+    http://localhost:3000
+
+Problem:
+  A POST request fails with an OPTIONS error.
+
+Solution:
+  The OPTIONS request is the browser's preflight check. Verify that the
+  frontend origin is allowed and that AllowAnyMethod and AllowAnyHeader are
+  configured, or explicitly allow the required method and headers.
+
+Problem:
+  The request works in Postman but fails in the browser.
+
+Solution:
+  Postman and similar tools are not governed by browser CORS rules. A working
+  request there confirms that the endpoint can be reached, but it does not
+  confirm that the browser CORS configuration is correct.
+
+Problem:
+  The application returns 401 or 403 after CORS is configured.
+
+Solution:
+  CORS does not authenticate or authorize a request. The frontend may still
+  need to send a valid token, cookie, or other credentials accepted by the
+  authorization configuration.

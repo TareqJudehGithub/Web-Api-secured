@@ -1,0 +1,79 @@
+CORS Configuration in OrdersAPI
+===============================
+
+The following code is currently used in this project's Program.cs:
+
+  builder.Services.AddCors(options =>
+      options.AddPolicy("AllowAll", policy =>
+          policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader())
+  );
+
+Line-by-line explanation:
+
+  builder.Services.AddCors(...)
+    Registers the ASP.NET Core CORS services with dependency injection.
+
+  options.AddPolicy("AllowAll", ...)
+    Creates a reusable policy named "AllowAll". The policy name is later passed
+    to UseCors.
+
+  policy
+    Represents the CORS policy being configured.
+
+  AllowAnyOrigin()
+    Allows browser requests from any origin by sending
+    Access-Control-Allow-Origin: * in CORS responses.
+
+  AllowAnyMethod()
+    Allows any HTTP method, including GET, POST, PUT, DELETE, PATCH, and
+    OPTIONS.
+
+  AllowAnyHeader()
+    Allows requests to send any request headers, such as Content-Type or custom
+    application headers.
+
+The registered policy becomes active when this middleware is added:
+
+  app.UseCors("AllowAll");
+
+UseCors reads the "AllowAll" policy and adds the required CORS response headers
+when a request is eligible.
+
+Security note:
+
+  "AllowAll" is convenient for learning and local development, but it is
+  usually too permissive for a production API. A production policy should use
+  WithOrigins to allow only the specific frontend origins that are trusted.
+
+Example for local React development:
+
+  builder.Services.AddCors(options =>
+  {
+      options.AddPolicy("AllowReactApp", policy =>
+      {
+          policy
+              .WithOrigins("http://localhost:5173")
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+      });
+  });
+
+Then activate it with:
+
+  app.UseCors("AllowReactApp");
+
+AllowAnyOrigin cannot be combined with AllowCredentials. If the frontend must
+send cookies or other browser-managed credentials, use explicit trusted origins
+with WithOrigins and configure AllowCredentials:
+
+  builder.Services.AddCors(options =>
+  {
+      options.AddPolicy("AllowReactApp", policy =>
+      {
+          policy
+              .WithOrigins("http://localhost:5173")
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
+      });
+  });

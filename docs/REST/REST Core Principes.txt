@@ -1,0 +1,11 @@
+REST Core Principes
+
+1. Client-Server Architecture: Separation of concerns between client and server.
+2. Statelessness: Each request from client to server must contain all the information needed to understand and process the request.
+3. Cacheability: Responses must define themselves as cacheable or not to improve performance.
+4. Uniform Interface: A consistent way to interact with resources, typically using standard HTTP methods.
+5. Layered System: The architecture can be composed of multiple layers, each with specific responsibilities.
+6. Code on Demand (optional): Servers can extend client functionality by transferring executable code.  
+
+RESTful API
+A RESTful API is an API that adheres to the principles of REST. It uses standard HTTP methods (GET, POST, PUT, DELETE) to perform operations on resources, which are identified by URLs. RESTful APIs are stateless, cacheable, and provide a uniform interface for interaction.

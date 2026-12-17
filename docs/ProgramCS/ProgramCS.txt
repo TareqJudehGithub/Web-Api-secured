@@ -1,0 +1,12 @@
+Understanding Program.cs
+
+First, the builder prepares the system, configuration, logging, DI,then services define what your API is capable of.
+No service means no feature, as simple as that. 
+Then builder.build is the boundary. You move from setup into a runnable application.
+After that, middleware defines how every request flows through your system.This is where behavior lives.
+Then map controller exposes your endpoints. Without it, your API exists, but it is invisible.
+And finally, run starts the system.
+
+Now you are live and handling real request.
+If you think this way,
+program.cs stops being boilerplate and becomes a blueprint.

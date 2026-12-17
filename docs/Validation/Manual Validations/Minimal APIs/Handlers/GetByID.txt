@@ -1,0 +1,21 @@
+private static async Task<Results<Ok<Category>, ProblemHttpResult>> GetById(int id)
+  {
+    var category = _categories.FirstOrDefault(q => q.Id == id);
+    if (category == null)
+    {
+      return TypedResults.Problem(
+      title: "Not Found",
+      detail: $"Item with Id: {id} is not found",
+      statusCode: StatusCodes.Status404NotFound
+      );
+    }
+    return TypedResults.Ok(category);
+  }
+
+  Explaination:
+
+  The GetById method retrieves a category from the _categories collection based on the provided id. If the category is found, it returns an Ok result containing the category. If the category is not found, it returns a ProblemHttpResult indicating a 404 Not Found error.
+
+  Results<Ok<Category>, ProblemHttpResult> represents a response that can either be a successful HTTP 200 OK response containing a Category object or a ProblemHttpResult indicating an error.
+
+  return TypedResults.Ok(category); // Returns an HTTP 200 OK response with the category if found

@@ -1,0 +1,47 @@
+Configuring CORS in Program.cs
+==============================
+
+Configuring CORS requires two steps:
+
+  1. Register a CORS policy as a service.
+  2. Add the CORS middleware to the request pipeline.
+
+Example:
+
+  var builder = WebApplication.CreateBuilder(args);
+
+  builder.Services.AddControllers();
+
+  builder.Services.AddCors(options =>
+  {
+      options.AddPolicy("AllowReactApp", policy =>
+      {
+          policy
+              .WithOrigins("http://localhost:5173")
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+      });
+  });
+
+  var app = builder.Build();
+
+  app.UseHttpsRedirection();
+
+  // CORS must run before authorization and endpoint execution.
+  app.UseCors("AllowReactApp");
+
+  app.UseAuthorization();
+  app.MapControllers();
+
+  app.Run();
+
+The origin in WithOrigins must contain the exact scheme, host, and port. Do not
+include a path at the end of it.
+
+Correct:
+
+  .WithOrigins("http://localhost:5173")
+
+Incorrect:
+
+  .WithOrigins("http://localhost:5173/")

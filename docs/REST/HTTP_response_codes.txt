@@ -1,0 +1,27 @@
+HTTP Response Codes
+HTTP response codes are standardized codes returned by the server to indicate the result of a client's request. They are grouped into five categories:
+
+1xx: Informational responses – The request was received, continuing process.
+
+2xx: Success – The request was successfully received, understood, and accepted.
+Examples:
+200 OK – The request was successful.
+201 Created – The request was successful and a new resource was created.
+204 No Content – The request was successful but there is no content to return.
+
+3xx: Redirection – Further action needs to be taken to complete the request.
+Examples:
+301 Moved Permanently – The requested resource has been moved to a new URL permanently.
+302 Found – The requested resource resides temporarily under a different URL.
+304 Not Modified – The requested resource has not been modified since the last request.
+
+4xx: Client errors – The request contains bad syntax or cannot be fulfilled.
+400 Bad Request – The server could not understand the request due to invalid syntax.
+401 Unauthorized – The client must authenticate itself to get the requested response.
+403 Forbidden – The client does not have access rights to the content.
+404 Not Found – The server can not find the requested resource.
+
+5xx: Server errors – The server failed to fulfill a valid request.
+500 Internal Server Error – The server has encountered a situation it doesn't know how to handle.
+502 Bad Gateway – The server, while acting as a gateway or proxy, received an invalid response from the upstream server.
+503 Service Unavailable – The server is not ready to handle the request.

@@ -1,0 +1,58 @@
+OpenAPI
+
+OpenAPI is a standard format for describing an API: its endpoints, the inputs
+they accept, and the responses they return. ASP.NET Core tools can generate an
+OpenAPI document from the API's endpoint information. Swagger is commonly
+used to generate and display that document.
+
+For this project, the OpenAPI JSON document is available at
+https://localhost:7253/swagger/v1/swagger.json. The interactive Swagger UI is
+available at https://localhost:7253/swagger. The HTTPS port can differ if the
+launch profile is changed.
+
+The document is generated from the endpoints and their metadata. After adding
+or changing endpoints, rebuild and run the application again, then refresh the
+document or Swagger UI to see the updated API description.
+
+1. How to install OpenAPI
+
+OpenAPI is the document format; in this project, Swashbuckle provides the
+packages that generate and serve the OpenAPI document and display it in a
+browser. Add the required Swashbuckle packages to the API project using NuGet
+or PackageReference. This project's OrdersAPI.csproj already references:
+
+  - Swashbuckle.AspNetCore.Swagger, which serves the generated document.
+  - Swashbuckle.AspNetCore.SwaggerGen, which discovers API descriptions and
+    generates the document.
+  - Swashbuckle.AspNetCore.SwaggerUI, which provides the interactive browser
+    interface.
+
+Restore the project after adding packages so they are available when the API
+is built and run.
+
+2. How to configure OpenAPI in Program.cs
+
+Register the services before calling builder.Build():
+
+  builder.Services.AddControllers();
+  builder.Services.AddEndpointsApiExplorer();
+  builder.Services.AddSwaggerGen();
+
+AddControllers enables controller discovery and contributes controller
+endpoints to API Explorer. AddEndpointsApiExplorer provides API descriptions
+for Minimal API endpoints. AddSwaggerGen registers Swashbuckle's generator,
+which uses the API descriptions and metadata to create the OpenAPI document.
+
+After building the app, add the Swagger middleware to the request pipeline:
+
+  if (app.Environment.IsDevelopment())
+  {
+      app.UseSwagger();
+      app.UseSwaggerUI();
+  }
+
+UseSwagger serves the JSON document, and UseSwaggerUI serves the interactive
+page that reads that document and lets you inspect and try the API operations.
+The development-environment check keeps these endpoints enabled only when the
+app runs in Development. With the default Swashbuckle routes, the document is
+at /swagger/v1/swagger.json and the UI is at /swagger.

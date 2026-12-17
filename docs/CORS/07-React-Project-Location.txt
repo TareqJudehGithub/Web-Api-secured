@@ -1,0 +1,43 @@
+Where Should the React Frontend Be Installed?
+=============================================
+
+A React project does not need to be placed inside the ASP.NET Core project.
+Keeping the frontend and backend as separate folders is usually clearer:
+
+  E:\WebDev\WebApI\
+  |-- VSCode\
+  |   |-- OrdersAPI\       -> ASP.NET Core backend
+  |   |-- OrdersAPI.slnx
+  |
+  |-- OrdersUI\            -> React frontend
+
+This structure treats them as two applications:
+
+  - OrdersAPI owns API endpoints and backend logic.
+  - OrdersUI owns pages, components, and browser-side behavior.
+
+They do not share one runtime process. Each application runs on its own
+development port. CORS connects them at the browser-security boundary.
+
+Another valid approach is to place both projects in one root folder:
+
+  E:\WebDev\WebApI\
+  |-- backend\
+  |-- frontend\
+
+The exact folder placement does not affect CORS. The browser cares about the
+final URL and port used to serve the frontend, not the React folder path.
+
+To create a React project with Vite from PowerShell:
+
+  cd E:\WebDev\WebApI
+  npm create vite@latest OrdersUI -- --template react
+  cd OrdersUI
+  npm install
+  npm run dev
+
+Vite commonly serves the application at:
+
+  http://localhost:5173
+
+If Vite selects a different port, add that exact origin to the CORS policy.

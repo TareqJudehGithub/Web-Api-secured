@@ -1,0 +1,19 @@
+Classes, interfaces, and DTOs
+Dependency injection
+ASP.NET Core minimal APIs or controllers
+Routing and HTTP methods
+Model binding and validation
+Entity Framework Core
+Swagger/OpenAPI
+Middleware and exception handling
+Authentication and authorization
+Async/await and CancellationToken
+
+
+One small next step: use record for API response models when appropriate:
+public record PlayerDto(
+    int Id,
+    string Name,
+    string Position,
+    int OverallRating
+    );

@@ -1,0 +1,15 @@
+Key Takeaways
+=============
+
+  - CORS is a browser security mechanism.
+  - It is required when the frontend and backend use different origins.
+  - A CORS policy must be registered with AddCors.
+  - The policy must be activated with UseCors.
+  - UseCors should run before authorization and endpoint execution.
+  - AllowAnyOrigin, AllowAnyMethod, and AllowAnyHeader are convenient for
+    development but are too broad for most production scenarios.
+  - Production applications should explicitly allow trusted frontend origins.
+  - React and ASP.NET Core can live in separate sibling folders and run on
+    separate ports.
+  - The React frontend calls the backend URL with fetch or an HTTP client
+    library while the CORS policy permits the browser request.

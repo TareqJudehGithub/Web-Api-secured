@@ -1,0 +1,21 @@
+HTTP Methods
+
+GET
+The GET method is used to retrieve information from the server. It should not have any side effects on the server's data.
+GET returns a 200 OK status code when the request is successful.
+
+POST
+The POST method is used to send data to the server to create a new resource. It may have side effects on the server's data. 
+POST returns a 201 status code when a new resource is successfully created.
+
+PUT
+The PUT method is used to update an existing resource on the server. It may also have side effects on the server's data.  
+PUT returns a 200 OK status code when the resource is successfully updated.
+
+PATCH
+The PATCH method is used to apply partial modifications to a resource on the server. It may have side effects on the server's data.
+PATCH returns a 200 OK status code when the resource is successfully modified.
+
+DELETE
+The DELETE method is used to remove a resource from the server. It may have side effects on the server's data.
+DELETE returns a 200 OK status code when the resource is successfully deleted.

@@ -1,0 +1,58 @@
+private static async Task<Results<CreatedAtRoute<Category>, ProblemHttpResult>>
+  CreateCategory(Category category)
+  {
+    if (category.Id == 0)
+    {
+      return TypedResults.Problem(
+        title: "Bad Request",
+        detail: $"Category Id cannot be null",
+        statusCode: StatusCodes.Status400BadRequest
+      );
+    }
+
+    if (string.IsNullOrWhiteSpace(category.Name))
+    {
+      return TypedResults.Problem(
+        title: "Bad Request",
+        detail: "Category Name cannot be null",
+        statusCode: StatusCodes.Status400BadRequest
+      );
+    }
+    // Check if Id already exists
+    if (_categories.Any(existingCategory => existingCategory.Id == category.Id))
+    {
+      return TypedResults.Problem(
+        title: "Id Conflict",
+        detail: $"A category with Id: {category.Id} already exists.",
+        statusCode: StatusCodes.Status409Conflict
+      );
+    }
+    // Check if Name already exists
+    if (_categories.Any(existingCategory => existingCategory.Name == category.Name))
+    {
+      return TypedResults.Problem(
+        title: "Item Conflict",
+        detail: $"A category with item {category.Name} already exists.",
+        statusCode: StatusCodes.Status409Conflict
+      );
+    }
+    _categories.Add(category);
+
+    return TypedResults.CreatedAtRoute(
+    category,
+    "GetCategoryById",
+    new { id = category.Id }
+    );
+  }
+
+  Explanation:
+
+  The CreateCategory method validates the provided Category object. It checks if the Id is 0, if the Name is null or whitespace, and if the Id or Name already exists in the _categories collection. If any validation fails, it returns a ProblemHttpResult with the appropriate status code and message. If all validations pass, it adds the category to the _categories collection and returns a CreatedAtRoute result pointing to the GetCategoryById route.
+
+  Results<CreatedAtRoute<Category>, ProblemHttpResult> represents a response that can either be a successful HTTP 201 Created response containing the created Category object or a ProblemHttpResult indicating an error.
+
+  return TypedResults.CreatedAtRoute(
+    category,
+    "GetCategoryById",
+    new { id = category.Id }
+  ); // Returns an HTTP 201 Created response with the created category

@@ -1,0 +1,18 @@
+Manual Validations
+
+Manual validations in ASP.NET Core Minimal APIs involve explicitly checking the validity of incoming data within the endpoint handler. 
+
+This approach allows developers to enforce custom validation rules and return appropriate responses when the data does not meet the required criteria.
+
+ProblemHttpResult is commonly used to return standardized error responses when manual validation fails. For example, you can return a 400 Bad Request response with details about the validation errors:
+
+```csharp
+if (!IsValid(data))
+{
+    return TypedResults.Problem(
+        title: "Validation Failed",
+        detail: "The provided data did not meet the required criteria.",
+        statusCode: StatusCodes.Status400BadRequest
+    );
+}
+```

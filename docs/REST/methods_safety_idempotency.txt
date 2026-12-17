@@ -1,0 +1,14 @@
+Methods Safety and Idempotency
+In HTTP, methods can be classified based on their safety and idempotency characteristics.
+
+Safety:
+A method is considered safe if it does not modify the server's state. Safe methods are intended only for information retrieval.
+Examples of safe methods: GET, HEAD, OPTIONS, TRACE.
+
+Idempotency:
+A method is considered idempotent if multiple identical requests have the same effect as a single request. Idempotent methods may modify the server's state, but the result remains the same regardless of the number of times the request is repeated.
+Examples of idempotent methods: GET, PUT, DELETE, HEAD, OPTIONS, TRACE.
+
+Note:
+- Safe methods are always idempotent.
+- POST is neither safe nor idempotent.

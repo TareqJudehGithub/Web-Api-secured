@@ -1,0 +1,79 @@
+1. In Program.cs
+  // Map category endpoints
+  app.MapCategoryEndpoints();
+
+Explanation:
+This registers all category routes with the application's endpoint-routing
+system. MapCategoryEndpoints is an extension method defined in point 2, so the
+route definitions can live outside Program.cs instead of making the startup
+file grow as the API adds features. This line maps the routes; it does not
+implement the category operations itself.
+
+2. 
+  public static void MapCategoryEndpoints(
+    this IEndpointRouteBuilder app)
+  {
+    // Map endpoints for categories API
+    var group = app
+    .MapGroup("/api/categories")
+    .WithTags("Categories");
+
+    // Get all categories
+    group.MapGet("/", GetAll);
+
+    // Get category by id
+    group.MapGet("/{id}", GetById);
+  }
+
+Explanation:
+This extension method receives the application's endpoint builder through its
+first parameter, marked with this. It creates a route group with the shared
+prefix /api/categories and adds a Categories tag, which API explorers such as
+Swagger can use to organize these endpoints.
+
+The two MapGet calls register HTTP GET endpoints. Together with the group
+prefix, they produce GET /api/categories/ for the collection and
+GET /api/categories/{id} for one category. The {id} part is a route parameter;
+ASP.NET Core binds it to the id argument of GetById. The method references
+GetAll and GetById as the handlers that process requests to those routes.
+
+
+3.
+  private static async Task<IResult> GetAll()
+  {
+    var categories = _categories;
+    return Results.Ok(categories);
+  }
+
+Explanation:
+This is the handler for GET /api/categories/. It reads the categories
+collection and returns Results.Ok, which creates an HTTP 200 OK response with
+the collection as its response body. ASP.NET Core serializes the data, usually
+as JSON.
+
+The IResult return type allows the handler to return an HTTP result, and the
+Task wrapper allows asynchronous work to be added. In this example there is
+no await, so async and Task are not needed unless the handler later performs
+an asynchronous operation.
+
+
+4.
+  private static async Task<IResult> GetById(int id)
+  {
+    var category = _categories.FirstOrDefault(q => q.Id == id);
+    if (category == null)
+    {
+      return Results.NotFound();
+    }
+    return Results.Ok(category);
+  }
+
+Explanation:
+This is the handler for GET /api/categories/{id}. ASP.NET Core supplies the
+id from the URL, and FirstOrDefault searches the collection for the first
+category whose Id matches it.
+
+If no matching category exists, Results.NotFound returns HTTP 404 Not Found.
+If a category is found, Results.Ok returns HTTP 200 OK with that category in
+the response body (serialized as JSON). This makes the response status
+communicate whether the requested resource was found.

@@ -1,0 +1,25 @@
+private static async Task<Results<NoContent, ProblemHttpResult>> RemoveCategory(int id)
+  {
+    var category = _categories.FirstOrDefault(q => q.Id == id);
+
+    if (category is null)
+    {
+      return TypedResults.Problem(
+        title: "Not Found",
+        detail: $"Id {id} is invalid",
+        statusCode: StatusCodes.Status404NotFound
+      );
+    }
+    _categories.Remove(category);
+
+    return TypedResults.NoContent();
+  }
+  
+  Explanation:
+
+  The RemoveCategory method retrieves a category from the _categories collection based on the provided id. If the category is found, it removes it from the collection and returns a NoContent result. If the category is not found, it returns a ProblemHttpResult indicating a 404 Not Found error.
+
+  Results<NoContent, ProblemHttpResult> represents a response that can either be a successful HTTP 204 No Content response or a ProblemHttpResult indicating an error.
+
+  return TypedResults.NoContent(); // Returns an HTTP 204 No Content response after successful deletion
+  

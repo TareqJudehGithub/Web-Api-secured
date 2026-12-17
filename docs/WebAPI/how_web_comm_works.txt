@@ -1,0 +1,9 @@
+How web communication works?
+
+A client requesting data => Server => Server responds and send the content back to the client.
+Communication are done using HTTP/HTTPS protcol(s)
+HTTPS is secured.
+
+What are headers in requests and responses?
+
+Response is in JSON format

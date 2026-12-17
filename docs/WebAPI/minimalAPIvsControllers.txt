@@ -1,0 +1,33 @@
+Minimal APIs vs Controllers
+
+1. What is Minimal APIs?
+  Minimal APIs let you define HTTP endpoints directly in Program.cs or in endpoint
+  mapping methods, using calls such as MapGet and MapPost. They are concise and
+  work well for small services or straightforward APIs.
+  Minimal APIs require less boilerplate, no base class, and no constructor.
+
+2. What are Controllers?
+  A controller is a class that inherits from ControllerBase.
+  A controller groups related API actions. Actions use attributes
+  such as [HttpGet] and [HttpPost] to define routes and HTTP methods. Controllers
+  provide a familiar structure and support MVC features such as model binding and
+  filters. 
+
+3. The difference between Minimal APIs and Controllers
+Both can build ASP.NET Core APIs and support routing, dependency injection, and
+model binding. Minimal APIs define routes with less ceremony; controllers group
+actions into classes and offer a more structured, convention-based approach.
+Minimal APIs dependencies are injected directly as method parameters, while in Controllers
+dependencies are injected through the constructor.
+In Minimal API we chain methods (like the authorization method) directly into the endpoint
+registration of the API, while in Controllers we use attributes and apply them to the class
+and/or the action indivisual methods.
+
+4. How to decide when to use which?
+Choose Minimal APIs for simple endpoints and a lightweight setup. Choose
+controllers when you want actions organized by resource, established MVC
+conventions, or controller-specific features. Either approach can support a
+larger API when organized well.
+
+
+

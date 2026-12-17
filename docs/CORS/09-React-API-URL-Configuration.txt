@@ -1,0 +1,28 @@
+Recommended API URL Configuration for React
+===========================================
+
+Instead of repeating the backend URL, place it in a Vite environment file:
+
+  OrdersUI\.env.development
+
+  VITE_API_BASE_URL=https://localhost:<backend-port>/api
+
+Then create a helper:
+
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+  export async function getOrders() {
+    const response = await fetch(`${API_BASE_URL}/orders`);
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    return response.json();
+  }
+
+Vite reads VITE_ variables only from the client build. Do not put secrets in
+environment variables exposed to React, because all client-side code can be
+read by the user.
+
+After changing an environment file, restart the Vite development server.
