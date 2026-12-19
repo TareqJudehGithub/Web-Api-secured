@@ -1,0 +1,14 @@
+Dependency Injection (DI) Explained
+
+Dependency Injection is a design pattern used to achieve Inversion of Control (IoC) between classes and their dependencies. Instead of a class creating its own dependencies, they are provided to the class from an external source, typically through constructor injection, property injection, or method injection.
+
+DI was introduced in .net version 2.0 and has been a fundamental part of the framework, especially with the advent of ASP.NET Core, which has built-in support for dependency injection.
+
+Note: DI is a design pattern and not framework feature. ASP.NET Core only implements this pattern through its built-in dependency injection container.
+
+Benefits of Dependency Injection:
+- Promotes loose coupling between classes.
+- Makes the code more testable by allowing easy substitution of dependencies with mocks or stubs.
+- Enhances maintainability and flexibility of the application.
+- Encourages adherence to the Single Responsibility Principle by separating object creation from business logic.
+- Facilitates better management of dependencies and promotes a more modular architecture.

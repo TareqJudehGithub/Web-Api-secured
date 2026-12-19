@@ -1,3 +1,10 @@
+Contents in this file
+- Overview of controllers and their purpose.
+- Example of an OrdersAPI controller.
+- Explanation of key attributes and conventions used in the     
+controller class.
+
+
 What are controllers used for?
   A controller handles incoming HTTP requests and returns HTTP responses. In a Web API, it commonly:
 
@@ -8,15 +15,19 @@ What are controllers used for?
 
   Controllers are best kept focused on handling HTTP concerns; substantial business logic generally belongs in services or other application-layer classes.
 
+  Controllers should only handle incoming Http requests and responses, delegating business logic to services or other application-layer components.
+
 
 Below is an example of the OrdersAPI Controller
 
   using Microsoft.AspNetCore.Mvc;
 
+
   namespace OrdersAPI.Controllers
   {
-      [Route("api/[controller]")]
       [ApiController]
+      [Route("api/[controller]")]
+
       public class OrdersController : ControllerBase
       {
           [HttpGet]
@@ -37,16 +48,17 @@ Below is an example of the OrdersAPI Controller
 
   public class OrdersController : ControllerBase
     ControllerBase provides API-oriented features, including helpers such as Ok(...), NotFound(...), and BadRequest(...). It’s commonly used for Web API controllers because it does not include support for rendering MVC views. The MVC Controller class includes ControllerBase functionality plus view-related features.
+    More details on ControllerBase can be found in file docs/controllers/ControllerBase.txt
+
+
+  [ApiController]
+   Enables API-specific conventions, including automatic HTTP 400 responses for invalid model state, inference of parameter binding sources in common cases, and a requirement to use attribute routing. 
+   The [ApiController] attribute also enables automatic model validation and binding source inference, reducing boilerplate code in the controller actions.
 
   [Route("api/[controller]")]
    Sets the controller’s route template. [controller] is a token that ASP.NET Core replaces with the controller name without the Controller suffix. Here, OrdersController becomes Orders, so the route is: api/orders
 
-  [ApiController]
-   Enables API-specific conventions, including automatic HTTP 400 responses for invalid model state, inference of parameter binding sources in common cases, and a requirement to use attribute routing. 
 
-   The action’s [HttpGet] says it handles GET requests. Since it has no additional route template, the complete endpoint is: GET /api/orders
-
-   
 
 
 

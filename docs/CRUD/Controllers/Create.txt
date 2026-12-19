@@ -1,0 +1,65 @@
+  [HttpPost]
+  public async Task<ActionResult> CreateAuthor([FromBody] Author author)
+  {
+    if (author is null)
+    {
+      return Problem(
+      title: "Bad request",
+      detail: $"Author was not found",
+      statusCode: StatusCodes.Status400BadRequest
+     );
+    }
+
+    if (author.Id == 0)
+    {
+      return Problem(
+      title: "Bad request",
+      detail: $"Id cannot be {author.Id}",
+      statusCode: StatusCodes.Status400BadRequest
+      );
+    }
+    if (_authors.Any(q => q.Id == author.Id))
+    {
+      return Problem(
+     title: "Conflict",
+     detail: $"ID: {author.Id} already exists.",
+     statusCode: StatusCodes.Status409Conflict
+     );
+    }
+    if (string.IsNullOrEmpty(author.LastName) ||
+        string.IsNullOrEmpty(author.LastName))
+    {
+      return Problem(
+      title: "Bad request",
+      detail: $"Author FirstName or LastName cannot be empty",
+      statusCode: StatusCodes.Status400BadRequest
+      );
+    }
+    if (_authors.Any(q => q.FirstName == author.FirstName &&
+     q.LastName == author.LastName))
+    {
+      return Problem(
+      title: "Conflict",
+      detail: $"{author.FirstName} {author.LastName} already exists.",
+      statusCode: StatusCodes.Status409Conflict
+      );
+    }
+    _authors.Add(author);
+
+    return CreatedAtAction(
+      actionName: nameof(GetAuthorById),
+      routeValues: new { id = author.Id },
+      value: author
+    );
+  }
+
+  Explanation
+
+This endpoint creates a new author. It performs several validations:
+- Checks if the author object is null.
+- Ensures the author ID is not zero.
+- Checks for duplicate IDs.
+- Validates that the first name and last name are not empty.
+- Checks for duplicate authors based on first and last name.
+
+If all validations pass, the author is added to the collection and a `201 Created` response is returned with the location of the newly created author.

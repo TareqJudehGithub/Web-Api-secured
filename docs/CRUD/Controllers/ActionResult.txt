@@ -1,0 +1,27 @@
+ActionResult 
+ActionResult is a class in ASP.NET Core that represents the result of an action method. It is similar to IActionResult but allows specifying a type parameter for the returned value, providing more type safety and clarity.
+
+Example usage:
+
+```csharp
+public ActionResult<Order> GetOrder(int id)
+{
+    var order = _orderService.GetOrderById(id);
+    if (order == null)
+    {
+        return NotFound();
+    }
+    return Ok(order);
+}
+```
+
+ActionResult<T> is typically used in Controllers when you want to return a specific type along with HTTP status codes. It provides the benefits of IActionResult while also allowing the compiler to enforce type safety for the returned value.
+
+ActionResult vs IActionResult
+
+ActionResult provides the benefits of IActionResult while also allowing you to specify a type parameter for the returned value, which adds type safety. IActionResult is more general and does not enforce a specific return type, making it suitable for scenarios where the action may return different types of responses without a specific type constraint.
+
+ActionResult is also inherited from ControllerBase, similar to IActionResult, and provides the ability to return various HTTP responses while maintaining type safety for the returned value.
+
+
+Note: In Minimal APIs, we typically use `Results<T>` to represent different possible outcomes of an endpoint, similar to how `ActionResult<T>` is used in Controllers.

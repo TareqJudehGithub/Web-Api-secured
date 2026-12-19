@@ -1,0 +1,20 @@
+Services Lifetime
+
+In ASP.NET Core, services can have different lifetimes, which determine how long an instance of the service is maintained.
+
+1. Transient: A new instance of the service is created each time it is requested. Suitable for lightweight, stateless services.
+2. Scoped: A new instance of the service is created per request. Useful for services that need to maintain state within a single request.
+3. Singleton: A single instance of the service is created and shared throughout the application's lifetime. Ideal for services that maintain global state or are expensive to create.
+
+Note: Choosing the appropriate service lifetime is crucial for ensuring optimal performance and avoiding potential issues such as memory leaks or unintended shared state.
+
+
+Scoped - The default choice for most services in ASP.NET Core. It ensures that a single instance of the service is used throughout the duration of a single request, providing a balance between performance and resource management.
+
+Why use Scoped Services?
+ - Ensures that a single instance of the service is used throughout the duration of a single request.
+ - Helps manage resources efficiently by avoiding unnecessary creation of service instances.
+ - Provides a consistent state within a single request, which is useful for services that need to maintain request-specific data.
+ - Reduces the risk of unintended shared state between requests, which can occur with singleton services.
+ - Works naturally with DB Context, ensuring that the same context instance is used throughout the request, which is important for maintaining consistency and managing transactions.
+ - Safe default for most services, providing a good balance between performance and resource management without introducing unintended shared state.

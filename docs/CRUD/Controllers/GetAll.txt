@@ -1,0 +1,14 @@
+Get All Authors
+
+This endpoint retrieves a list of all authors.  
+
+[HttpGet]
+  public async Task<ActionResult<List<Author>>> GetAllAuthors()
+  {
+    var authors = _authors;
+    return Ok(authors);
+  }
+
+Explanation
+
+This endpoint retrieves all authors from the collection and returns them in the response. If there are no authors, it will return an empty list with a `200 OK` status.

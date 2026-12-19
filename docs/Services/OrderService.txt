@@ -1,0 +1,21 @@
+Order Service
+
+The Order Service is responsible for handling business logic related to orders. It typically includes methods for creating, updating, retrieving, and deleting orders. Controllers delegate order-related operations to this service, keeping the controller focused on HTTP request and response handling.
+
+Order Service benefits
+- Single place for behavior related to orders.
+- A clean separation of concerns by keeping business logic out of controllers. 
+- Makes the application easier to maintain, test, and extend.
+- Reduces coupling an increase flexibility.
+- Builds a strong foundation for system growth and scalability.
+
+
+Example methods in the Order Service might include:
+- CreateOrder(Order order)
+- UpdateOrder(int orderId, Order order)
+- GetOrderById(int orderId)
+- GetAllOrders()
+- DeleteOrder(int orderId)
+
+
+Every endpoint in the controller follows a consistent pattern: it receives an HTTP request, delegates the business logic to the Order Service, and returns an appropriate HTTP response. This ensures that the controller remains thin and focused on handling HTTP concerns, while the Order Service encapsulates the core business logic related to orders.

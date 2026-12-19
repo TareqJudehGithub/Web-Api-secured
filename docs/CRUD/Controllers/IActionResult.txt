@@ -1,0 +1,20 @@
+IActionResult
+
+IActionResult is an interface in ASP.NET Core that represents the result of an action method. It allows action methods to return different types of HTTP responses, such as Ok, NotFound, BadRequest, and more.
+
+Example usage:
+
+```csharp
+public IActionResult GetOrder(int id)
+{
+    var order = _orderService.GetOrderById(id);
+    if (order == null)
+    {
+        return NotFound();
+    }
+    return Ok(order);
+}
+```
+    IActionResult is an IActionResult interface inherited from ControllerBase that represents the result of an action method. It allows the action to return different types of HTTP responses such as Ok, NotFound, BadRequest, providing flexibility in how the endpoint communicates success, failure, or other status information to the client.
+
+    IActionResult is used in Controllers, while in Minimal APIs we typically use Results<T> to represent different possible outcomes of an endpoint.

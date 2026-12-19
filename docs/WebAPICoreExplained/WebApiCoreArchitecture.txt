@@ -1,0 +1,21 @@
+Web API Core Architecture
+
+Controller => IService => Repository => Database
+
+
+
+Controller: Handles HTTP requests and responses, delegating business logic to the Order Service.
+
+Order Service: Encapsulates business logic related to the service class, coordinating with the repository for data access.
+
+Repository: Provides an abstraction layer for data access, interacting with the database.
+
+Database: Stores persistent data for the application, ensuring data durability and consistency.
+
+
+
+DI Architecture: Manages the creation and lifetime of service instances, promoting loose coupling and testability by injecting dependencies where needed. 
+
+
+Request => Controller => DI Container => Service(Logic) => Repository => Database
+

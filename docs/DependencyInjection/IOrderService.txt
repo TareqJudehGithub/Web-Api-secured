@@ -1,0 +1,12 @@
+IOrderService interface
+Defines the contract for the Order Service, specifying the operations related to order management that must be implemented by any class adhering to this interface.
+
+Typical operations might include creating an order, retrieving order details, updating order status, and deleting an order.
+
+Example method signatures in the interface could be:
+- Task<Order> CreateOrderAsync(Order order);
+- Task<Order> GetOrderByIdAsync(int orderId);
+- Task UpdateOrderStatusAsync(int orderId, OrderStatus status);
+- Task DeleteOrderAsync(int orderId);
+
+Note: The actual implementation of this interface would be provided by a concrete class, typically registered with the dependency injection container in an ASP.NET Core application.

@@ -95,6 +95,8 @@ ASP.NET Core:
 
 This is the Minimal API equivalent of a controller action, but without a controller class.
 
+Notice how with Minimal APIs we use Results<T> to represent different possible outcomes of an endpoint, such as Ok, NotFound, or Problem. While in traditional controllers we often return IActionResult or ActionResult<T>, Minimal APIs provide a more concise and type-safe way to define endpoint responses.
+
 4. Adds OpenAPI response metadata
 Calls such as:
   .ProducesProblem(StatusCodes.Status404NotFound)

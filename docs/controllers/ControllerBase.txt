@@ -1,0 +1,23 @@
+ControllerBase class
+
+The ControllerBase class serves as the base class for all controllers in the system. It typically provides common functionality and utilities that can be used by derived controller classes.
+
+Common functionalities provided by the ControllerBase class may include:
+- Handling HTTP requests and responses.
+- Managing authentication and authorization.
+- Logging and error handling.
+- Providing access to common services and dependencies.
+- Implementing common response formatting and serialization.
+- Providing common response helpers such as Ok(...), NotFound(...), and BadRequest(...)
+Example usage:
+
+```csharp
+public class MyController : ControllerBase
+{
+    public IActionResult Get()
+    {
+        // Use common functionality provided by ControllerBase
+        return Ok(new { Message = "Hello, World!" });
+    }
+}
+```

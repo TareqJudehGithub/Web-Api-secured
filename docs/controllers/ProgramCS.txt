@@ -1,0 +1,23 @@
+Register Controllers in Program.cs
+
+In ASP.NET Core, controllers are registered in the dependency injection container and the routing system through the `AddControllers` method, and configured to handle incoming HTTP requests via `MapControllers` in Program.cs.
+
+ Here’s an example:
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+```

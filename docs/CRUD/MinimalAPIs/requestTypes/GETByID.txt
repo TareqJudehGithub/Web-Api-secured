@@ -41,6 +41,7 @@ You can also apply route constraints to ensure the ID is of a specific type. For
   });
   ```
 
+Route Constraints
  Route Constraints returns cleaner error messages when the route parameter does not match the expected type. For example, if a non-integer value is provided for the ID, the request will automatically result in a 404 Not Found response without hitting the handler.
 
 types of route constraints you can use include:

@@ -1,6 +1,8 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using OrdersAPI.models;
+using OrdersAPI.Services;
+using OrdersAPI.Services.Contracts;
 
 namespace OrdersAPI.Controllers
 {
@@ -8,37 +10,38 @@ namespace OrdersAPI.Controllers
     [ApiController]
     public class OrdersController : ControllerBase
     {
-        private readonly IValidator<CreateOrderRequest> _validator;
-        //In-memory temp storage mean
-        private static List<object> _orders = new List<object>();
 
-        public OrdersController(IValidator<CreateOrderRequest> validator)
+        private readonly IOrderService _orderService;
+        private readonly IValidator<CreateOrderRequest> _validator;
+        public OrdersController(
+            IOrderService orderService,
+            IValidator<CreateOrderRequest> validator)
         {
+            _orderService = orderService;
             _validator = validator;
         }
 
         [HttpGet]
         public IActionResult GetOrders()
         {
-            return Ok(_orders);
+
+            return Ok(_orderService.GetOrders());
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         public IActionResult GetOrder([FromRoute] int id)
         {
-            if (id <= 0)
+            try
             {
-                return BadRequest("Invalid Order Id");
+                var order = _orderService.GetOrderById(id);
+                return Ok(order);
             }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
 
-            var order = _orders.FirstOrDefault(q => ((dynamic)q).Id == id);
-            if (order == null)
-            {
-                return NotFound();
             }
-            return Ok(order);
         }
-
         [HttpGet("search")]
         public IActionResult Search([FromQuery] string status)
         {
@@ -50,45 +53,20 @@ namespace OrdersAPI.Controllers
         public IActionResult CreateOrder(
             [FromBody] CreateOrderRequest request)
         {
-            var order = new
+            try
             {
-                Id = _orders.Count() + 1,
-                Items = request.Items
-            };
+                var newOrder = _orderService.CreateOrder(request);
 
-            _orders.Add(order);
-            return CreatedAtAction(nameof(GetOrder), new { id = order.Id }, order);
+                return CreatedAtAction(
+                    actionName: nameof(GetOrder),
+                    routeValues: new { id = newOrder.ProductId },
+                    value: newOrder
+                );
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
-
-
-
-        // [HttpPost]
-        // public async Task<IActionResult> CreateOrder(
-        // [FromBody] CreateOrderRequest request)
-        // {
-        //     // var result = await _validator.ValidateAsync(request);
-
-        //     // if (!result.IsValid)
-        //     // {
-        //     //     foreach (var error in result.Errors)
-        //     //     {
-        //     //         ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
-        //     //     }
-
-        //     //     return ValidationProblem(ModelState);
-        //     // }
-
-        //     // Create order...
-        //     var order = new
-        //     {
-        //         Id = _orders.Count() + 1,
-        //         Items = request.Items
-        //     };
-        //     _orders.Add(order);
-
-        //     return Ok(request);
-
-        // }
-
     }
 }

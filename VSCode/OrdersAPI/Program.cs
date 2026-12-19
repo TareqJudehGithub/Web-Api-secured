@@ -3,6 +3,8 @@ using FluentValidation;
 using OrdersAPI.Filters;
 using OrdersAPI.Middleware;
 using OrdersAPI.models;
+using OrdersAPI.Services;
+using OrdersAPI.Services.Contracts;
 using OrdersAPI.Validators;
 using Scalar.AspNetCore;
 
@@ -18,6 +20,10 @@ builder.Services.AddControllers(options =>
 );
 
 builder.Services.AddEndpointsApiExplorer();
+
+// Register application services
+builder.Services.AddScoped<IOrderService, OrderService>();
+
 
 // FluentValidation
 builder.Services.AddValidatorsFromAssemblyContaining<CreateOrderRequestValidator>();
