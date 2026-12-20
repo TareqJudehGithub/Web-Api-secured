@@ -1,4 +1,5 @@
 using System;
+using AutoMapper;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using OrdersAPI.models;
@@ -8,19 +9,33 @@ namespace OrdersAPI.Services;
 
 public class OrderService : IOrderService
 {
+
+  private readonly IMapper _mapper;
+
+  public OrderService(IMapper mapper)
+  {
+    _mapper = mapper;
+  }
   //In-memory temp storage 
-  private static List<OrderItem> _orders = new List<OrderItem>();
-  public List<OrderItem> GetOrders()
+  private static List<Order> _orders = new List<Order>();
+  private static List<Product> _products = new List<Product>
+  {
+    new Product {Id = 1, Name = "Laptop", Price = 500},
+    new Product {Id = 2, Name = "Mouse", Price = 45},
+    new Product {Id = 3, Name = "Keyboard", Price = 61}
+  };
+  public List<Order> GetOrders()
   {
     return _orders;
   }
-  public OrderItem GetOrderById(int id)
+
+  public Order GetOrderById(int id)
   {
     if (id <= 0)
     {
-      throw new ArgumentException(message: "Invalid order ID");
+      throw new ArgumentException(message: $"Invalid order ID {id}");
     }
-    var order = _orders.FirstOrDefault(q => q.ProductId == id);
+    var order = _orders.FirstOrDefault(q => q.Id == id);
 
     if (order is null)
     {
@@ -29,21 +44,45 @@ public class OrderService : IOrderService
 
     return order;
   }
-  public OrderItem CreateOrder([FromBody] CreateOrderRequest request)
+  public Order CreateOrder([FromBody] CreateOrderRequest request)
   {
-
+    var orderItems = new List<OrderItem>();
     if (request.Items.Count > 10)
     {
       throw new ArgumentException($"Cannot place more than 10 items.");
     }
+    var product = _products
+      .FirstOrDefault(product => request.Items
+      .Any(item => item.ProductId == product.Id)
+      );
 
-    var totalPrice = request.Items.Sum(q => q.Price * q.Quantity);
-
-    var order = new OrderItem
+    if (product is null)
     {
-      ProductId = _orders.Count() + 1,
-      Price = request.Items.Sum(item => item.Price),
-      Quantity = request.Items.Sum(item => item.Quantity),
+      throw new ArgumentException($"Invalid product Id");
+    }
+    var items = request.Items
+    .FirstOrDefault(item => item.ProductId == product.Id);
+
+    if (items is null)
+    {
+      throw new ArgumentException("Invalid product Id");
+    }
+
+    var quantity = request.Items
+    .Sum(item => item.Quantity);
+
+    if (quantity <= 0)
+    {
+      throw new ArgumentException("Quantity should be greater than 0");
+    }
+    var totalPrice = quantity * product.Price;
+
+    orderItems.Add(_mapper.Map<OrderItem>(source: items));
+
+    var order = new Order
+    {
+      Id = _orders.Count() + 1,
+      Items = orderItems,
       TotalPrice = totalPrice
     };
     _orders.Add(order);

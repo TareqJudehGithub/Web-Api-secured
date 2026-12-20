@@ -35,3 +35,8 @@ E:\WebDev\WebApI\VSCode\OrdersAPI\bin\Debug\net10.0\Scalar.AspNetCore.dll
 E:\WebDev\WebApI\VSCode\OrdersAPI\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
 E:\WebDev\WebApI\VSCode\OrdersAPI\bin\Debug\net10.0\Microsoft.OpenApi.dll
 E:\WebDev\WebApI\VSCode\OrdersAPI\obj\Debug\net10.0\OrdersAPI.MvcApplicationPartsAssemblyInfo.cs
+E:\WebDev\WebApI\VSCode\OrdersAPI\bin\Debug\net10.0\AutoMapper.dll
+E:\WebDev\WebApI\VSCode\OrdersAPI\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+E:\WebDev\WebApI\VSCode\OrdersAPI\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+E:\WebDev\WebApI\VSCode\OrdersAPI\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+E:\WebDev\WebApI\VSCode\OrdersAPI\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll

@@ -1,0 +1,15 @@
+DTO Process in steps
+
+1. **Client Request:** The client sends a request to the server, typically containing data that needs to be processed.
+
+2. **Request Validation:** The server validates the incoming request data to ensure it meets the expected format, types, and constraints.
+
+3. **Mapping to DTO:** The validated data is mapped to a corresponding DTO, which encapsulates the data for further processing within the application layer.
+
+4. **Application Layer Processing:** The DTO is passed to the application layer, where it may be processed, transformed, or mapped to domain entities for business logic execution.
+
+5. **Mapping to Response DTO:** After processing, the resulting data is mapped to a response DTO in the controller, which structures the data for returning to the client.
+
+6. **Response Validation:** The response DTO may be validated to ensure it meets the expected structure and constraints before being sent back to the client.
+
+7. **Client Response:** The server sends the response DTO back to the client, completing the request-response cycle.

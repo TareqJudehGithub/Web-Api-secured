@@ -1,6 +1,7 @@
 
 using FluentValidation;
 using OrdersAPI.Filters;
+using OrdersAPI.Mappings;
 using OrdersAPI.Middleware;
 using OrdersAPI.models;
 using OrdersAPI.Services;
@@ -19,14 +20,17 @@ builder.Services.AddControllers(options =>
     options.Filters.Add<ValidateModelFilter>()
 );
 
-builder.Services.AddEndpointsApiExplorer();
+// FluentValidation
+builder.Services.AddValidatorsFromAssemblyContaining<CreateOrderRequestValidator>();
 
 // Register application services
 builder.Services.AddScoped<IOrderService, OrderService>();
 
-
-// FluentValidation
-builder.Services.AddValidatorsFromAssemblyContaining<CreateOrderRequestValidator>();
+// AutoMapper profile registration
+builder.Services.AddAutoMapper(config =>
+{
+    config.AddProfile<OrderMappingProfile>();
+});
 
 //CORS services - rule
 builder.Services.AddCors(options =>

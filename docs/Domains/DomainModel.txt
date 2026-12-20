@@ -1,0 +1,36 @@
+Domain Models
+
+A domain model is a conceptual model of the domain that incorporates both behavior and data. 
+It represents the key entities, their attributes, and the relationships between them within a specific domain.
+
+Domain models are used to understand and communicate the structure and dynamics of the domain, serving as a blueprint for designing software systems that accurately reflect the real-world domain they aim to represent.
+
+Request Validation vs domain validation 
+
+Request validation focuses on ensuring that the incoming data from a client or user meets the expected format, types, and constraints before it is processed by the application. This typically includes checking for required fields, data types, string lengths, and basic business rules.
+
+Domain validation, on the other hand, is concerned with enforcing the rules and invariants of the domain model itself. It ensures that the state of the domain entities remains consistent and valid according to the business logic, regardless of where the data comes from.
+
+In summary, request validation is about verifying the correctness of incoming data, while domain validation is about maintaining the integrity and consistency of the domain model. Both are important, but they serve different purposes within an application.
+
+Example of domain model:
+
+```csharp
+public class User
+{
+    public string Id { get; private set; }
+    public string Name { get; private set; }
+    public string Email { get; private set; }
+
+    public User(string id, string name, string email)
+    {
+        if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Id is required");
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Name is required");
+        if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException("Email is required");
+
+        Id = id;
+        Name = name;
+        Email = email;
+    }
+}
+```

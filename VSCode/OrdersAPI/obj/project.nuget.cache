@@ -1,12 +1,17 @@
 {
   "version": 2,
-  "dgSpecHash": "zuKhHQ7NqtQ=",
+  "dgSpecHash": "Myw+aDyc5eg=",
   "success": true,
   "projectFilePath": "E:\\WebDev\\WebApI\\VSCode\\OrdersAPI\\OrdersAPI.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\USER10\\.nuget\\packages\\automapper\\16.3.0\\automapper.16.3.0.nupkg.sha512",
     "C:\\Users\\USER10\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
     "C:\\Users\\USER10\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
     "C:\\Users\\USER10\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.16\\microsoft.aspnetcore.openapi.10.0.16.nupkg.sha512",
+    "C:\\Users\\USER10\\.nuget\\packages\\microsoft.identitymodel.abstractions\\8.14.0\\microsoft.identitymodel.abstractions.8.14.0.nupkg.sha512",
+    "C:\\Users\\USER10\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\8.14.0\\microsoft.identitymodel.jsonwebtokens.8.14.0.nupkg.sha512",
+    "C:\\Users\\USER10\\.nuget\\packages\\microsoft.identitymodel.logging\\8.14.0\\microsoft.identitymodel.logging.8.14.0.nupkg.sha512",
+    "C:\\Users\\USER10\\.nuget\\packages\\microsoft.identitymodel.tokens\\8.14.0\\microsoft.identitymodel.tokens.8.14.0.nupkg.sha512",
     "C:\\Users\\USER10\\.nuget\\packages\\microsoft.openapi\\2.13.0\\microsoft.openapi.2.13.0.nupkg.sha512",
     "C:\\Users\\USER10\\.nuget\\packages\\scalar.aspnetcore\\3.5.1\\scalar.aspnetcore.3.5.1.nupkg.sha512"
   ],

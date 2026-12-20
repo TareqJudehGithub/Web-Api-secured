@@ -1,0 +1,50 @@
+API Contract
+What is an API Contract?
+
+An API contract defines the agreed-upon structure, behavior, and expectations between an API provider and its consumers. It specifies the endpoints, request and response formats, data types, validation rules, and any other relevant details that ensure consistent communication between the client and server.
+
+An API contract is defined in the controller layer of the application, specifying how the API should behave and what data it expects and returns.
+
+Benefits of having an API contract include:
+
+- **Consistency:** Ensures that all clients interact with the API in a consistent manner.
+- **Clarity:** Provides clear expectations for both API providers and consumers.
+- **Validation:** Helps in validating requests and responses against the defined contract.
+- **Decoupling:** Allows the client and server to evolve independently as long as the contract is maintained.
+- **Documentation:** Serves as a reference for developers integrating with the API.
+
+- **Error Handling:** Defines how errors are communicated between the client and server, ensuring predictable and consistent error responses.
+
+Example of an API contract:
+
+```json
+{
+  "endpoint": "/users",
+  "method": "POST",
+  "request": {
+    "contentType": "application/json",
+    "body": {
+      "name": "string",
+      "email": "string",
+      "password": "string"
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "string",
+      "name": "string",
+      "email": "string"
+    }
+  },
+  "errors": {
+    "400": {
+      "message": "Invalid request data"
+    },
+    "500": {
+      "message": "Internal server error"
+    }
+  }
+}
+```

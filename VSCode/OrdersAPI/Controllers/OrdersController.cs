@@ -1,6 +1,8 @@
+using AutoMapper;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using OrdersAPI.models;
+using OrdersAPI.models.DTOs;
 using OrdersAPI.Services;
 using OrdersAPI.Services.Contracts;
 
@@ -10,13 +12,15 @@ namespace OrdersAPI.Controllers
     [ApiController]
     public class OrdersController : ControllerBase
     {
-
+        private readonly IMapper _mapper;
         private readonly IOrderService _orderService;
         private readonly IValidator<CreateOrderRequest> _validator;
         public OrdersController(
+            IMapper mapper,
             IOrderService orderService,
             IValidator<CreateOrderRequest> validator)
         {
+            _mapper = mapper;
             _orderService = orderService;
             _validator = validator;
         }
@@ -24,8 +28,16 @@ namespace OrdersAPI.Controllers
         [HttpGet]
         public IActionResult GetOrders()
         {
+            var orders = _orderService.GetOrders();
+            var response = _mapper.Map<List<OrderResponseDto>>(source: orders);
 
-            return Ok(_orderService.GetOrders());
+            var finalResponse = new ApiResponse<IEnumerable<OrderResponseDto>>
+            {
+                Data = response,
+                message = "Orders retrieved successfully."
+            };
+
+            return Ok(finalResponse);
         }
 
         [HttpGet("{id:int}")]
@@ -34,7 +46,14 @@ namespace OrdersAPI.Controllers
             try
             {
                 var order = _orderService.GetOrderById(id);
-                return Ok(order);
+                var response = _mapper.Map<OrderResponseDto>(source: order);
+
+                var finalResponse = new ApiResponse<OrderResponseDto>
+                {
+                    Data = response,
+                    message = "Order retrieved successfully"
+                };
+                return Ok(finalResponse);
             }
             catch (ArgumentException ex)
             {
@@ -55,13 +74,26 @@ namespace OrdersAPI.Controllers
         {
             try
             {
-                var newOrder = _orderService.CreateOrder(request);
+                var order = _orderService.CreateOrder(request);
 
-                return CreatedAtAction(
-                    actionName: nameof(GetOrder),
-                    routeValues: new { id = newOrder.ProductId },
-                    value: newOrder
-                );
+                var response = _mapper.Map<OrderResponseDto>(order);
+
+                // var response = new OrderResponseDto
+                // {
+                //     Id = order.Id,
+                //     TotalPrice = order.TotalPrice
+                // };
+                var finalResponse = new ApiResponse<OrderResponseDto>
+                {
+                    Data = response,
+                    message = "Order created successfully"
+                };
+                // return CreatedAtAction(
+                //     actionName: nameof(GetOrder),
+                //     routeValues: new { id = response.Id },
+                //     value: order
+                // );
+                return Ok(finalResponse);
             }
             catch (ArgumentException ex)
             {

@@ -1,0 +1,13 @@
+Service Layer
+
+The service layer is responsible for implementing the business logic of the application. It acts as an intermediary between the controller layer and the data access layer, ensuring that the application's core functionality is encapsulated and reusable.
+
+Responsibilities of the service layer include:
+
+- **Business Logic:** Encapsulates the core business rules and processes of the application.
+- **Data Transformation:** Converts data between domain models and DTOs as needed.
+- **Transaction Management:** Handles transactions to ensure data consistency and integrity.
+- **Coordination:** Orchestrates calls to repositories, external services, and other components.
+- **Validation:** Performs additional validation that goes beyond simple request validation.
+
+By centralizing business logic in the service layer, the application achieves better separation of concerns, maintainability, and testability.
