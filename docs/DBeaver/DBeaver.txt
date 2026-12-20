@@ -1,0 +1,12 @@
+What is DBeaver?
+
+DBeaver is a free, open-source database management tool that supports a wide range of databases, including MySQL, PostgreSQL, SQLite, Oracle, SQL Server, and more. It provides a user-friendly interface for database administrators and developers to manage databases, execute SQL queries, and visualize data.
+
+Key features of DBeaver include:
+- Support for multiple database types.
+- SQL editor with syntax highlighting and auto-completion.
+- Data import and export capabilities.
+- Database schema and data visualization.
+- Connection management and security features.
+- Extensible through plugins for additional functionality.
+

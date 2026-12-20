@@ -1,0 +1,13 @@
+DBeaver commands
+
+- `Ctrl+Enter`: Execute the current SQL statement.
+- `Ctrl+Shift+Enter`: Execute all SQL statements in the editor.
+- `Ctrl+Space`: Trigger SQL auto-completion.
+- `Ctrl+Shift+F`: Format the SQL code.
+- `F4`: Open the properties of the selected database object.
+- `Ctrl+Shift+L`: Open the SQL history.
+- `Ctrl+Shift+E`: Open the execution plan for the current SQL statement.
+- `Ctrl+Shift+R`: Refresh the database navigator.
+- `Ctrl+Shift+I`: Open the data editor for the selected table.
+- `Ctrl+Shift+M`: Open the data export wizard.
+- `Ctrl+Shift+N`: Open the data import wizard.

@@ -1,0 +1,19 @@
+Installing Docker
+
+To install Docker, follow these steps:
+1. Visit the official Docker website at https://www.docker.com/get-started.
+2. Download the Docker Desktop installer for your operating system (Windows, macOS, or Linux).
+3. Run the installer and follow the on-screen instructions.
+4. After installation, verify that Docker is installed correctly by opening a terminal or command prompt and running the command:
+   ```
+   docker --version
+   ```
+   This should display the installed Docker version.
+
+5. (Optional) To ensure Docker is running correctly, you can run the following command to start a test container:
+   ```
+   docker run hello-world
+   ```
+   This command downloads a test image and runs it in a container. If everything is set up correctly, you should see a message indicating that Docker is working properly.
+
+Congratulations! You have successfully installed Docker and verified its functionality. You can now start creating Dockerfiles, building images, and running containers for your applications.

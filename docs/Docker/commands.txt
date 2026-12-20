@@ -1,0 +1,28 @@
+Docker commands
+
+- `docker --version`: Show the Docker version installed.
+- `docker run`: Run a command in a new container.
+- `docker ps`: List running containers.
+- `docker stop`: Stop a running container.
+- `docker rm`: Remove a container.
+- `docker images`: List Docker images.
+- `docker rmi`: Remove a Docker image.
+- `docker exec`: Run a command in a running container.
+- `docker logs`: View the logs of a container.
+- `docker build`: Build an image from a Dockerfile.
+- `docker pull`: Pull an image from a Docker registry.
+- `docker network ls`: List Docker networks.
+- `docker volume ls`: List Docker volumes.
+- `docker volume rm`: Remove a Docker volume.
+- `docker network rm`: Remove a Docker network.
+- `docker-compose up`: Build and start containers defined in a `docker-compose.yml` file.
+- `docker-compose down`: Stop and remove containers defined in a `docker-compose.yml` file.
+- `docker-compose build`: Build or rebuild services defined in a `docker-compose.yml` file.
+- `docker-compose restart`: Restart services defined in a `docker-compose.yml` file.
+- `docker-compose logs`: View the logs of services defined in a `docker-compose.yml` file.
+- `docker-compose ps`: List the status of services defined in a `docker-compose.yml` file.
+- `docker-compose stop`: Stop services defined in a `docker-compose.yml` file.
+- `docker-compose rm`: Remove stopped services defined in a `docker-compose.yml` file.
+- `docker-compose pull`: Pull images for services defined in a `docker-compose.yml` file.
+- `docker-compose config`: Validate and view the configuration of a `docker-compose.yml` file.
+- `docker-compose pull --ignore-pull-failures`: Pull images for services defined in a `docker-compose.yml` file, ignoring pull failures.

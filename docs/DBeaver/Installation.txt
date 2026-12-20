@@ -1,0 +1,9 @@
+Installation
+
+To install DBeaver, follow these steps:
+
+1. Go to the official DBeaver website: [https://dbeaver.io/download/](https://dbeaver.io/download/)
+2. Choose the appropriate version for your operating system (Windows, macOS, or Linux).
+3. Download the installer.
+4. Run the installer and follow the on-screen instructions.
+5. Once the installation is complete, launch DBeaver.
