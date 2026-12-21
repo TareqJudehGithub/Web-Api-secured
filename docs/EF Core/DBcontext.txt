@@ -1,0 +1,46 @@
+DB Context
+
+In EF Core, the DbContext class represents a session with the database and is used to query and save instances of your entities. It acts as a bridge between your C# classes and the database.
+
+Through DBContext we can query data, save new records, updating existing ones, and deleting records from the database.
+
+A typical DbContext class looks like this:
+```csharp
+public class ApplicationDbContext : DbContext
+{
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<Customer> Customers { get; set; }
+    public DbSet<Order> Orders { get; set; }
+}
+```
+
+Key points:
+- The DbContext class is derived from Microsoft.EntityFrameworkCore.DbContext.
+- DbSet<TEntity> properties represent collections of the specified entity types in the context.
+- The constructor typically accepts DbContextOptions and passes them to the base class.
+- The DbContext is responsible for tracking changes, managing relationships, and interacting with the database.
+
+DbContextOptions 
+- DbContextOptions is a class that holds configuration options for a DbContext, such as the database provider, connection string, and other settings.
+- It is typically used in the constructor of a DbContext to pass the configuration to the base DbContext class.
+- Example of using DbContextOptions in a DbContext constructor:
+```csharp
+public class ApplicationDbContext : DbContext
+{
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
+    {
+    }
+}
+```
+
+- Typically, a DbContext is registered with the dependency injection container in an ASP.NET Core application, allowing it to be injected into services and controllers where needed.
+- Example of registering a DbContext in the `Startup.cs` or `Program.cs` file:
+```csharp
+services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection")));
+```

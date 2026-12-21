@@ -1,0 +1,7 @@
+EF Core features needed to build a WebAPI include:
+- Defining the data model using C# classes that represent the entities and their relationships in the database.
+- Handling inserting, updating, deleting, and querying data using C# objects.
+- Managing relationships between tables, such as one-to-one, one-to-many, and many-to-many relationships.
+- Change tracking to automatically detect changes made to C# objects and persist them to the database.
+- Concurrency control to manage conflicts when multiple users attempt to update the same data simultaneously.
+- Support for migrations to incrementally update the database schema as the application's data model evolves.

@@ -1,0 +1,16 @@
+What are ORM frameworks?
+
+ORM (Object-Relational Mapping) frameworks are tools that help developers interact with relational databases using object-oriented programming languages instead of writing SQL by hand. They provide a layer of abstraction over the database, allowing developers to work with objects rather than writing raw SQL queries. ORM frameworks handle the translation between the object model and the relational model, manage database connections, and provide features like change tracking, lazy loading, and schema migrations. EF Core is an example of an ORM framework for .NET applications.
+
+EF Core is the leading ORM framework for .NET applications, widely used for building data-driven applications with C#. It provides a robust and flexible way to interact with databases while leveraging the full power of the .NET ecosystem.
+
+
+
+EF Core takes the C# expression, translate it into SQL, sends it to the database for execution, and then maps the results back to C# objects. This process allows developers to work with data in an object-oriented manner without writing raw SQL queries, while still benefiting from the performance and capabilities of the underlying relational database.
+
+This approach not only simplifies database interactions but also helps maintain consistency between the application's object model and the underlying database schema. By using EF Core, developers can focus on writing business logic in C# while relying on the framework to handle the complexities of database communication and data mapping.
+
+
+Using an ORM like EF Core gets the full performance of the database engine while providing the convenience and safety of working with C# objects. It allows developers to leverage advanced database features, optimize queries, and manage transactions efficiently, all within the context of an object-oriented programming model.
+
+In summary, ORM frameworks like EF Core provide a powerful abstraction layer that simplifies database interactions, enforces consistency between the object model and the database schema, and allows developers to focus on writing application logic rather than dealing with low-level database operations.

@@ -3,7 +3,7 @@ Installing PostgreSQL with Docker
 To run PostgreSQL in a Docker container, use the following command:
 
 docker run --name library-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=librarydb -p 5432:5432 -d postgres
-
+docker exec -it library-postgres psql -U postgres -c "CREATE DATABASE librarydb;"
 command explained:
 
 - `--name library-postgres`: Names the container `library-postgres`.
@@ -20,3 +20,10 @@ This command will:
 - Map port 5432 on your host to port 5432 in the container.
 - Run the container in detached mode using the official PostgreSQL image.
 
+Optional: You can create the database manually inside the running container using the following command:
+
+docker exec -it library-postgres psql -U postgres -c "CREATE DATABASE librarydb;" explained:
+
+- `docker exec -it library-postgres`: Executes a command in the running `library-postgres` container interactively.
+- `psql -U postgres`: Runs the PostgreSQL command-line tool as the `postgres` user.
+- `-c "CREATE DATABASE librarydb;"`: Executes the SQL command to create a new database named `librarydb`.

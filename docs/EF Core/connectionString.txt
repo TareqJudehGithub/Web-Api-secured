@@ -1,0 +1,24 @@
+EF Core connection string
+
+In EF Core, a connection string is used to specify the details required to connect to a database, such as the database server, database name, user credentials, and other settings.
+
+A typical connection string for a PostgreSQL database looks like this:
+```csharp
+"Host=localhost;Database=MyDatabase;Username=myuser;Password=mypassword"
+```
+
+In an ASP.NET Core application, the connection string is usually stored in the `appsettings.json` file:
+```json
+"ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Database=MyDatabase;Username=myuser;Password=mypassword"
+}
+```
+
+The connection string can then be used when configuring the DbContext in `Startup.cs` or `Program.cs`:
+```csharp
+// Db Context
+var connectionString = builder.Configuration.GetConnectionString("LibraryDb");
+builder.Services.AddDbContext<LibraryDbContext>(options =>
+options.UseNpgsql(connectionString)
+);
+```

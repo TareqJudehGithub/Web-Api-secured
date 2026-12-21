@@ -1,0 +1,13 @@
+What can EF Core do?
+
+Handling inserting, updating, deleting, and querying data in a database using C# objects.
+
+Instead of manually writing SQL queries for these operations, EF Core allows developers to work with C# objects and automatically translates the operations into the appropriate SQL commands for the underlying database.
+
+EF Core also handles relationships between tables, such as one-to-one, one-to-many, and many-to-many relationships. It manages foreign keys and navigation properties, ensuring that related data is correctly loaded and maintained. This allows developers to work with complex data models in an intuitive and object-oriented way without having to manually manage the underlying database relationships.
+
+Additionally, EF Core supports advanced features like change tracking, which automatically detects changes made to C# objects and persists them to the database, and concurrency control, which helps manage conflicts when multiple users attempt to update the same data simultaneously. These features further simplify database interactions and enhance the reliability and consistency of data operations in applications.
+
+EF Core also provides support for migrations, which allow developers to incrementally update the database schema as the application's data model evolves. This ensures that the database remains in sync with the application's object model without requiring manual intervention or complex SQL scripts.
+
+In summary, EF Core simplifies database interactions by providing an object-oriented approach to data access, managing relationships, handling advanced features like change tracking and concurrency control, and supporting schema migrations. This allows developers to focus on writing application logic while relying on EF Core to handle the complexities of database communication and data management.

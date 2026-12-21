@@ -1,0 +1,25 @@
+DB Set
+
+In EF Core, a DbSet<TEntity> represents a collection of entities of a specific type within the context. It allows querying and saving instances of the entity type.
+
+A typical DbSet property in a DbContext class looks like this:
+```csharp
+public DbSet<Customer> Customers { get; set; }
+public DbSet<Order> Orders { get; set; }
+```
+
+Key points:
+- DbSet<TEntity> properties correspond to tables in the database.
+- You can use DbSet to perform CRUD operations on the entities.
+- LINQ queries can be executed against DbSet to retrieve data from the database.
+- Changes made to entities in a DbSet are tracked by the DbContext and can be persisted to the database using SaveChanges().
+- DbSet also provides methods like Add, Update, Remove, and Find to manipulate entities directly.
+- DbSet can be used with asynchronous methods like AddAsync, FindAsync, and ToListAsync for better performance in asynchronous scenarios.
+- When using asynchronous methods, it is important to use the `await` keyword and mark the calling method as `async` to ensure proper asynchronous execution.
+- Example of using asynchronous methods with DbSet:
+```csharp
+public async Task<List<Customer>> GetCustomersAsync()
+{
+    return await _context.Customers.ToListAsync();
+}
+```

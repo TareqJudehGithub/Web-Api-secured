@@ -1,0 +1,12 @@
+Code First  vs Database First
+
+Code First:
+- The database schema is generated based on the C# classes (entities) defined in the application.
+- Developers define the data model using C# classes and configure relationships using Fluent API or data annotations.
+- Migrations are used to incrementally update the database schema as the model evolves.
+- Suitable for scenarios where the database does not exist initially or when the application drives the database design.
+
+Database First:
+- The database schema already exists, and EF Core generates the C# classes (entities) based on the existing database.
+- Changes to the database schema require updating the generated classes to reflect the changes.
+- Suitable for scenarios where the database is already designed and managed independently of the application.

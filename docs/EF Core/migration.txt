@@ -1,0 +1,33 @@
+Migrations in EF Core
+
+In Entity Framework Core (EF Core), migrations are used to manage changes to the database schema over time. They allow you to evolve your database schema as your application's data model changes, without losing existing data.
+
+To create a new migration, you can use the following command in the Package Manager Console:
+```powershell
+Add-Migration MigrationName
+```
+
+To apply the migration and update the database, use:
+```powershell
+Update-Database
+```
+
+Migrations generate code that describes the changes to the database schema, which EF Core uses to apply the changes to the database. This helps keep your database schema in sync with your application's data model.
+
+You can also use the `Remove-Migration` command to remove the last migration if it hasn't been applied to the database yet:
+```powershell
+Remove-Migration
+```
+
+Migration commands in EF Core help you manage the evolution of your database schema. The key commands include:
+- `Add-Migration MigrationName`: Creates a new migration with the specified name.
+For VS Code:
+$ dotnet ef migrations add InitialCreate
+
+- `Update-Database`: Applies pending migrations to the database.
+For VS Code:
+$ dotnet ef database update 
+
+- `Remove-Migration`: Removes the last migration if it hasn't been applied to the database yet.
+
+- `Script-Migration`: Generates a SQL script from migrations that can be used to update the database manually.  

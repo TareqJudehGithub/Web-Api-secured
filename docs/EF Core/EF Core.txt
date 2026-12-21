@@ -1,0 +1,36 @@
+Entity Framework(EF) Core 
+
+What is EF Core?
+
+EF Core is a lightweight, extensible, open-source, and cross-platform version of the popular Entity Framework data access technology. It is an object-relational mapper (ORM) that enables .NET developers to work with a database using .NET objects, eliminating the need for most of the data-access code that typically needs to be written.  
+
+Key features of EF Core include:
+- Cross-platform support
+- LINQ queries
+- Change tracking
+- Schema migrations
+- Concurrency control
+- Connection pooling
+- Batch processing
+
+why use EF Core instead of writing raw SQL?
+
+- Productivity: EF Core reduces the amount of boilerplate code needed for data access.
+- Maintainability: Changes to the database schema can be managed through migrations.
+- Abstraction: Developers can work with .NET objects rather than writing SQL queries.
+- Cross-database support: EF Core can work with multiple database providers with minimal changes.
+- Security: EF Core helps prevent SQL injection attacks by using parameterized queries.
+- Testability: EF Core allows for easier unit testing by using in-memory databases or mocking.  
+
+
+How does C# Code Interact with EF Core?
+
+In EF Core, C# code interacts with the database through a DbContext, which represents a session with the database and provides an API for querying and saving data. Developers define entity classes that map to database tables, and EF Core handles the translation between C# objects and database records. LINQ queries are used to retrieve data, and changes to entities are tracked and persisted to the database through SaveChanges(). 
+
+
+C# Code  => SQL => Database
+
+EF Core translates the LINQ queries written in C# into SQL commands that are executed against the database. The results are then mapped back to C# objects, allowing developers to work with data in an object-oriented manner without writing raw SQL.
+
+That is why we use ORM (Object-Relational Mapping) frameworks like EF Core to simplify database interactions in C# applications.
+
