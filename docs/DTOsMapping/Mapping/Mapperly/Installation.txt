@@ -1,0 +1,69 @@
+Installation
+
+To install Mapperly, you can use the NuGet package manager in your .NET project. Run the following command in the Package Manager Console:
+
+```
+Installing a stable version of Mapperly
+dotnet add package Riok.Mapperly --version 4.3.1
+```
+
+Next, create a new folder called Mapping in your project to organize your mapping configurations and classes.
+
+Inside Mapping folder, create a new class file for your mapping configurations, for example, `AutoMapper.cs`. This file will contain the mapping definitions using Mapperly.
+
+Here is an example of how you might define a mapping profile:
+
+```csharp
+using Riok.Mapperly.Abstractions;
+
+[Mapper]
+public partial class AutoMapper
+{
+  // Author => ReadAuthorDto
+  // In case the property name in source we're trying to map in the target is different, we use the [MapProperty] attribute to specify the mapping explicitly
+  [MapProperty(name on the source, name on the target)]
+  [MapProperty(nameof(Author.LastName), nameof(ReadAuthorDto.LastName))]
+
+  public partial ReadAuthorDto ToReadDto(Author source);
+
+  // CreateAuthorDto => Author
+  [MapperIgnoreTarget(nameof(Author.Id))]
+  public partial Author ToAuthor(CreateAuthorDto source);
+
+  // Author => UpdateAuthorDto (maps entity to DTO)
+  [MapperIgnoreSource(nameof(Author.Id))]
+  public partial UpdateAuthorDto ToUpdateDto(Author source);
+
+  // UpdateAuthorDto => Author (updates existing entity)
+  [MapperIgnoreTarget(nameof(Author.Id))]
+  public partial void UpdateEntity(UpdateAuthorDto source, Author target);
+}
+
+[Mapper] explained
+
+The `[Mapper]` attribute is used to indicate that the class is a Mapperly mapping profile. Mapperly will generate the necessary mapping code for all mappings defined within this class at compile time. This allows you to define your mappings in a centralized location and ensures that the mapping logic is consistent and maintainable across your application.
+
+Next, we register the mapping profile in the dependency injection container, typically in the `Program.cs` or `Startup.cs` file, depending on your project setup. For example:
+
+```csharp
+builder.Services.AddScoped<AutoMapper>();
+```
+
+After that, we inject AutoMapper into the classes where we need to perform object mappings. For example, in a service class, we can do the following:
+
+```csharp
+public class AuthorService
+{
+    private readonly AutoMapper _mapper;
+
+    public AuthorService(AutoMapper mapper)
+    {
+        _mapper = mapper;
+    }
+
+    public ReadAuthorDto GetAuthorDto(Author author)
+    {
+        return _mapper.ToReadDto(author);
+    }
+}
+```

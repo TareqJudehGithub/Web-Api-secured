@@ -2,6 +2,9 @@ Dependency Injection (DI) Explained
 
 Dependency Injection is a design pattern used to achieve Inversion of Control (IoC) between classes and their dependencies. Instead of a class creating its own dependencies, they are provided to the class from an external source, typically through constructor injection, property injection, or method injection.
 
+The container injects the dependencies into the class, typically through its constructor, ensuring that the class receives the required instances without having to create them itself. And this 
+where the name (Dependency Injection) comes from, as the dependencies are injected into the class rather than being created by the class itself.
+
 DI was introduced in .net version 2.0 and has been a fundamental part of the framework, especially with the advent of ASP.NET Core, which has built-in support for dependency injection.
 
 Note: DI is a design pattern and not framework feature. ASP.NET Core only implements this pattern through its built-in dependency injection container.

@@ -1,0 +1,23 @@
+Service Lifetimes in Dependency Injection
+
+In ASP.NET Core, services can have different lifetimes, which determine how long an instance of the service is kept and reused.
+
+1. Transient
+  - A new instance of the service is created each time it is requested.
+  - Suitable for lightweight, stateless services.
+
+2. Scoped
+  - A new instance of the service is created per scope, typically per HTTP request in web applications. When the request ends, the instance is disposed.
+  - Ideal for services that need to maintain state within a single request.
+
+3. Singleton
+  - A single instance of the service is created and shared throughout the application's lifetime. One instance per application lifetime.
+- Best for services that need to maintain state across the entire   application or are costly to instantiate.
+
+
+Why lifetimes matter?
+- Choosing the correct service lifetime is crucial for managing resource usage and application performance.
+- Using a transient service when a singleton is needed can lead to excessive resource consumption.
+- Using a singleton when a scoped service is required can cause unintended shared state and potential threading issues.
+- Understanding and correctly applying service lifetimes helps ensure that your application behaves as expected and uses resources efficiently.
+- If the service holds a state, choosing the wrong lifetime can lead to unexpected behavior and bugs.

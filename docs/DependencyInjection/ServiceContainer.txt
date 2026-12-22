@@ -1,0 +1,21 @@
+Service Container in Dependency Injection
+
+A service container, also known as a dependency injection container, is responsible for managing the creation, lifetime, and resolution of dependencies in an application. It acts as a central registry where services and their corresponding implementations are registered, and it provides instances of these services when requested.
+
+Key points:
+- The service container maintains a mapping between service types (interfaces or classes) and their implementations.
+- It handles the instantiation of services, including resolving their dependencies recursively.
+- It manages the lifetime of services, such as transient, scoped, or singleton.
+- Services are typically registered during the application startup and resolved through constructor injection or other injection methods.
+
+Example of registering services in ASP.NET Core:
+```csharp
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddTransient<IMyService, MyService>();
+    services.AddScoped<IOtherService, OtherService>();
+    services.AddSingleton<ISingletonService, SingletonService>();
+}
+```
+
+Explanation of 

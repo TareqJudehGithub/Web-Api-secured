@@ -1,5 +1,57 @@
 Contract Layer
 
+Contract:
+  A contract defines the expected behavior, inputs, and outputs of a component or layer within a system. It serves as an agreement between different parts of the application, ensuring that they interact in a consistent and predictable manner.
+
+Contract Layer:
 The contract layer defines the interfaces and contracts that the application exposes to external clients or other layers within the system. It specifies the expected inputs and outputs, typically using DTOs, and ensures that the communication between different parts of the system adheres to a well-defined structure.
 
 By using a contract layer, the internal implementation details of the application are hidden, promoting loose coupling and making it easier to evolve the system without breaking external dependencies.  
+
+Example of a contract, and a corresponding DTO:
+
+```csharp
+// Contract Interface
+public interface IUserService
+{
+    UserDto GetUserById(int id);
+    void CreateUser(CreateUserDto createUserDto);
+}
+
+// Corresponding DTOs
+public class UserDto
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Email { get; set; }
+}
+
+public class CreateUserDto
+{
+    public string Name { get; set; }
+    public string Email { get; set; }
+}
+```
+
+Example of contract and contract layer implementation:
+
+```csharp
+public class UserService : IUserService
+{
+    public UserDto GetUserById(int id)
+    {
+        // Implementation logic to retrieve user by ID
+        return new UserDto
+        {
+            Id = id,
+            Name = "John Doe",
+            Email = "john.doe@example.com"
+        };
+    }
+
+    public void CreateUser(CreateUserDto createUserDto)
+    {
+        // Implementation logic to create a new user
+    }
+}
+```

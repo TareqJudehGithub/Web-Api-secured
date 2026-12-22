@@ -44,3 +44,9 @@ public class ApplicationDbContext : DbContext
 services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection")));
 ```
+
+Why DbContext is a concrete class and not an interface?
+
+- DbContext is a concrete class because it contains the implementation for tracking changes, managing relationships, and interacting with the database. These responsibilities require a concrete implementation rather than just a contract.
+- Using a concrete class allows EF Core to provide a rich set of features and behaviors out of the box, which would be difficult to achieve with an interface alone.
+- While you can define an interface for your own abstraction over DbContext, the actual EF Core DbContext must be a concrete class to function correctly.

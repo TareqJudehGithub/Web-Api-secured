@@ -1,12 +1,21 @@
 Middlewares
 
+
+What is middleware?
+Middleware is software that sits between the incoming HTTP request and the outgoing HTTP response in an ASP.NET Core application. It can inspect, modify, or short-circuit requests and responses as they pass through the pipeline.
+and how does request pipeline ordering affect execution?
+
+The order in which middleware components are registered in the ASP.NET Core pipeline determines the sequence of request and response processing. Middleware registered first will handle requests before middleware registered later and can also handle responses after the subsequent middleware has executed. Incorrect ordering can lead to unexpected behavior, such as authentication or authorization middleware being bypassed.
+
+
+
+
   What are Middlewares?
     Middleware components process HTTP requests and responses in ASP.NET Core.
 
   Every middleware receives an HttpContext and a RequestDelegate. HttpContext contains request and response information. The RequestDelegate represents the next middleware in the pipeline.
 
    Middlewares can:
-
   - Inspect or modify the incoming request.
   - Decide whether to continue to the next middleware.
   - Execute the next middleware using await next(context).

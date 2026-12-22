@@ -1,0 +1,49 @@
+
+Seeded Data in EF Core
+
+In Entity Framework Core, seeded data refers to the initial set of data that is automatically inserted into the database when the database is created or migrated. This is useful for populating lookup tables, default values, or any other data that your application requires to function correctly.
+
+Example of seeding data in EF Core:
+```csharp
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    modelBuilder.Entity<MyEntity>().HasData(
+        new MyEntity { Id = 1, Name = "Sample 1" },
+        new MyEntity { Id = 2, Name = "Sample 2" }
+    );
+}
+```
+
+Explanation:
+- The `HasData` method is used to specify the initial data for the entity.
+- When the database is created or a migration is applied, EF Core will insert this data into the corresponding table.
+
+
+
+ public static async Task SeedAsync(IServiceProvider serviceProvider)
+  {
+    using var scope = serviceProvider.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+    // Check for any Authors data in the database
+    if (!await dbContext.Authors.AnyAsync())
+    {
+      var authors = new List<Author>
+      {
+        new Author { FirstName = "George", LastName = "Orwell", YearOfBirth = 1903 },
+        new Author { FirstName = "Jane", LastName = "Austen", YearOfBirth = 1775 },
+        new Author { FirstName = "Mark", LastName = "Twain", YearOfBirth = 1835 },
+        new Author { FirstName = "J.K.", LastName = "Rowling", YearOfBirth = 1965 },
+        new Author { FirstName = "Ernest", LastName = "Hemingway", YearOfBirth = 1899 }
+      };
+      await dbContext.Authors.AddRangeAsync(authors);
+      await dbContext.SaveChangesAsync();
+    }
+  }
+
+Explanation:
+- The `DataSeeder` class provides a centralized place to seed data into the database.
+- The `SeedAsync` method can be called during application startup to ensure that the necessary data is present.
+- The `IServiceProvider` parameter allows access to the application's services, such as the `DbContext`, to perform the seeding operations.
+- Inside the `SeedAsync` method, you would typically resolve the `DbContext` from the service provider and use it to add or update the seeded data.
+- After making changes to the `DbContext`, you would call `SaveChangesAsync` to persist the changes to the database.
+- Typically, you would also include error handling to manage any exceptions that might occur during the seeding process.

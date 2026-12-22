@@ -1,0 +1,3 @@
+Mapping
+
+Mapping refers to the process of converting data from one object type to another, such as from a DTO to a domain entity or vice versa. Mapperly is a library that facilitates this process by automating the conversion based on defined mapping configurations, reducing the need for manual mapping code and ensuring consistency across the application.

@@ -1,0 +1,9 @@
+Mapperly
+
+Mapperly is a library used for mapping between different object types, such as DTOs and domain entities. It helps automate the process of converting data from one representation to another, reducing boilerplate code and potential errors.
+
+With Mapperly, you can define mapping configurations and let the library handle the actual conversion, ensuring consistency and maintainability across your application.
+
+License: Free
+
+Mapperly works at compile time, generating the necessary mapping code before the application runs. This approach ensures high performance and early detection of mapping issues, providing a reliable and efficient way to handle object conversions.
