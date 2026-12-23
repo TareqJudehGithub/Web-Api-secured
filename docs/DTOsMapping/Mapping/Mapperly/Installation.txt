@@ -9,7 +9,7 @@ dotnet add package Riok.Mapperly --version 4.3.1
 
 Next, create a new folder called Mapping in your project to organize your mapping configurations and classes.
 
-Inside Mapping folder, create a new class file for your mapping configurations, for example, `AutoMapper.cs`. This file will contain the mapping definitions using Mapperly.
+Inside Mapping folder, create a new class file for your mapping configurations, for example, `AuthorMappingProfile.cs`. This file will contain the mapping definitions using Mapperly.
 
 Here is an example of how you might define a mapping profile:
 
@@ -45,22 +45,22 @@ public partial class AuthorMappingProfile
 
 The `[Mapper]` attribute is used to indicate that the class is a Mapperly mapping profile. Mapperly will generate the necessary mapping code for all mappings defined within this class at compile time. This allows you to define your mappings in a centralized location and ensures that the mapping logic is consistent and maintainable across your application.
 
-Next, we register the mapping profile in the dependency injection container, typically in the `Program.cs` or `Startup.cs` file, depending on your project setup. For example:
+Next, we register the mapping profile in the dependency injection container, typically in the `Program.cs` file, depending on your project setup. For example:
 
 ```csharp
 builder.Services.AddScoped<AuthorMappingProfile>();
 ```
 
-After that, we inject AutoMapper into the classes where we need to perform object mappings. For example, in a service class, we can do the following:
+After that, we inject AuthorMappingProfile into the classes where we need to perform object mappings. For example, in a service class, we can do the following:
 
 ```csharp
 public class AuthorService
 {        
-  private readonly AuthorMappingProfile _autoMapper;
-  
-  public AuthorsController(AuthorMappingProfile autoMapper)
+  private readonly AuthorMappingProfile _mapper;
+
+  public AuthorsController(AuthorMappingProfile mapper)
   {
-    _autoMapper = autoMapper;
+    _mapper = mapper;
   }
 }
 ```
