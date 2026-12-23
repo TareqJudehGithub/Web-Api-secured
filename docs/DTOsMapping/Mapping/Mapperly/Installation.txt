@@ -14,16 +14,17 @@ Inside Mapping folder, create a new class file for your mapping configurations, 
 Here is an example of how you might define a mapping profile:
 
 ```csharp
+using LibraryManagement.Api.Entities;
 using Riok.Mapperly.Abstractions;
 
+namespace LibraryManagement.Api.Mapping;
+
 [Mapper]
-public partial class AutoMapper
+public partial class AuthorMappingProfile
 {
   // Author => ReadAuthorDto
-  // In case the property name in source we're trying to map in the target is different, we use the [MapProperty] attribute to specify the mapping explicitly
-  [MapProperty(name on the source, name on the target)]
+  // In case the property name in source we're trying to map in the target is different
   [MapProperty(nameof(Author.LastName), nameof(ReadAuthorDto.LastName))]
-
   public partial ReadAuthorDto ToReadDto(Author source);
 
   // CreateAuthorDto => Author
@@ -39,6 +40,7 @@ public partial class AutoMapper
   public partial void UpdateEntity(UpdateAuthorDto source, Author target);
 }
 
+
 [Mapper] explained
 
 The `[Mapper]` attribute is used to indicate that the class is a Mapperly mapping profile. Mapperly will generate the necessary mapping code for all mappings defined within this class at compile time. This allows you to define your mappings in a centralized location and ensures that the mapping logic is consistent and maintainable across your application.
@@ -46,24 +48,19 @@ The `[Mapper]` attribute is used to indicate that the class is a Mapperly mappin
 Next, we register the mapping profile in the dependency injection container, typically in the `Program.cs` or `Startup.cs` file, depending on your project setup. For example:
 
 ```csharp
-builder.Services.AddScoped<AutoMapper>();
+builder.Services.AddScoped<AuthorMappingProfile>();
 ```
 
 After that, we inject AutoMapper into the classes where we need to perform object mappings. For example, in a service class, we can do the following:
 
 ```csharp
 public class AuthorService
-{
-    private readonly AutoMapper _mapper;
-
-    public AuthorService(AutoMapper mapper)
-    {
-        _mapper = mapper;
-    }
-
-    public ReadAuthorDto GetAuthorDto(Author author)
-    {
-        return _mapper.ToReadDto(author);
-    }
+{        
+  private readonly AuthorMappingProfile _autoMapper;
+  
+  public AuthorsController(AuthorMappingProfile autoMapper)
+  {
+    _autoMapper = autoMapper;
+  }
 }
 ```
