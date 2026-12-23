@@ -7,3 +7,10 @@ With Mapperly, you can define mapping configurations and let the library handle 
 License: Free
 
 Mapperly works at compile time, generating the necessary mapping code before the application runs. This approach ensures high performance and early detection of mapping issues, providing a reliable and efficient way to handle object conversions.
+
+
+Mapperly workflow:
+1. You define your mapping methods.
+2. The source generator examines your mapping definitions.
+3. It generates the implementation during compilation.
+4. Your application executes the generated C# code, performing the object mappings as defined.

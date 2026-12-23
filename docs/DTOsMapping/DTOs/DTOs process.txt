@@ -1,82 +1,53 @@
 DTO Process in steps
 
-1. Client Request: The client sends a request to the server, typically containing data that needs to be processed.
+  1. Client Request: The client sends a request to the server, typically containing data that needs to be processed.
 
-2. Request Validation: The server validates the incoming request data to ensure it meets the expected format, types, and constraints.
+  2. Model Binding and Deserialization: The server binds/deserializes the incoming request data into the corresponding request DTO.
 
-3. Mapping to DTO: The validated data is mapped to a corresponding DTO, which encapsulates the data for further processing within the application layer.
+  3. Request Validation: The server validates the populated DTO to ensure it meets the expected format, types, and constraints before processing it further.
 
-4. Application Layer Processing: The DTO is passed to the application layer, where it may be processed, transformed, or mapped to domain entities for business logic execution.
+  4. Controller/API Endpoint: Passes the validated request DTO to the application/service layer.
 
-5. Mapping to Response DTO: After processing, the resulting data is mapped to a response DTO in the controller, which structures the data for returning to the client.
+  5. Application Layer Processing: The DTO is passed to the application layer, where it may be processed, transformed, or mapped to domain entities for business logic execution.
 
-6. Response Validation: The response DTO may be validated to ensure it meets the expected structure and constraints before being sent back to the client.
+  6. Persistence/Data Operation: The application layer performs necessary data operations, such as reading, creating, updating, or deleting records in the database.
 
-7. Client Response: The server sends the response DTO back to the client, completing the request-response cycle.
+  7. After processing, the service or controller maps the resulting domain/entity data to a response DTO.
 
+  8. Client Response: The server sends the response DTO back to the client, completing the request-response cycle.
 
-In Create Operations:
-
-    // 1. We receive a CreateCategoryDTO, which contains the data needed to create a new category.
-    CreateCategory(CreateCategoryDto createDto, LibraryDbContext dbContext)
-  {
-    
-    // 2. Map the incoming CreateCategoryDto to the Category entity
-    var category = new Category
-    {
-      Name = createDto.Name
-    };
-
-    // 3. Add the new Category entity to the database and save changes.
-    dbContext.Categories.Add(category);
-    await dbContext.SaveChangesAsync();
-
-    // 4. Map the created Category entity to a ReadCategoryDto for the response.
-    var readDto = new ReadCategoryDto
-    {
-      Id = category.Id,
-      Name = category.Name
-    };
-
-    // 5. Return the ReadCategoryDto as the response.
-    return TypedResults.CreatedAtRoute(
-    readDto,
-    "GetCategoryById",
-    new { id = readDto.Id }
-    );
-  }
+  In summary:
+    Incoming data → Request DTO → Validation → Domain entity
+    Domain entity → Response DTO → HTTP response
 
 
-  // Summary of the Create Operation process:
-  - The client sends a request containing the data required to create a new resource.
-  - The server (The controller layer or the Minimal API endpoint) validates the request and maps the data to a CreateDTO.
-  - The CreateDTO is processed in the application layer and mapped to the corresponding domain entity.
-  - After creation, the resulting data is mapped to a ReadDTO and returned to the client as the response.
 
-In Update Operations:
-  The input becomes UpdateCategoryDto, which contains the data needed to update an existing category, and the output becomes a ReadCategoryDto representing the updated category.
+Create, Update, and Delete Operations:
 
-UpdateCategory(int id, Category updatedCategory, LibraryDbContext dbContext)
-  {
+  In Create Operations:
+    The server deserializes/binds the request into the CreateDTO
+    The server validates the populated CreateDTO
+    The service maps the validated DTO to a domain entity
+    The resource is created
+    Database changes are saved
+    The entity is mapped to a response DTO
+    201 Created response is returned if the creation is successful
 
-    var existingCategory = await dbContext.Categories.FindAsync(id);
+  In Update Operations:
+    Bind request to UpdateCategoryDto
+    Validate the request DTO
+    Find the existing entity
+    Return 404 Not Found if it does not exist
+    Map/update the DTO values onto the existing entity
+    Save changes
+    Map updated entity to ReadCategoryDto
+    Return 200 OK
 
-   // Input
-   var updatedDto = new 
-
-    existingCategory!.Name = updatedCategory.Name;
-    await dbContext.SaveChangesAsync();
-    return TypedResults.Ok(existingCategory);
-  }
-
-  - The client sends a request containing the data required to update an existing resource.
-  - The server validates the request and maps the data to an UpdateDTO.
-  - The UpdateDTO is processed in the application layer and mapped to the corresponding domain entity.
-  - After updating, the resulting data is mapped to a ReadDTO and returned to the client as the response.
-
-In Delete Operations:
-
-  - The client sends a request containing the identifier of the resource to be deleted.
-  - The server validates the request and maps the data to a DeleteDTO if necessary.
-  - The DeleteDTO is processed in the application layer to perform the deletion.
-  - After deletion, a response (often a ReadDTO or a status message) is returned to the client.
+  In Delete Operations:
+    Bind and validate id
+    Find the entity
+    Return 404 if absent
+    Delete it
+    Save changes
+    Return 204 No Content
+    A successful delete normally has no response DTO.
