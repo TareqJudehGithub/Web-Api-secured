@@ -54,7 +54,7 @@ builder.Services.AddScoped<AuthorMappingProfile>();
 After that, we inject AuthorMappingProfile into the classes where we need to perform object mappings. For example, in a service class, we can do the following:
 
 ```csharp
-public class AuthorService
+public class AuthorsController : ControllerBase
 {        
   private readonly AuthorMappingProfile _mapper;
 

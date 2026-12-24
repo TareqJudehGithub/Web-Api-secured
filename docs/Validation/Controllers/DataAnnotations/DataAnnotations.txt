@@ -1,0 +1,33 @@
+Data Annotations are attributes applied to model properties to enforce validation rules such as required fields, string length, and regular expressions.  
+
+They are commonly used in ASP.NET Core to automatically validate incoming data in models and DTOs.
+
+Key Features:
+- Easy to use and apply directly on model properties
+- Built-in validation attributes for common scenarios (e.g., Required, Range, StringLength, RegularExpression)
+- Automatic integration with ASP.NET Core model binding and validation
+- Customizable error messages
+- Supports both server-side and client-side validation in ASP.NET Core MVC
+
+
+Data annotations are from library System.ComponentModel.DataAnnotations;
+Make sure to include this namespace in your file:
+
+```csharp
+using System.ComponentModel.DataAnnotations;
+```
+
+Example:
+
+```csharp
+public class AuthorDto
+{
+    [Required]
+    public string Name { get; set; }
+
+    [Range(1, 120)]
+    public int Age { get; set; }
+}
+```
+
+

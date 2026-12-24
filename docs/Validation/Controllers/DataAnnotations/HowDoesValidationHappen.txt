@@ -1,0 +1,32 @@
+How does validation happen?
+
+In Controllers
+
+[ApiController] 
+  - When a request comes in, ASP.NET Core first deserializes the request JSON body into our DTO.
+  - If that succeeds, model binding occurs, and ASP.NET Core validates the model based on the data annotations.
+  - If the model is invalid, the `ModelState` will contain the validation errors. An automatic response with a 400 status code is returned if `[ApiController]` is used.
+  
+  This is part of what is called request pipeline processing in ASP.NET Core: A sequence of steps every request goes through before reaching the controller action (our code).
+
+  Note: We will get to in more details how the request pipeline works and how validation fits into it later in the ASP.NET Core request pipeline section.
+
+
+
+Validation happens automatically when model binding occurs. ASP.NET Core checks the data annotations applied to the model properties and populates the `ModelState` with any validation errors.
+
+Example:
+
+```csharp
+[HttpPost]
+public IActionResult CreateAuthor([FromBody] AuthorDto author)
+{
+    if (!ModelState.IsValid)
+    {
+        return BadRequest(ModelState);
+    }
+
+    // Proceed with creating the author
+    return Ok();
+}
+```

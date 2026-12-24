@@ -1,0 +1,17 @@
+Required
+
+The `[Required]` attribute is used to indicate that a property must have a value. It ensures that the property is not null or empty.
+
+- Required attribute rejects empty strings and whitespace-only strings.
+- Required attribute also the length of the string is at least 1 character, so no need to use [MinLength(1)] along side it.
+
+
+Example:
+
+```csharp
+public class AuthorDto
+{
+    [Required]
+    public string Name { get; set; }
+}
+``` 

@@ -1,0 +1,13 @@
+FluentValidation Rules
+
+- `RuleFor(x => x.Property)`: Defines a validation rule for a specific property.
+- `.NotEmpty()`: Ensures that the property is not empty.
+- `.NotNull()`: Ensures that the property is not null.
+- `.Length(min, max)`: Validates that the string property length falls within the specified range.
+- `.InclusiveBetween(min, max)`: Validates that a numeric property falls within the specified range.
+- `.Matches(pattern)`: Validates that the property matches the specified regular expression pattern.
+- `.EmailAddress()`: Validates that the property contains a valid email address.
+- `.Equal(otherProperty)`: Ensures that the property is equal to another property.
+- `.Must(predicate)`: Allows for custom validation logic using a predicate function.
+- '.WithMessage()': Specifies a custom error message for the validation rule. 
+-'.When()': Specifies a condition under which the validation rule should be applied.

@@ -1,0 +1,11 @@
+Data Annotations Rules
+
+- `[Required]`: Ensures that a property is not null or empty.
+- `[StringLength(maximumLength)]`: Specifies the maximum length of a string property.
+- `[Range(minimum, maximum)]`: Validates that a numeric property falls within a specified range.
+- `[RegularExpression(pattern)]`: Validates that a property matches a specified regular expression pattern.
+- `[EmailAddress]`: Validates that a property contains a valid email address.
+- `[Compare(otherProperty)]`: Ensures that two properties have the same value.
+- `[Phone]`: Validates that a property contains a valid phone number.
+- `[Url]`: Validates that a property contains a valid URL.
+- `[CreditCard]`: Validates that a property contains a valid credit card number.

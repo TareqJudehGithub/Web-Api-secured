@@ -12,7 +12,7 @@ In ASP.NET Core, services can have different lifetimes, which determine how long
 
 3. Singleton
   - A single instance of the service is created and shared throughout the application's lifetime. One instance per application lifetime.
-- Best for services that need to maintain state across the entire   application or are costly to instantiate.
+- Best for services that need to maintain state across the  entire   application or are costly to instantiate.
 
 
 Why lifetimes matter?
@@ -21,3 +21,9 @@ Why lifetimes matter?
 - Using a singleton when a scoped service is required can cause unintended shared state and potential threading issues.
 - Understanding and correctly applying service lifetimes helps ensure that your application behaves as expected and uses resources efficiently.
 - If the service holds a state, choosing the wrong lifetime can lead to unexpected behavior and bugs.
+
+
+Summary: 
+- Singleton: one instance for the application's lifetime.
+- Scoped: one instance per HTTP request.
+- Transient: a new instance each time it's requested.

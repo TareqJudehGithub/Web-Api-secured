@@ -1,0 +1,19 @@
+Data Annotations vs FluentValidation
+
+Key Differences:
+- Data Annotations are attributes applied directly to model properties, while FluentValidation uses separate validator classes.
+- Data Annotations are built into .NET, whereas FluentValidation is an external library.
+- FluentValidation provides a fluent interface for defining complex validation rules, making it more flexible and maintainable for larger projects.
+- Data Annotations are simpler and easier to use for basic validation scenarios.
+- FluentValidation supports asynchronous validation, which can be useful for scenarios like checking uniqueness in a database.
+- Data Annotations integrate automatically with ASP.NET Core model binding, while FluentValidation requires explicit configuration in the dependency injection container.
+- FluentValidation allows for more granular control over validation logic and error messages.
+
+- Note: FluentValidation Unlike with data annotations used with the API control attribute, invalid requests are not stopped before our code runs. They enter the handler and it is our code that rejects them.
+There's a way around this by using middleware or filters to automatically validate requests before they reach the handler. We will cover that in the Filters section soon.
+
+
+So when do we use Data Annotations and when do we use FluentValidation?
+
+  - Use Data Annotations for simple validation scenarios where you need basic checks like required fields, string length, or regular expressions.
+  - Use FluentValidation when you need more complex validation logic, asynchronous validation, or want to keep your validation rules separate from your models for better maintainability.

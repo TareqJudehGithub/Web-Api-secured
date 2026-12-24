@@ -1,0 +1,17 @@
+FluentValidation v12.2.0
+
+FluentValidation is a popular .NET library for building strongly-typed validation rules for your models. It allows you to define validation logic in a fluent, readable manner, making it easier to maintain and test.
+
+In FluentValidation, you define separate validator classes for your models, specifying the rules that each property must satisfy. This keeps your validation logic cleanly separated from your DTO models and controllers.
+
+FluentValidations works with both Minimal APIs and traditional ASP.NET Core controllers.
+
+Key Features:
+- Strongly-typed validation rules
+- Fluent interface for defining rules
+- Support for complex object graphs
+- Integration with ASP.NET Core and other .NET frameworks
+- Customizable error messages
+- Support for asynchronous validation
+- Extensible with custom validators
+

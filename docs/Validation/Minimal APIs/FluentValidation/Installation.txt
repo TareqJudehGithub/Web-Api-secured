@@ -1,19 +1,6 @@
-FluentValidation v12.2.0
-
-FluentValidation is a popular .NET library for building strongly-typed validation rules for your models. It allows you to define validation logic in a fluent, readable manner, making it easier to maintain and test.
-
-Key Features:
-- Strongly-typed validation rules
-- Fluent interface for defining rules
-- Support for complex object graphs
-- Integration with ASP.NET Core and other .NET frameworks
-- Customizable error messages
-- Support for asynchronous validation
-- Extensible with custom validators
-
 Installing and setting up FluentValidation
 
-To install FluentValidation in your .NET project, you can use the NuGet Package Manager or the .NET CLI. Look for the package `FluentValidation.AspNetCore` by Jeremy Skinner.
+To install FluentValidation in your .NET project, you can use the NuGet Package Manager or the .NET CLI. Look for the package `FluentValidation  v 12.2.0` and `FluentValidation.DependencyInjectionExtensions` by Jeremy Skinner.
 
 For example, using the .NET CLI:
 ```
@@ -21,14 +8,6 @@ dotnet add package FluentValidation v 12.2.0
 dotnet add package FluentValidation.DependencyInjectionExtensions
 ```
 Please do note that v11 are not deprecated, but this guide focuses on v12.2.0.
-
-Next, in Program.cs you need to configure FluentValidation with the dependency injection container. Add the following lines:
-
-```csharp
-var builder = WebApplication.CreateBuilder(args);
-// Add services to the Dependency Injection (DI) container.
-builder.Services.AddValidatorsFromAssemblyContaining<YourValidatorClass>();
-```
 
 After that, create a separate folder (validators) in your project to store all your validator classes. Each validator should inherit from `AbstractValidator<T>` where `T` is the type of the model you want to validate.
 
@@ -48,6 +27,14 @@ public class YourModelValidator : AbstractValidator<YourModel>
 ```
 
 Refer to file CreateOrderRequestValidator for an example of how to implement a validator for the `CreateOrderRequest` model.
+
+Next, in Program.cs you need to configure FluentValidation with the dependency injection container. Add the following lines:
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+// Add services to the Dependency Injection (DI) container.
+builder.Services.AddValidatorsFromAssemblyContaining<YourValidatorClass>();
+```
 
 Finally, in the controller, you can inject the validator and use it to validate incoming requests. For example:
 
@@ -80,3 +67,11 @@ public class YourController : ControllerBase
     }
 }
 ```
+Explanation:
+    ValidateAsync is used to asynchronously validate a model instance against the defined validation rules in the corresponding validator class. It returns a `ValidationResult` object that contains information about whether the validation succeeded and any validation errors that occurred.
+
+So to summarize FluentValidation installation and setup:
+  - Install the necessary NuGet packages (`FluentValidation` and `FluentValidation.DependencyInjectionExtensions`).
+  - Create validator classes for your models by inheriting from `AbstractValidator<T>`.
+  - Configure FluentValidation in the dependency injection container in `Program.cs`.
+  - Inject and use the validators in your controllers or minimal API endpoints to validate incoming requests.

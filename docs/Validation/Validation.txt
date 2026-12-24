@@ -1,0 +1,22 @@
+Validation
+
+Validation is about protecting our application from invalid or malicious data.  
+Validation in ASP.NET Core is the process of ensuring that the data received by the application meets certain criteria before it is processed. This helps prevent invalid data from causing errors or unexpected behavior.
+
+Common validation techniques include:
+- Data annotations: Attributes applied to model properties to enforce rules such as required fields, string length, and regular expressions.
+- Custom validation attributes: User-defined attributes for more complex validation logic.
+- Fluent validation: Using a fluent API to define validation rules for models.
+
+Example using data annotations:
+
+```csharp
+public class AuthorDto
+{
+    [Required]
+    public string Name { get; set; }
+
+    [Range(1, 120)]
+    public int Age { get; set; }
+}
+```
