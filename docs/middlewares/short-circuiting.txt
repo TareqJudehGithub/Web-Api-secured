@@ -1,0 +1,9 @@
+Short-circuiting middleware
+
+Short-circuiting middleware is middleware that can stop the request pipeline before it reaches the controller. This means that the middleware handles the request and response itself without passing control to the next middleware.
+
+Examples of short-circuiting middleware include:
+- HTTPS redirection middleware, which redirects HTTP requests to HTTPS.
+- Authorization middleware, which rejects unauthorized requests.
+
+If a middleware short-circuits the pipeline, any middleware registered after it will not execute for that request.

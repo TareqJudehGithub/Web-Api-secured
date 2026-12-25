@@ -1,0 +1,16 @@
+Use() is an extension method used to add middleware to the ASP.NET Core request pipeline. It takes a delegate that represents the middleware logic and returns the application builder for chaining additional middleware.
+
+Example:
+
+```csharp
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Before Request");
+    await next();
+    Console.WriteLine("After Request");
+});
+```
+
+Use is a low-level method for adding middleware to the request pipeline. It allows you to define inline middleware logic directly within the application builder.
+
+Use is rarely used, instead we use higher-level middleware such as UseRouting, UseEndpoints, and custom middleware classes that encapsulate the middleware logic. They are convenient wrappers around the low-level Use Method.

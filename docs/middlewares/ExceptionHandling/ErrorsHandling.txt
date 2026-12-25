@@ -1,0 +1,16 @@
+Exception Handling
+
+  UseExceptionHandler middleware is used to handle exceptions globally in an ASP.NET Core application. It provides a centralized mechanism to catch and process unhandled exceptions, ensuring consistent error responses and preventing application crashes.
+
+  builder.Services.AddProblemDetails();
+  var app = builder.Build();
+
+  // Use middleware group
+  app.UseExceptionHandler();
+
+  Explaination:
+    The `UseExceptionHandler` middleware catches exceptions thrown during request processing and generates an appropriate error response.
+    It ensures that unhandled exceptions do not crash the application and provides a centralized place to handle errors.
+
+
+  Important note: We should distinguish between exceptions and other types of errors, such as validation errors or client-side errors. The `UseExceptionHandler` middleware is specifically designed to handle unhandled exceptions that occur during request processing.

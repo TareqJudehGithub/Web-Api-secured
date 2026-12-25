@@ -1,0 +1,26 @@
+Request Pipeline and Program.cs
+
+ var app = builder.Build();
+  Builds the WebApplication and creates the HTTP request pipeline. Services can no longer be added after this point.
+
+  Everything BEFORE var app = builder.Build(); is service registration, and where we 
+  configure the dependency injection (DI) container for services.
+
+  var app = builder.Build(); has nothing to do with the Request Pipeline, it just set
+  things up.
+
+  Everything after var app = builder.Build(); is middleware registration and request pipeline configuration. It is where we configure what happens at runtime. 
+
+There are two kinds of calls, and it's important to understand the difference between them.
+
+  The first kind is calling the UseSomething methods on the app object, like UseHttpsRedirection. These calls register middleware, so they define the request pipeline. Order matters for these calls.
+  Example: UseHttpsRedirection, UseAuthentication, UseAuthorization.
+
+  The second kind of calls don't register middleware, they register endpoints with the routing system. For these the order doesn't matter. 
+  Example: MapControllers, MapGet, MapPost.
+
+  It is best to group all UseSomething middleware calls together and place them before the MapSomething calls, like MapControllers.
+
+  To summarize:
+    1. We configure the services, we build the app, then we configure middleware, and then we register endpoints.
+    2. Then at the very last line, app.run starts the application and begins listening for requests.

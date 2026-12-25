@@ -1,0 +1,44 @@
+Request Pipeline
+
+  The request pipeline in a web application defines the sequence of middleware components that process incoming HTTP requests and generate responses. 
+  Each middleware component can perform operations such as authentication, logging, routing, and response modification before passing the request to the next component in the pipeline.
+
+  In frameworks like ASP.NET Core, the request pipeline is configured in the building phase of the application, where middleware components are added in the app configuration.
+
+  Request pipeline is configured in Program.cs during the application startup.
+
+  Example of configuring the request pipeline in ASP.NET Core
+    var builder = WebApplication.CreateBuilder(args);
+    // Add services to the container.
+    builder.Services.AddControllers();
+
+    // Build the application
+    var app = builder.Build();
+    app.MapControllers();
+
+
+  The order of middleware is crucial because it determines how requests are handled and how responses are generated. Misordering middleware can lead to unexpected behavior, such as authentication not being applied correctly or static files not being served as intended.
+
+  Common middleware components in an ASP.NET Core request pipeline include:
+  - `UseHttpsRedirection`: Redirects HTTP requests to HTTPS. 
+    So that communication is always secured over HTTPS. Should always be top of the middleware pipeline.
+
+  - `UseStaticFiles`: Serves static files like HTML, CSS, and JavaScript.
+
+  - `UseRouting`: Adds route matching to the middleware pipeline.
+
+  - `UseAuthentication`: Enables authentication capabilities.
+    Verifies the identity of the user making the request, for example by checking cookies or a JWTtoken.
+
+  - `UseAuthorization`: Enforces authorization rules.
+    Checks if the authenticated user has the necessary permissions to access the requested resource. 
+    UseAuthorization always comes after UseAuthentication in the middleware pipeline. A good example why order matters in Request Pipeline.
+
+  - `UseRouting`: Matches incoming requests to the right endpoint based on the defined routes (URL and HTTP method).
+  
+  - UseMiddleware<>: Adds a custom middleware (custom class) to the pipeline. The generic parameter specifies the middleware class to be used.
+  
+  - `MapControllers`: Maps attribute-routed controllers.
+  - `UseEndpoints`: Executes the matched endpoint for Minimal APIs and controllers.
+
+  Understanding and correctly configuring the request pipeline is essential for building secure, efficient, and maintainable web applications.

@@ -33,8 +33,13 @@ Next, in Program.cs you need to configure FluentValidation with the dependency i
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the Dependency Injection (DI) container.
-builder.Services.AddValidatorsFromAssemblyContaining<YourValidatorClass>();
+builder.Services.AddValidatorsFromAssemblyContaining<CreateCategoryDtoValidator>();
 ```
+
+We can also use Scoped to register individual validators if needed:
+    builder.Services.AddScoped<IValidator<CreateCategoryDto>, CreateCategoryDtoValidator>();
+    builder.Services.AddScoped<IValidator<UpdateCategoryDto>, UpdateCategoryDtoValidator>();
+
 
 Finally, in the controller, you can inject the validator and use it to validate incoming requests. For example:
 

@@ -1,0 +1,33 @@
+  What is a middleware?
+    A middleware is a software component that is assembled into the request pipeline to handle requests and responses. Each middleware can perform operations on the incoming request, decide whether to pass it to the next middleware, and perform operations on the outgoing response, or reject the request and stop the pipeline sending back a response.
+    
+    Middleware components process HTTP requests and responses in ASP.NET Core.
+
+     Middleware components form a pipeline. Request execution travels through the pipeline from the first middleware to the last. Response execution travels back through the pipeline in reverse order.
+
+    Each middleware operate on HTTP Context, which encapsulates all HTTP-specific information about an individual HTTP request and response.
+    The HTTP Context is the object that flows through the middleware pipeline, allowing each middleware to access and manipulate request and response data.
+
+  Middlewares order
+    Middleware order is important because it determines:
+    - Which middleware processes a request first.
+    - Which middleware can stop request processing.
+    - Whether a middleware is executed before or after another middleware.
+    - The order in which middleware components process the response.
+
+    Middleware registered first can perform logic before middleware registered later and execute additional logic after that later middleware completes.
+
+    ASP.NET Core provides several built-in middleware components, it is 
+    up to us to pick the ones we need and register them in the RIGHT order within the request pipeline.
+
+  Middleware class ASP.NET Core convention:
+    - A constructor that accepts a RequestDelegate parameter.
+    - An Invoke or InvokeAsync (a public method) method that handles/takes an HTTP request and returns a task, and optionally calls the next middleware in the pipeline.
+
+
+  So in summary, middlewares can:
+  - Inspect or modify the incoming request.
+  - Decide whether to continue to the next middleware.
+  - Execute the next middleware using await next(context).
+  - Inspect or modify the response after the next middleware completes.
+  - Handle the request without calling the next middleware.

@@ -1,0 +1,36 @@
+HTTP Context
+
+HTTP context represents all the information about an individual HTTP request and response. In ASP.NET Core, it is encapsulated in the HttpContext class, which is available in middleware and controllers.
+
+Every time a request arrives at our application, ASP.NET Core creates one HTTP context instance for that request.
+This object contains everything about the current HTTP interaction, the incoming request, the outgoing response, and some additional information.
+It is the object that flows through the entire pipeline, passed from one middleware to the next.
+
+Key properties of HttpContext include:
+  - Request: Contains information about the incoming HTTP request, such as headers, query string, and body.
+  - Response: Represents the outgoing HTTP response, allowing you to set status codes, headers, and the response body.
+  - User: Represents the authenticated user making the request.
+  - Items: A key-value collection for sharing data between middleware components during the request processing.
+
+Middleware can access and manipulate the HttpContext to implement cross-cutting concerns like logging, authentication, and error handling.
+
+
+
+
+Example: 
+  var app = builder.Build();
+
+  // Use middleware group
+  app.UseHttpsRedirection();
+  app.Use(async (context, next) =>
+  {
+      var stopwatch = Stopwatch.StartNew();
+      await next();
+
+      stopwatch.Stop();
+      context.Response.Headers["X-Response-Time-Ms"] = stopwatch.ElapsedMilliseconds.ToString();
+  });
+
+    Everything above "await next" runs on the way in, when the request is traveling through the pipeline toward our endpoint.
+
+    Everything below runs on the way out, when the response is traveling back to the client.

@@ -1,0 +1,30 @@
+Request Delegate
+
+RequestDelegate is a delegate that represents the next middleware in the ASP.NET Core request pipeline. It is used to pass control from one middleware to the next.
+
+In custom middleware, RequestDelegate is typically stored in a private readonly field and invoked within the InvokeAsync method to continue processing the request.
+
+
+ASP.NET Core passes the delegate to the constructor when it creates the middleware:
+
+```csharp
+public RequestLoggingMiddleware(RequestDelegate requestDelegate)
+{
+    _next = requestDelegate;
+}
+```
+
+InvokeAsync is the middleware method convention recognized by ASP.NET Core:
+
+  public async Task InvokeAsync(HttpContext context)
+
+  It receives HttpContext for the current request.
+  
+  example:
+
+  public async Task InvokeAsync(HttpContext context)
+  {
+      Console.WriteLine("Before Request");
+      await _next(context);
+      Console.WriteLine("After Request");
+  }

@@ -32,16 +32,18 @@ Middlewares in Program.cs
   var app = builder.Build();
   Builds the WebApplication and creates the HTTP request pipeline. Services can no longer be added after this point.
 
+  Everything BEFORE var app = builder.Build(); is service registration, and where we configure the dependency injection (DI) container for services.
+
+  var app = builder.Build(); has nothing to do with the Request Pipeline, it just set
+  things up.
+
+  Everything after var app = builder.Build(); is middleware registration and request pipeline configuration. It is where we configure what happens at runtime. 
+
   if (app.Environment.IsDevelopment())
   {
-      app.UseSwagger();
-      app.UseSwaggerUI();
+      // Only in development environment, register the following services.  Usually includes Swagger and other development-specific middleware.
   }
-    In the Development environment only:
-
-    - app.UseSwagger() serves the Swagger/OpenAPI JSON document.
-    - app.UseSwaggerUI() serves the Swagger browser interface.
-
+ 
   app.UseHttpsRedirection();
     Redirects HTTP requests to HTTPS when a HTTPS endpoint is available.
 
