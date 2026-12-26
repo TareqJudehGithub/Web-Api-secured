@@ -1,0 +1,9 @@
+Handler Invocation
+
+Handler invocation refers to the process of executing a specific handler function within a middleware pipeline.
+This typically occurs after the middleware has processed the incoming request and determined the appropriate handler to handle it.
+
+During handler invocation, the middleware framework will call the handler function, passing in the necessary context, such as the request and response objects. The handler then performs the required operations, such as processing the request data, interacting with services or databases, and generating the response.
+
+Proper handler invocation ensures that the request is handled correctly and that the response is returned to the client in a timely manner. It is a crucial step in the middleware pipeline, as it bridges the gap between request processing and response generation.
+

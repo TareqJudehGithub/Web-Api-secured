@@ -1,0 +1,94 @@
+Validation - Pipeline concern - IActionFilter
+
+What is IActionFilter?
+
+`IActionFilter` is an interface in ASP.NET Core that allows you to run custom logic before and after an action method executes. It is commonly used for cross-cutting concerns such as validation, logging, and authorization.
+
+Action filters are part of the filter pipeline and can be applied globally, at the controller level, or at the action method level. They provide a way to encapsulate cross-cutting concerns that need to be executed around the action method invocation.
+
+Implementing an `IActionFilter` involves creating a class that implements the interface and overriding the `OnActionExecuting` and `OnActionExecuted` methods. The `OnActionExecuting` method runs before the action method, and the `OnActionExecuted` method runs after the action method.
+
+Implementing a log filter in LibraryManagement.Api 
+
+1. Create a new class `LogActionFilter` under Filters folder that implements `IActionFilter`.
+
+    using System;
+    using Microsoft.AspNetCore.Mvc.Filters;
+
+    namespace LibraryManagement.Api.Filters;
+
+    public class LogActionFilter : IActionFilter
+    {
+    private readonly ILogger _logger;
+    public LogActionFilter(ILogger logger)
+    {
+        _logger = logger;
+    }
+
+    // Before the action
+    public void OnActionExecuting(ActionExecutingContext context)
+    {
+        var actionName = context.ActionDescriptor.DisplayName;
+        _logger.LogInformation("Executing action: {ActionName}", actionName);
+
+        foreach (var argument in context.ActionArguments)
+        {
+        _logger.LogInformation(
+            " Arguments: {Name} = {Value}", argument.Key, argument.Value
+        );
+        }
+    }
+    // After the action
+    public void OnActionExecuted(ActionExecutedContext context)
+    {
+        // Action name
+        var actionName = context.ActionDescriptor.DisplayName;
+        var statusCode = context.HttpContext.Response.StatusCode;
+        _logger.LogInformation("Executed action: {ActionName}, Status: {statusCode}", actionName, statusCode);
+    }
+    }
+    
+2. Register the filter in Program.cs
+    builder.Services.AddScoped<LogActionFilter>();
+
+3. Apply the filter to controllers or actions
+
+    You can apply the filter to a specific controller or action using the `[ServiceFilter]` attribute. For example:
+
+    [ServiceFilter(typeof(LogActionFilter))]
+    public class AuthorsController : ControllerBase
+    {
+        // Controller actions
+    }
+
+    Alternatively, you can apply the filter to a specific action within a controller:
+
+    public class AuthorsController : ControllerBase
+    {
+        [ServiceFilter(typeof(LogActionFilter))]
+        public IActionResult GetAuthors()
+        {
+            // Action logic
+        }
+    }
+
+
+Unlike TypeFilter, ServiceFilter resolves the filter instance from the dependency injection container. Therefore, LogActionFilter must be registered as a service, which this project does with AddScoped<LogActionFilter>() in Program.cs.
+
+The resolved filter executes around each controller action. In LogActionFilter.cs, OnActionExecuting logs the action name and its arguments before the action runs, while OnActionExecuted logs the action name and HTTP status code afterward.
+
+IActionFilter is useful for scenarios where you want to enforce validation or other cross-cutting concerns consistently across your application without having to repeat the logic in each controller action. By implementing it as a filter, you can centralize the logic and ensure it is applied uniformly.  
+
+IActionFilter provides validation during model binding, allowing you to intercept and validate the incoming request data before it reaches the action method. This ensures that only valid data is processed by your application, reducing the risk of errors and improving overall reliability.  
+
+
+data annotations populate ModelState, while the IActionFilter checks that state and can produce a custom response.
+
+Flow:
+
+Model binding deserializes JSON.
+DataAnnotations validate the DTO.
+Validation errors are added to ModelState.
+ValidateModelFilter detects invalid state.
+It returns 400 Bad Request before CreateOrder executes.
+One nuance: [ApiController] already performs step 4 automatically. Your filter is useful if you want a custom validation response or additional action-level checks.

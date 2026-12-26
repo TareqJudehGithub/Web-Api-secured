@@ -1,0 +1,13 @@
+Filter Pipeline
+
+A filter pipeline refers to the sequence of filters that are applied to an incoming request before it reaches the handler. Filters can perform various tasks such as authentication, authorization, logging, and request modification.
+
+Each filter in the pipeline has the opportunity to inspect and modify the request and response objects. Filters can also short-circuit the pipeline, preventing further processing if certain conditions are met.
+
+Properly configuring the filter pipeline ensures that requests are processed consistently and that necessary pre- and post-processing steps are applied before and after the handler invocation.
+
+Filter pipeline is already partially set up for us, the API controller attribute, for example, automatically adds a validation step to the filter pipeline. This is why Data Annotations validation just works in controllers, without any extra configuration.
+
+
+In controllers, when a request reaches a controller, it doesn't go straight to our handler method. It first passes to an internal pipeline specific to controllers, called the filter pipeline.
+The filter pipeline is a small, separate pipeline that only runs for controller actions, after the request has passed through the global middleware pipeline but before the action method is invoked.

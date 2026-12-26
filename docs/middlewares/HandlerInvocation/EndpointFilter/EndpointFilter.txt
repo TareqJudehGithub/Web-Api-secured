@@ -1,0 +1,75 @@
+Endpoint Filter 
+
+An endpoint filter is a piece of code that wraps a specific endpoint or a group of endpoints.
+
+an endpoint filter runs after model binding. which for example enables us to validate the incoming DTO before the handler method executes. In controllers this is done for us automatically.
+
+After model binding, in minimal APIs, there is no automatic validation step. The handler method runs immediately.
+That's why we have to call the validator manually in every handler.
+But this doesn't mean we are stuck with the duplication.
+Minimal APIs have their own mechanism for running code before the handler. It's called an endpoint filter, and it works differently from middleware.
+
+
+Example of extracting Endpoint Filter into a separate class to prevent code duplication in minimal API endpoints
+
+  1. Create a folder named `Filters` in your project and add the `ValidationFilter` class inside it.
+
+    using System;
+    using FluentValidation;
+    using LibraryManagement.Api.DTOs;
+
+    namespace LibraryManagement.Api.Filters;
+
+    public class ValidationFilter<T> : IEndpointFilter where T : class
+    {
+      public async ValueTask<object?> InvokeAsync(
+        EndpointFilterInvocationContext context,
+        EndpointFilterDelegate next)
+      {
+        var dto = context.Arguments.OfType<T>().FirstOrDefault();
+        var validator = context.HttpContext.RequestServices
+        .GetRequiredService<IValidator<T>>();
+
+        var validationResult = await validator.ValidateAsync(dto!);
+        if (!validationResult.IsValid)
+        {
+          return Results.ValidationProblem(validationResult.ToDictionary());
+        }
+        return await next(context);
+      }
+    }
+
+
+      Explanation of code: 
+      - The `ValidationFilter<T>` class implements the `IEndpointFilter` interface.
+        - `where T : class` explained: This constraint ensures that the generic type parameter `T` is a reference type, which is necessary for model binding and validation to work correctly with DTOs.
+
+      - The `InvokeAsync` method is called before the endpoint handler executes.
+        Parameters: EndpointFilterInvocationContext context 
+          This parameter provides access to the endpoint arguments, HTTP context, and other relevant information for the current request.
+
+        Parameters: EndpointFilterDelegate next
+        This delegate represents the next filter or the actual endpoint handler in the pipeline. It should be invoked to continue the request processing.
+        
+      - `context.Arguments.OfType<T>().FirstOrDefault()`  
+          retrieves the DTO from the endpoint arguments.
+      - The validator is resolved from the dependency injection 
+          container using `context.HttpContext.RequestServices.GetRequiredService<IValidator<T>>()`.
+      - The DTO is validated using `validator.ValidateAsync(dto!)`
+      - If the validation fails, a `ValidationProblem` result is returned.
+      - If the validation succeeds, the next delegate in the pipeline is invoked using `await next(context)`.
+
+
+  2. Apply the `ValidationFilter` to the endpoint group.
+      ```csharp group
+        .MapPost("/", CreateCategory)
+        .AddEndpointFilter<ValidationFilter<CreateCategoryDto>>();
+      ```
+
+      ```csharp group
+      group.MapPut("/{id:int}", UpdateCategory)
+      .AddEndpointFilter<ValidationFilter<UpdateCategoryDto>>();
+      ```
+   
+
+      
