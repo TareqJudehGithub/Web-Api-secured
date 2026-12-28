@@ -7,10 +7,12 @@ Request Pipeline
 
   Request pipeline is configured in Program.cs during the application startup.
 
-  Example of configuring the request pipeline in ASP.NET Core
+  Example of configuring the request pipeline in ASP.NET Core:
     var builder = WebApplication.CreateBuilder(args);
     // Add services to the container.
     builder.Services.AddControllers();
+
+    builder.Build() creates the WebApplication and initializes the application infrastructure. The middleware pipeline is then configured through calls such as UseExceptionHandler(), UseHttpsRedirection(), and custom middleware registration.
 
     // Build the application
     var app = builder.Build();
@@ -39,6 +41,5 @@ Request Pipeline
   - UseMiddleware<>: Adds a custom middleware (custom class) to the pipeline. The generic parameter specifies the middleware class to be used.
   
   - `MapControllers`: Maps attribute-routed controllers.
-  - `UseEndpoints`: Executes the matched endpoint for Minimal APIs and controllers.
 
   Understanding and correctly configuring the request pipeline is essential for building secure, efficient, and maintainable web applications.

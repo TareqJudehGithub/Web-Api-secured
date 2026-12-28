@@ -6,7 +6,7 @@ Eager Loading:
 Eager loading is the process of loading related data along with the main entity in a single query. This is typically done using the `Include` method.
 Eager Loading comes with the advantage of reducing the number of queries sent to the database.
 
-The Include() tell EF Core to join the related entity data in the same query, so that all the necessary data is retrieved in a single database call.
+The Include() tell EF Core to join the related entity data in one or split queries, depending on the configuration, so that all the necessary data is retrieved. 
 
 Example:
 ```csharp

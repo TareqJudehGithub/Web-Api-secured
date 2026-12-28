@@ -36,11 +36,13 @@ Example:
   }
 
 
-  In this example, the `Book` and `Author` entities have a many-to-many relationship. A `Book` can have multiple `Authors`, and an `Author` can have multiple `Books`. EF Core will automatically create a join table AuthorBook to manage this relationship based on the collection navigation properties defined in both entities.
+  In this example, the `Book` and `Author` entities have a many-to-many relationship. A `Book` can have multiple `Authors`, and an `Author` can have multiple `Books`. EF Core will automatically create a join table AuthorBook to manage this relationship based on the collection navigation properties defined in both entities. This approach is called Implicit join entity: EF Core manages the join table for you.
 
   Note: in many-to-many relationships, we do not include a foreign key property in the entity classes like the case in one-to-many or one-to-one relationships. EF Core will manage the join table automatically based on the collection navigation properties.
 
 
+Explicit join entity: You define a class yourself, typically when the relationship needs additional properties, such as ContributionRole or CreatedAt.
+Example: 
   namespace LibraryManagement.Api.Entities;
 
   public class AuthorBook

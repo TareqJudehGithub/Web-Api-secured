@@ -79,7 +79,7 @@ The resolved filter executes around each controller action. In LogActionFilter.c
 
 IActionFilter is useful for scenarios where you want to enforce validation or other cross-cutting concerns consistently across your application without having to repeat the logic in each controller action. By implementing it as a filter, you can centralize the logic and ensure it is applied uniformly.  
 
-IActionFilter provides validation during model binding, allowing you to intercept and validate the incoming request data before it reaches the action method. This ensures that only valid data is processed by your application, reducing the risk of errors and improving overall reliability.  
+IActionFilter runs after model binding and model validation have occurred, allowing you to inspect and act upon the results of these processes before the action method executes.
 
 
 data annotations populate ModelState, while the IActionFilter checks that state and can produce a custom response.
