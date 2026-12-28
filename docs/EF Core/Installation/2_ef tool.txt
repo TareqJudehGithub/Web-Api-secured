@@ -1,0 +1,14 @@
+Ef Core dotnet-ef Tool Installation
+
+ dotnet-ef tool needs to be installed:
+```
+dotnet tool instal l --global dotnet-ef
+```
+
+Explanation of the installed packages:
+- Microsoft.EntityFrameworkCore: The core EF Core library that provides the main functionality for working with databases using C# objects.
+- Microsoft.EntityFrameworkCore.Design: Provides design-time tools for EF Core, such as migrations and scaffolding.
+- Npgsql.EntityFrameworkCore.PostgreSQL: The EF Core provider for PostgreSQL, enabling EF Core to work with PostgreSQL databases.
+
+The dotnet-ef tool is a command-line tool used to perform EF Core operations such as creating and applying migrations, updating the database schema, and scaffolding models from an existing database.
+

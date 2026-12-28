@@ -1,0 +1,47 @@
+Loading related data in EF Core
+
+In EF Core, loading related data refers to the process of retrieving related entities along with the main entity. EF Core provides several ways to load related data, including eager loading, lazy loading, and explicit loading.
+
+Eager Loading:
+Eager loading is the process of loading related data along with the main entity in a single query. This is typically done using the `Include` method.
+Eager Loading comes with the advantage of reducing the number of queries sent to the database.
+
+The Include() tell EF Core to join the related entity data in the same query, so that all the necessary data is retrieved in a single database call.
+
+Example:
+```csharp
+var books = context.Books
+    .Include(b => b.Authors)
+    .ToList();
+
+var book = context.Books
+          .Include(b => b.Authors)
+          .FirstOrDefault(book => book.Id == id);
+```
+Note: .FindAsync(id) does not support eager loading with `Include`, and that is because findAsync does not support chaining with include. 
+FindAsync is a simple method that looks up an entity directly by its primary key.
+If you need to include related data, use `FirstOrDefault` or similar methods with `Include`. 
+
+
+Lazy Loading:
+Lazy loading is the process of loading related data only when it is accessed for the first time. This requires navigation properties to be virtual and the use of proxies.
+Lazy Loading comes with a serious performance risk knows as N+1 query problem, where accessing related data for multiple entities can result in a large number of additional queries being executed against the database.
+
+Example:
+```csharp
+var book = context.Books.First();
+var authors = book.Authors; // Related data is loaded here
+```
+
+Explicit Loading:
+Explicit loading is the process of explicitly loading related data manually after the main entity has been retrieved. This is done using the `Entry` method and the `Collection` or `Reference` methods.
+
+Example:
+```csharp
+var book = context.Books.First();
+context.Entry(book)
+    .Collection(b => b.Authors)
+    .Load();
+```
+
+

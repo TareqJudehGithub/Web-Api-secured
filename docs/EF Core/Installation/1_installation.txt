@@ -1,0 +1,30 @@
+EF Core Installation
+
+EF Core installation and configuration guide
+1. Install EF Core required packages
+2. Install dotnet-ef tool
+3. Configure the DbContext and DbSet properties
+4. Set up the database connection string
+5. register the DbContext with the dependency injection container
+6. Set up seeded data if needed
+7. Apply migrations and update the database
+
+
+To install EF Core in your project, you can use the NuGet Package Manager or the .NET CLI.
+
+Using the .NET CLI:
+```
+dotnet add package Microsoft.EntityFrameworkCore
+```
+
+Using the NuGet Package Manager Console:
+```
+Install-Package Microsoft.EntityFrameworkCore
+```
+Packages needed to be installed includes:
+  <ItemGroup>    
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+  </ItemGroup>
+

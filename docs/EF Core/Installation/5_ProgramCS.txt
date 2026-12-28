@@ -1,0 +1,9 @@
+
+The connection string can then be used when configuring the DbContext in `Startup.cs` or `Program.cs`:
+```csharp
+// Db Context
+var connectionString = builder.Configuration.GetConnectionString("LibraryDb");
+builder.Services.AddDbContext<LibraryDbContext>(options =>
+options.UseNpgsql(connectionString)
+);
+```

@@ -1,0 +1,6 @@
+Entities relationships in EF Core configuration steps:
+
+1. Define the entities with the appropriate navigation properties.
+2. Add the DbSet properties for each entity in your DbContext class.
+3. Migrate the changes to the database using EF Core migrations.
+4. Update the database schema with the defined relationships to apply the changes.

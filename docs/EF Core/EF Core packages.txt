@@ -1,0 +1,8 @@
+   <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+
+    Explanation of each package:
+    - `Microsoft.EntityFrameworkCore`: The core EF Core package that provides the main functionality for working with the database using the Entity Framework.
+    - `Microsoft.EntityFrameworkCore.Design`: Provides design-time tools for EF Core, such as migrations and scaffolding.
+    - `Npgsql.EntityFrameworkCore.PostgreSQL`: The EF Core provider for PostgreSQL, enabling EF Core to work with PostgreSQL databases.

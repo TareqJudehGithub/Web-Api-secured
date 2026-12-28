@@ -1,0 +1,42 @@
+One-to-Many Relationship
+
+In EF Core, a one-to-many relationship is a relationship where one entity can be associated with multiple instances of another entity. For example, a `Library` can have many `Books`.
+
+Example:
+```csharp
+public class Library
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public ICollection<Book> Books { get; set; }
+}
+
+public class Book
+{
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public int LibraryId { get; set; }
+    public Library Library { get; set; }
+}
+```
+
+In this example the `Library` entity has a collection of `Books`, representing the "many" side of the relationship. The `Book` entity has a `LibraryId` foreign key and a navigation property `Library`, representing the "one" side of the relationship. This setup allows EF Core to understand and manage the one-to-many relationship between `Library` and `Book`.
+
+Note: including LibraryId as a FK in Book entity, means that each book has only one associated library, and cannot have multiple libraries.
+
+When using EF Core migrations, this relationship will result in a foreign key constraint being created in the database, ensuring referential integrity between the `Library` and `Book` tables.
+
+Additionally, EF Core will automatically handle the loading of related entities based on the navigation properties, allowing you to easily query and manipulate related data.
+
+You can also configure the relationship using the Fluent API in the `OnModelCreating` method of your `DbContext` if you need more control over the relationship, such as specifying cascade delete behavior or custom foreign key names.
+```csharp
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    modelBuilder.Entity<Book>()
+        .HasOne(b => b.Library)
+        .WithMany(l => l.Books)
+        .HasForeignKey(b => b.LibraryId);
+}
+```
+
+Note: The 'Many' side always holds the foreign key that references the 'One' side. In this example, the `Book` entity holds the `LibraryId` foreign key that references the `Library` entity.

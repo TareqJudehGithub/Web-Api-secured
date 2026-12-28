@@ -1,0 +1,35 @@
+Checking Related Data from different entities Before Creating a new item
+
+
+ var category = await _dbContext.Categories
+            .FirstOrDefaultAsync(category => category.Id == createDto.CategoryId);
+
+            // Check if Category exists
+            if (category is null)
+            {
+                return Problem(
+                    title: "Not Found",
+                    detail: $"Category with Id: {createDto.CategoryId} does not exist.",
+                    statusCode: StatusCodes.Status404NotFound
+                );
+            }
+Explanation:
+            At this point, we have verified that the category exists.
+            Next, we check if all authors provided in the createDto exist in the database.
+
+        
+            var authorsId = createDto.AuthorIds.Distinct().ToList();
+            var authors = await _dbContext.Authors
+            .Where(author => authorsId.Contains(author.Id))
+            .ToListAsync();
+
+            if (authors.Count != createDto.AuthorIds.Count)
+            {
+                return Problem(
+                    title: "Author not found",
+                    detail: "One or more authors provided do not exist.",
+                    statusCode: StatusCodes.Status404NotFound
+                );
+            }
+
+

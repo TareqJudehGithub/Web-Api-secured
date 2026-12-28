@@ -1,0 +1,18 @@
+Updating an item with related data from other entities
+
+  // Fetch existing book
+            var existingBook = await _dbContext.Books
+            .Include(book => book.Category)
+            .Include(book => book.Authors)
+            .FirstOrDefaultAsync(book => book.Id == id);
+            
+            if (existingBook is null)
+            {
+                return Problem(
+                    title: "Not Found",
+                    detail: $"Book with Id: {id} does not exist.",
+                    statusCode: StatusCodes.Status404NotFound
+                );
+            }
+
+We should use Include() to eagerly load related data, such as the Category and Authors, when fetching the existing book. This ensures that the related data is available for updates and avoids additional database queries later.

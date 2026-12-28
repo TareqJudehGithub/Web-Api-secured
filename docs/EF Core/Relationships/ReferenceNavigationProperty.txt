@@ -1,0 +1,23 @@
+Reference Navigation Property
+
+In EF Core, a reference navigation property is a property that holds a reference to a single related entity. It is used to represent the "one" side of a one-to-many relationship or the "one" side of a one-to-one relationship. For example, a `Book` belongs to a single `Category`.
+
+  using System;
+
+  namespace LibraryManagement.Api.Entities;
+
+  public class Book
+  {
+    public int Id { get; set; }
+    public required string Title { get; set; } = string.Empty;
+    public int AvailableCopies { get; set; }
+    public int TotalCopies { get; set; }
+
+    // Each book belong to a single Category - Reference navigation property
+    public Category Category { get; set; }
+
+  }
+
+  In this example, the `Book` entity has a reference navigation property `Category`, which represents the single `Category` that the book belongs to. This allows EF Core to understand and manage the relationship between `Book` and `Category`.
+
+  EF Core is smart enough to automatically detect and configure the relationship based on the reference navigation property and the corresponding foreign key in the database. This simplifies the process of defining and managing relationships between entities.

@@ -1,0 +1,53 @@
+Many to Many Relationship
+
+In EF Core, a many-to-many relationship is a relationship where multiple instances of one entity can be associated with multiple instances of another entity. For example, a `Book` can have multiple `Authors`, and an `Author` can have/write multiple `Books`.
+
+Example:
+
+  namespace LibraryManagement.Api.Entities;
+
+  public class Book
+  {
+    public int Id { get; set; }
+    public required string Title { get; set; } = string.Empty;
+    public int AvailableCopies { get; set; }
+    public int TotalCopies { get; set; }
+
+    // Each book belong to a single Category - Reference navigation property
+    public Category? Category { get; set; }
+
+    // Each book can have multiple author
+    public ICollection<Author> Authors { get; set; } = [];
+
+  }
+
+  namespace LibraryManagement.Api.Entities;
+
+  public class Author
+  {
+    public int Id { get; set; }
+    public required string FirstName { get; set; }
+    public required string LastName { get; set; }
+    public int YearOfBirth { get; set; }
+
+    // Reference navigation property
+    // Each author can have/write multiple book(s)
+    public ICollection<Book> books { get; set; } = [];
+  }
+
+
+  In this example, the `Book` and `Author` entities have a many-to-many relationship. A `Book` can have multiple `Authors`, and an `Author` can have multiple `Books`. EF Core will automatically create a join table AuthorBook to manage this relationship based on the collection navigation properties defined in both entities.
+
+  Note: in many-to-many relationships, we do not include a foreign key property in the entity classes like the case in one-to-many or one-to-one relationships. EF Core will manage the join table automatically based on the collection navigation properties.
+
+
+  namespace LibraryManagement.Api.Entities;
+
+  public class AuthorBook
+  {
+    public int AuthorId { get; set; }
+    public Author Author { get; set; } = null!;
+
+    public int BookId { get; set; }
+    public Book Book { get; set; } = null!;
+  }

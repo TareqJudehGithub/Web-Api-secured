@@ -1,0 +1,29 @@
+Circular References in EF Core
+
+Circular references occur when two or more entities reference each other, either directly or indirectly, creating a loop. This can cause issues when serializing entities to JSON or other formats, as it may result in infinite recursion.
+
+Example:
+```csharp
+public class Author
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public ICollection<Book> Books { get; set; }
+}
+
+public class Book
+{
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public Author Author { get; set; }
+}
+```
+
+In this example, `Author` has a collection of `Books`, and each `Book` has an `Author`, creating a circular reference.
+
+To handle circular references, you can use techniques such as:
+  - Ignoring navigation properties during serialization.
+  - Using DTOs (Data Transfer Objects) to break the circular reference.
+  - Configuring JSON serialization options to handle circular references.
+
+

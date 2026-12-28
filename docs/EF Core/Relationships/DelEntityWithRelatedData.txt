@@ -1,0 +1,73 @@
+Deleting an entity with related data from other entities
+
+
+When deleting an entity that has related data, it is important to consider how the related data should be handled. Depending on the relationship configuration (e.g., cascade delete, restrict, or set null), deleting the primary entity may also affect the related entities. Using Include() to eagerly load related data ensures that EF Core is aware of the relationships and can apply the appropriate delete behavior.
+
+Example of deleting a category with related books in a one-to-many relationship
+ private static async Task<Results<NoContent, ProblemHttpResult>> RemoveCategory(
+    int id,
+    LibraryDbContext dbContext)
+  {
+    var category = await dbContext.Categories
+    .FindAsync(id);
+
+    if (category is null)
+    {
+      return TypedResults.Problem(
+        title: "Not Found",
+        detail: $"Id {id} is invalid",
+        statusCode: StatusCodes.Status404NotFound
+      );
+    }
+
+    // Check if any book is related to this category
+    var hasBooks = await dbContext.Books
+      .AnyAsync(book => book.CategoryId == category.Id);
+
+    if (hasBooks)
+    {
+      return TypedResults.Problem(
+        title: "Conflict Error",
+        detail: $"Cannot delete a category with books related to it. Remove all related books to {category.Name} first.",
+        statusCode: StatusCodes.Status409Conflict
+      );
+    }
+
+    dbContext.Categories.Remove(category);
+    await dbContext.SaveChangesAsync();
+
+    return TypedResults.NoContent();
+  }
+
+
+Example of deleting an author with related books in a many-to-many relationship
+[HttpDelete("{id:int}")]
+  public async Task<ActionResult> DeleteAuthor(int id)
+  {
+    var author = await _dbContext.Authors
+      .Include(author => author.Books)
+    .FirstOrDefaultAsync(q => q.Id == id);
+
+    if (author is null)
+    {
+      return Problem(
+      title: "Not Found",
+      detail: $"Author with Id: {id} was not found.",
+      statusCode: StatusCodes.Status404NotFound
+      );
+    }
+
+    // Check if author has books related
+    if (author.Books.Count() > 0)
+    {
+      return Problem(
+      title: "Conflict Error",
+      detail: $"Cannot delete an author with books related. Remove all related books to {author.FirstName} {author.LastName} first.",
+      statusCode: StatusCodes.Status409Conflict
+      );
+    }
+    _dbContext.Authors.Remove(author);
+    await _dbContext.SaveChangesAsync();
+
+    return NoContent();
+  }

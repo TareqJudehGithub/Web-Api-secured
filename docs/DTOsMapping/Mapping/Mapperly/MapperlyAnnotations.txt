@@ -1,0 +1,29 @@
+Mapperly Annotations
+
+Mapperly annotations are used to define and customize the mapping behavior between different object types. These annotations help Mapperly understand how to convert properties from one type to another, handle complex mappings, and apply specific rules during the mapping process. Common annotations include specifying source and target properties, ignoring certain properties, and configuring custom mapping logic.
+
+Some of the most used annotations include:
+- `[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]`: Specifies that the mapping requires all target properties to be mapped.
+
+
+    namespace LibraryManagement.Api.Mapping;
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class AuthorMappingProfile
+{
+  // Code
+}
+
+- `[SourceProperty]`: Specifies the source property to map from.
+- `[TargetProperty]`: Specifies the target property to map to.
+- `[Ignore]`: Ignores a property during the mapping process.
+- `[CustomMapping]`: Defines custom mapping logic for a property.
+
+- `[MapProperty]`: Maps a specific property from the source to the target.
+    In case the property name in source we're trying to map in the target is different, `[MapProperty]` allows us to explicitly specify the mapping between the source and target properties.
+
+    [MapperIgnoreTarget] means: “This target entity property exists, but this mapping operation is not responsible for setting it.”
+    [MapperIgnoreSource] means: “This source entity property exists, but this mapping operation should not read its value.”
+
+
+
