@@ -1,0 +1,61 @@
+Pagination parameters class for handling page number and page size with validation.
+
+By using this class, we can encapsulate the pagination logic and ensure that the page number and page size are always within valid ranges. Also, it helps to keep the controller actions clean preventing same code repetition in every controller.action and focused on handling requests rather than validating pagination parameters.
+
+
+
+using System;
+
+namespace LibraryManagement.Api.RequestParameters;
+
+public class PaginationParameters
+{
+  private const int MinimalPageNumber = 1;
+  private const int DefaultPageNumber = 1;
+  private const int DefaultPageSize = 3;
+  private const int MinimalPageSize = 1;
+  private const int MaximalPageSize = 10;
+
+  private int _pageNumber = DefaultPageNumber;
+  private int _pageSize = DefaultPageSize;
+  public int PageNumber
+  {
+    get
+    {
+      return _pageNumber;
+    }
+    set
+    {
+      if (value < MinimalPageNumber)
+      {
+        _pageNumber = DefaultPageNumber;
+      }
+      else
+      {
+        _pageNumber = value;
+      }
+    }
+  }
+  public int PageSize
+  {
+    get
+    {
+      return _pageSize;
+    }
+    set
+    {
+      if (value < MinimalPageSize)
+      {
+        _pageSize = DefaultPageSize;
+      }
+      else if (value > MaximalPageSize)
+      {
+        _pageSize = MaximalPageSize;
+      }
+      else
+      {
+        _pageSize = value;
+      }
+    }
+  }
+}

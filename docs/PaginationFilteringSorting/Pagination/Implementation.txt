@@ -1,0 +1,124 @@
+Implementation of Pagination
+
+Pagination can be implemented in various ways depending on the strategy chosen. The two most common strategies are offset-based pagination and cursor-based pagination.
+We will only cover offset-based pagination in this section.
+Offset-based Pagination
+
+Offset-based pagination involves specifying an offset and a limit to fetch a specific subset of records. This is commonly implemented using query parameters like `page` and `pageSize`.
+
+How to implement offset-based pagination in an API endpoint:
+
+We add `page` and `pageSize` parameters to the API endpoint method signature to enable offset-based pagination.
+
+Example:
+ By adding `page` and `pageSize` parameters to the method signature, we can implement offset-based pagination in the API endpoint.
+
+  [HttpGet]
+  // GET: URL: /api/books?PageNumber=3&pageSize=10
+  public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+      int PageNumber = 3,
+      int pageSize = 10
+  )
+
+This request would fetch the third page of books, with 10 books per page.
+
+Query parameters should be optional, so it's good to express that clearly in the C# code by giving them default values. This way, if the client doesn't provide them, pagination will still happen and we will not
+
+risk returning thousands of records at once.
+
+
+[FromQuery] attribute
+  To tell the framework that those values (page and pageSize) should be bound from the query string (the values are coming from the query parameters), we can use the `[FromQuery]` attribute.
+Note: Without [FromQuery] before the parameters, you'll get a 
+415 Http response error.
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.16",
+      "title": "Unsupported Media Type",
+      "status": 415,
+      "traceId": "00-8db638b178dac1280b13818e8cca71ba-bfea13b794d5ded2-00"
+
+
+Next, we implement Skip and Take methods from LINQ, which Entity Framework Core will translate into the appropriate SQL queries to fetch only the required subset of records.
+
+First, we want to skip all the records from the pages before the current one. (PageNumber - 1) * pageSize
+So for page 1 we skip nothing ((1 - 1) * pageSize = 0), for page 2 we skip the first 10 records (first page) ((2 - 1) * pageSize = pageSize), and so on.
+After that, we take only the number of records specified by `pageSize` using the `Take` method .Take(pageSize)
+
+
+ [HttpGet]
+ // GET: URL: /api/books?PageNumber=3&pageSize=10
+ public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery] int PageNumber = 1,
+    [FromQuery] int pageSize = 3
+    )
+    {
+        var books = await _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .Skip((PageNumber - 1) * pageSize)
+        .Take(pageSize)
+        .ToListAsync();
+
+        var readDto = books.Select(_mapper.ToReadDto).ToList();
+        return Ok(readDto);
+    }
+
+Notice how we introduced both Skip and Take methods AFTER Include statements. This ensures that the related entities are included before we apply pagination, which is important for maintaining the correct data structure and avoiding potential issues with incomplete data.
+
+
+Ordering
+ Ordering is important when implementing pagination.
+Without order by, the database is free to return rows in any order it chooses.
+
+With introducing OrderBy, we can ensure that the rows are returned in a consistent order, which is crucial for reliable pagination. For example, we might order books by their title or by their creation date.
+
+New implementation with ordering by title:
+
+[HttpGet]
+// GET: URL: /api/books?PageNumber=3&pageSize=10
+public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery] int PageNumber = 1,
+    [FromQuery] int pageSize = 3
+    )
+    {
+        var books = await _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .Skip((PageNumber - 1) * pageSize)
+        .Take(pageSize)
+        .ToListAsync();
+
+        var readDto = books.Select(_mapper.ToReadDto).ToList();
+        return Ok(readDto);
+    }
+
+Pagination parameters validations:
+
+We should validate the pagination parameters to ensure they are within acceptable ranges. For example, `PageNumber` should be greater than 0, and `pageSize` should be a positive number and not exceed a maximum limit.
+
+    [HttpGet]
+    // GET: URL: /api/books?PageNumber=3&pageSize=10
+    public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery] int PageNumber = 1,
+    [FromQuery] int pageSize = 3
+    )
+    {
+        // Validate pagination parameters and set defaults if necessary
+        if (PageNumber < 1) PageNumber = 1;
+        if (pageSize < 1) pageSize = 3;
+        if (pageSize > 50) pageSize = 50; // Set a maximum limit for pageSize
+
+        var books = await _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .OrderBy(book => book.Id)
+        .Skip((PageNumber - 1) * pageSize)
+        .Take(pageSize)
+        .ToListAsync();
+
+        var readDto = books.Select(_mapper.ToReadDto).ToList();
+        return Ok(readDto);
+    }
+
+Important: Pagination parameters name should match the one we are using to test in the URL query string. In this case, we are using `PageNumber` and `pageSize` in the URL, so our action method should use the same names for the query parameters.
+
+And With that, our endpoint will correctly bind the `page` and `pageSize` query parameters from the request URL. The final method signature would look like this:

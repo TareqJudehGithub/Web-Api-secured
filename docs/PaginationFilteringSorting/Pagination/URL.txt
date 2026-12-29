@@ -1,0 +1,16 @@
+Pagination in URL
+
+Pagination can be implemented in URLs by including query parameters that specify the page number and the number of items per page. This allows clients to request specific pages of data from the server.
+
+Common query parameters used for pagination include:
+
+  - `page`: The current page number.
+  - `pageSize` or `limit`: The number of items per page.
+
+Example:
+
+  ```
+  GET /api/books?page=2&pageSize=10
+  ```
+
+This request would fetch the second page of books, with 10 books per page.

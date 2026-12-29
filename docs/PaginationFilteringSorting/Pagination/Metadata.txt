@@ -1,0 +1,66 @@
+Pagination Metadata
+
+When implementing pagination, it is often useful to include metadata in the response to provide additional information about the paginated results. This metadata typically includes:
+
+- `TotalCount`: The total number of items available.
+- `PageNumber`: The current page number.
+- `PageSize`: The number of items per page.
+- `TotalPages`: The total number of pages available.
+
+Example response with pagination metadata:
+{
+    "data": [
+        // Array of paginated items
+    ],
+    "metadata": {
+        "TotalCount": 100,
+        "PageNumber": 3,
+        "PageSize": 10,
+        "TotalPages": 10
+    }
+}
+
+Why this is useful:
+
+Including pagination metadata in the response helps clients understand the context of the paginated data. It allows clients to:
+- Determine the total number of items available.
+- Know the current page and page size.
+- Calculate the total number of pages.
+- Implement navigation controls (e.g., next page, previous page) more effectively.
+
+This improves the overall user experience and makes it easier to handle paginated data on the client side.
+
+We will use a clean response. The body contains only the resource data, and the headers carry the metadata.
+It's a cleaner separation of concerns, and for that reason, this is the approach we will use.
+
+
+Here's the full implementation of the GetAllBooks from LibraryManagement.Api project.
+
+// Total pages calculation (optional)
+        var totalBooks = await _dbContext.Books.CountAsync();
+        var totalPages = (int)Math.Ceiling((double)totalBooks / pageSize);
+
+        var books = await _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .OrderBy(book => book.Id)
+        .Skip((PageNumber - 1) * pageSize)
+        .Take(pageSize)
+        .ToListAsync();
+
+        // Set pagination headers in the response
+        Response.Headers.Append("X-Total-Count", totalBooks.ToString());
+        Response.Headers.Append("X-Total-Pages", totalPages.ToString());
+
+Explanation for setting pagination headers:
+
+By appending the `X-Total-Count` and `X-Total-Pages` headers to the response, we provide clients with the necessary metadata about the paginated results. `X-Total-Count` indicates the total number of items available, while `X-Total-Pages` indicates the total number of pages based on the current `pageSize`. This allows clients to implement pagination controls and understand the context of the returned data without including metadata in the response body itself.
+
+
+Here's the response header result from Postman: 
+Content-Type        application/json; charset=utf-8
+Date                Tue, 29 Dec 2026 15:44:30 GMT
+Server              Kestrel
+Transfer-Encoding   chunked
+X-Total-Count       18
+X-Total-Pages       6

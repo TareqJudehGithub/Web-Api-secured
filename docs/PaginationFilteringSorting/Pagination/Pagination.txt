@@ -1,0 +1,5 @@
+Pagination
+
+What is Pagination?
+
+Pagination is the process of dividing a large set of data into smaller, manageable chunks or pages. This is commonly used in web applications to improve performance and user experience by loading only a subset of data at a time rather than the entire dataset.

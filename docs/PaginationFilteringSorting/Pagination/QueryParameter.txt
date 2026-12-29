@@ -1,0 +1,31 @@
+Pagination Query Parameters
+
+Pagination can be implemented using query parameters in the URL. These parameters allow clients to specify which page of data they want and how many items should be included per page.
+
+Common query parameters used for pagination include:
+
+  - `page`: The current page number.
+  - `pageSize` or `limit`: The number of items per page.
+
+Example:
+
+  ```
+  GET /api/books?page=2&pageSize=10
+  ```
+
+This request would fetch the second page of books, with 10 books per page.
+
+Query Parameters appears after a `?` in the URL. Multiple query parameters are separated by `&`.
+Each parameter is a key-value pair, where the key is the parameter name and the value is the parameter value.
+
+Example:
+
+  ```
+  GET /api/books?page=2&pageSize=10&sort=title
+  ```
+
+This request would fetch the second page of books, with 10 books per page, sorted by title.
+
+Query Parameters are not limited to numbers. They can include strings, booleans, and other types of values depending on the API's design.
+
+

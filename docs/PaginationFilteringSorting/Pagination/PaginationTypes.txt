@@ -1,0 +1,16 @@
+Pagination Strategies
+
+  1. Offset-based Pagination
+
+     This strategy uses an offset and a limit to fetch a specific subset of records. For example, in SQL, you might use `OFFSET` and `LIMIT` clauses to retrieve a page of data.
+
+     - Better for smaller datasets
+     - Simpler and simple SQL queries
+
+  2. Cursor-based Pagination
+
+     This strategy uses a cursor (usually a unique identifier or a timestamp) to fetch the next set of records. It is more efficient for large datasets as it avoids skipping rows and provides consistent results even when the underlying data changes.
+
+     - Better for large datasets
+     - Better for large frequently changing datasets
+     - More complex to implement compared to offset-based   pagination
