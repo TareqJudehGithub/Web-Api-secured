@@ -27,3 +27,69 @@ To handle circular references, you can use techniques such as:
   - Configuring JSON serialization options to handle circular references.
 
 
+Example from Library.Management.Api
+
+
+
+    namespace LibraryManagement.Api.DTOs.Authors;
+
+    public class AuthorBookDto
+    {
+    public int Id { get; set; }
+    public required string Title { get; set; } = string.Empty;
+    }
+
+
+    namespace LibraryManagement.Api.DTOs.Books;
+
+    public class BookAuthorDto
+    {
+    public int Id { get; set; }
+    public required string FirstName { get; set; } = string.Empty;
+    public required string LastName { get; set; } = string.Empty;
+    }
+
+
+    using LibraryManagement.Api.DTOs.Books;
+
+    namespace LibraryManagement.Api.DTOs.Authors;
+
+    public record ReadAuthorDetailsDto
+    {
+    public int Id { get; set; }
+    public required string FirstName { get; set; } = string.Empty;
+    public required string LastName { get; set; } = string.Empty;
+    public int YearOfBirth { get; set; }
+    public ICollection<AuthorBookDto> Books { get; set; } = [];
+    }
+
+    
+    namespace LibraryManagement.Api.DTOs.Books;
+
+    public record class ReadBookDto
+    {
+    public int Id { get; set; }
+    public required string Title { get; set; } = string.Empty;
+    public int AvailableCopies { get; set; }
+    public int TotalCopies { get; set; }
+    public int CategoryId { get; set; }
+    public required string CategoryName { get; set; } = string.Empty;
+    public ICollection<BookAuthorDto> Authors { get; set; } = [];
+
+    }
+
+Explanation: 
+
+In this example, circular references between `Author` and `Book` are handled by using DTOs (`AuthorBookDto` and `BookAuthorDto`). 
+Instead of directly serializing the entities with navigation properties that could create infinite loops, we create simplified DTOs that break the circular reference.
+
+`ReadAuthorDetailsDto` contains a collection of `AuthorBookDto` instead of `Book` entities, and `ReadBookDto` contains a collection of `BookAuthorDto` instead of `Author` entities. 
+This allows safe serialization without running into circular reference issues.
+
+
+
+
+
+
+
+

@@ -1,0 +1,14 @@
+EF Core supports several delete behaviours, including:
+
+  Delete behaviour	    General behaviour
+  Cascade	              Deleting the principal can delete   dependent entities.
+  Restrict	            Prevents deletion when dependent relationships exist.
+  NoAction	            Leaves enforcement to the database/provider.
+  SetNull	              Sets nullable foreign keys to null.
+  ClientSetNull	        Sets tracked dependent foreign keys to null where possible.
+
+  The exact effects depend on relationship configuration, whether dependents are tracked, FK nullability, and the database provider.
+
+  For our many-to-many relationship, we need to distinguish between deleting the Author and deleting the join records.
+
+  With an implicit or explicit join table, cascading from Author to its join records is normally desirable. But we certainly don't want deleting an Author to delete the actual Books shared with other authors!

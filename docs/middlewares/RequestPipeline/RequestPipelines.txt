@@ -3,7 +3,7 @@ Request Pipeline
   The request pipeline in a web application defines the sequence of middleware components that process incoming HTTP requests and generate responses. 
   Each middleware component can perform operations such as authentication, logging, routing, and response modification before passing the request to the next component in the pipeline.
 
-  In frameworks like ASP.NET Core, the request pipeline is configured in the building phase of the application, where middleware components are added in the app configuration.
+  In frameworks like ASP.NET Core, the request pipeline is configured in the building phase of the application, where middleware components are added in the app configuration (DI container).
 
   Request pipeline is configured in Program.cs during the application startup.
 
@@ -23,7 +23,7 @@ Request Pipeline
 
   Common middleware components in an ASP.NET Core request pipeline include:
   - `UseHttpsRedirection`: Redirects HTTP requests to HTTPS. 
-    So that communication is always secured over HTTPS. Should always be top of the middleware pipeline.
+    So that communication is always secured over HTTPS. Try to place it at the top of the middleware pipeline with consideration to the application and middleware configuration. For example, Exception Handling middleware should come on top and before all other middleware to catch any exceptions that occur during the redirection process.
 
   - `UseStaticFiles`: Serves static files like HTML, CSS, and JavaScript.
 

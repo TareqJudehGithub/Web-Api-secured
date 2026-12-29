@@ -55,6 +55,28 @@ Below is an example of the OrdersAPI Controller
    Enables API-specific conventions, including automatic HTTP 400 responses for invalid model state, inference of parameter binding sources in common cases, and a requirement to use attribute routing. 
    The [ApiController] attribute also enables automatic model validation and binding source inference, reducing boilerplate code in the controller actions.
 
+   When an API controller is decorated with [ApiController], ASP.NET Core automatically checks ModelState validity.
+    If validation fails, it automatically returns an HTTP 400 Bad Request response, typically containing validation error details in a ValidationProblemDetails response, preventing the controller actions from executing further.
+    So we don't need to write the below code manually: 
+   
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+    The framework handles it for you.
+
+    Incoming request sequence flow: 
+    1. HTTP POST request arrives
+        JSON request body reaches the API.
+    2. Model binding
+        JSON is deserialized into CreateBookDto.
+    3. Model validation
+        Data Annotation rules execute and populate ModelState with errors.
+    4. [ApiController] automatic validation filter
+        Checks ModelState.IsValid.
+    5. HTTP 400 Bad Request    
+        ValidationProblemDetails returned. Controller action is never executed.
+
   [Route("api/[controller]")]
    Sets the controller’s route template. [controller] is a token that ASP.NET Core replaces with the controller name without the Controller suffix. Here, OrdersController becomes Orders, so the route is: api/orders
 

@@ -1,0 +1,137 @@
+
+
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Middleware A - Before");
+
+    await next();
+
+    Console.WriteLine("Middleware A - After");
+});
+
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Middleware B - Before");
+
+    await next();
+
+    Console.WriteLine("Middleware B - After");
+});
+
+app.Run(async context =>
+{
+    Console.WriteLine("Middleware C - Terminal");
+
+    await context.Response.WriteAsync("Hello!");
+});
+
+
+A client sends a request to this application.
+
+Question:
+1. In what order will the console messages appear?
+2. Why do Middleware A and B execute their After statements in reverse order?
+3. What would happen if Middleware B did NOT call await next()?
+4. Would Middleware C execute?
+
+
+Answers:
+1.  
+  Middleware A - Before
+  Middleware B - Before
+  Middleware C - Terminal
+  Middleware B - After
+  Middleware A - After
+
+  Why?
+    Because middleware execution has two directions:
+    - The request travels forward through the pipeline.
+    - The response travels backward through the middleware that called next().
+    Think of it like entering a building through several doors. You enter through A, then B, reach C, and return through B, then A.
+  
+2. Why do the 'After' statements execute in reverse order?
+    he await next() statement means:
+    "Execute the next middleware and wait until everything downstream has finished before continuing here."
+
+    So Middleware A pauses at await next() while B and C execute.
+
+    Then B also pauses at its own await next() while C executes.
+
+    When C finishes, execution returns to B, which prints its After message. Then execution returns to A, which prints its After message.
+
+    That's why the order is reversed!
+
+    Visualizing the flow
+
+      Incoming request
+      A — Before
+
+      B — Before
+
+      C — Terminal middleware
+
+      Writes "Hello!" to the response
+
+      Response travels backwards
+
+      B — After
+
+      A — After
+
+      Response sent to client
+
+      The request stops there. A will resume after its await next() once B completes.
+
+3. What if Middleware B doesn't call await next()?
+
+    Middleware B short-circuits the pipeline.
+    Anything downstream of B won't execute, including Middleware C.
+
+
+4. Would Middleware C execute?
+  app.Run() is a terminal middleware registration. It doesn't invoke the next middleware because it has no next delegate.
+  In our original example, Middleware C executes because Middleware B calls await next(). If B doesn't call next(), C never gets reached.
+
+
+  
+  Example 2:
+
+  app.Use(async (context, next) =>
+  {
+      Console.WriteLine("B - Before");
+
+      await next();
+
+      Console.WriteLine("B - After");
+  });
+
+  app.Use(async (context, next) =>
+  {
+      Console.WriteLine("C - Before");
+
+      await next();
+
+      Console.WriteLine("C - After");
+  });
+
+  app.Run(async context =>
+  {
+      Console.WriteLine("D - Terminal");
+  });
+
+  What is the exact order of the four console messages? and Explain why.
+
+  Answer: 
+    Order of appearance:     
+      B - Before
+      C - Before
+      D - Terminal
+      C - After
+      B - After
+    
+
+  Ok, So the ones before await next() are executed first in order top to bottom all the way to the message in app.Run() "D - Terminal" since it has no await key.
+
+  Then we go backwards from bottom to top all the way. And since all middlewares include await next(); the sequence pipeline should include every middleware.
+
+

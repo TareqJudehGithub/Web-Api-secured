@@ -14,9 +14,6 @@ Key properties of HttpContext include:
 
 Middleware can access and manipulate the HttpContext to implement cross-cutting concerns like logging, authentication, and error handling.
 
-
-
-
 Example: 
   var app = builder.Build();
 

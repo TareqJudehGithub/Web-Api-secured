@@ -32,7 +32,7 @@ Example:
 
     // Reference navigation property
     // Each author can have/write multiple book(s)
-    public ICollection<Book> books { get; set; } = [];
+    public ICollection<Book> Books { get; set; } = [];
   }
 
 

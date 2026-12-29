@@ -1,0 +1,29 @@
+Model State
+
+What is Model State?
+
+Model State in ASP.NET Core represents the state of model binding and validation for a particular request. It contains information about whether the incoming data from the request has been successfully bound to the model and whether it passes all the validation rules defined for the model properties.
+
+It is commonly accessed through the `ModelState` property in controllers, which provides methods and properties to check for errors and retrieve validation messages. Properly checking and handling model state is crucial for ensuring that the application processes only valid data and provides meaningful feedback to the client.
+
+Example:
+```csharp
+if (!ModelState.IsValid)
+{
+    return BadRequest(ModelState);
+}
+```
+
+The Model State stores the results of model binding and validation, including validation errors.
+You can access individual errors using `ModelState["PropertyName"].Errors` or check if the model state is valid using `ModelState.IsValid`. This allows you to provide detailed feedback to the client about which fields failed validation and why.
+
+Additionally, you can iterate through all errors in the model state using:
+```csharp
+foreach (var state in ModelState)
+{
+    foreach (var error in state.Value.Errors)
+    {
+        // Handle each error
+    }
+}
+```

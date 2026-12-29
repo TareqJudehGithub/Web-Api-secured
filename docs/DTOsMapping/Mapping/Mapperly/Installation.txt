@@ -48,7 +48,7 @@ The `[Mapper]` attribute is used to indicate that the class is a Mapperly mappin
 Next, we register the mapping profile in the dependency injection container, typically in the `Program.cs` file, depending on your project setup. For example:
 
 ```csharp
-builder.Services.AddScoped<AuthorMappingProfile>();
+builder.Services.AddSingleton<AuthorMappingProfile>();
 ```
 
 After that, we inject AuthorMappingProfile into the classes where we need to perform object mappings. For example, in a service class, we can do the following:

@@ -1,0 +1,54 @@
+EF Core Entities or Models represent the structure of your data in the database. They are typically defined as C# classes with properties that map to database columns.
+
+Each entity usually corresponds to a table in the database, and each property corresponds to a column in that table. Entities can also define relationships between tables using navigation properties.
+
+For example, consider a `Category` entity in a library management system. This entity represents a category of books and has properties that map to the corresponding columns in the database table.
+
+using System;
+
+namespace LibraryManagement.Api.Entities;
+
+public class Category
+{
+  public int Id { get; set; }
+  public required string Name { get; set; } = string.Empty;
+}
+
+using System;
+
+namespace LibraryManagement.Api.Entities;
+
+public class Book
+{
+  public int Id { get; set; }
+  public required string Title { get; set; } = string.Empty;
+  public int AvailableCopies { get; set; }
+  public int TotalCopies { get; set; }
+
+  // Each book belong to a single Category - Reference navigation property
+  public Category? Category { get; set; }
+  public int CategoryId { get; set; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
