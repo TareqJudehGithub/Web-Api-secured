@@ -13,6 +13,8 @@ app.MapGet("/api/resources/{id}", (int id, [FromQuery] string filter) =>
     var resource = GetResourceById(id);
     return resource is not null ? Results.Ok(resource) : Results.NotFound(new { error = "Resource not found" });
 });
-
-
 ```
+
+So does that mean ModelBinding validates the incoming data? Not exactly. Model binding is responsible for mapping the incoming request data to your method parameters, but it does not perform validation by itself. For validation, you typically use data annotations on your model or DTO classes, and the framework can automatically enforce these validations during the request processing.
+
+

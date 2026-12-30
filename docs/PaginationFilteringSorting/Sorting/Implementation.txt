@@ -1,0 +1,141 @@
+Sorting Implementation
+
+1. Inside the RequestParameters folder, create a subfolder named Enums. Inside Enums create two enum files: `BookSortBy.cs` and `SortDirection.cs`.
+
+  In BookSortBy.cs, define the enum for the fields by which books can be sorted.
+
+  In SortDirection.cs, define the enum for the sorting direction, either ascending or descending.
+
+  namespace LibraryManagement.Api.RequestParameters.Enums;
+
+  public enum BookSortBy
+  {
+    AvailableCopies,
+    Title
+  }
+
+  namespace LibraryManagement.Api.RequestParameters.Enums;
+
+  public enum SortDirection
+  {
+    Asc,
+    Desc
+  }
+
+
+  2. Now, in the RequestParameters folder, and next to the Enums subfolder, create a new record named `SortingParameters.cs`
+  using LibraryManagement.Api.RequestParameters.Enums;
+  using Microsoft.AspNetCore.Mvc;
+
+  namespace LibraryManagement.Api.RequestParameters;
+
+  public record SortingParameters<TSortBy> where TSortBy : struct, Enum
+  {
+    [FromQuery(Name = "sortBy")]
+    public TSortBy? SortBy { get; set; }
+    [FromQuery(Name = "sortDirection")]
+    public SortDirection? SortDirection { get; set; } = Enums.SortDirection.Asc;
+  }
+
+
+`SortingParameters.cs` explained: 
+
+- The `SortingParameters` record is a generic record that takes a type parameter `TSortBy`, which must be an enum.
+- The `SortBy` property represents the field by which the results should be sorted. It is nullable to allow for optional sorting.
+- The `SortDirection` property represents the direction of sorting, either ascending or descending. It defaults to ascending.
+- The `[FromQuery]` attribute specifies that these parameters should be bound from the query string in the HTTP request.
+
+Note: the struct constraint on `TSortBy` ensures that only enum types can be used with the `SortingParameters` record. This provides type safety and prevents invalid types from being used for sorting.
+Without 'struct' and because SortingParameters is generic, sorting was not working correctly. Adding the 'struct' constraint ensures that only value types (enums in this case) can be used, which resolves the issue.
+
+3. Now to the BooksController.GetAllBooks method.
+  Add  [FromQuery] SortingParameters<BookSortBy> sortingParameters to the method signature of GetAllBooks in BooksController.
+
+     // GET: api/book?PageNumber=1&PageSize=3&sortBy=titles&sortDirection=asc
+    [HttpGet]
+    public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery] PaginationParameters pagination,
+    [FromQuery] BookFilteringParameters filteringParameters,
+    [FromQuery] SortingParameters<BookSortBy> sortingParameters
+    )
+
+  The sorting logic should be below the filtering and above the pagination logic and the query in the GetAllBooks method. This ensures that the results are first filtered according to the specified criteria and then sorted based on the sorting parameters provided by the client. 
+
+  Here's the full code:
+
+  // GET: api/book?PageNumber=1&PageSize=3&sortBy=titles&sortDirection=asc
+    [HttpGet]
+    public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery] PaginationParameters pagination,
+    [FromQuery] BookFilteringParameters filteringParameters,
+    [FromQuery] SortingParameters<BookSortBy> sortingParameters
+    )
+    {
+        var query = _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .AsQueryable();
+
+        // Filter by Title
+        if (filteringParameters.Title is not null)
+        {
+            query = query
+            .Where(book => book.Title
+            .Contains(filteringParameters.Title));
+        }
+        // Filter by Category
+        if (filteringParameters.CategoryId is not null)
+        {
+            query = query
+            .Where(category => category.CategoryId == filteringParameters.CategoryId);
+        }
+        // Filter by Author
+        if (filteringParameters.AuthorId is not null)
+        {
+            query = query
+            .Where(book => book.Authors
+            .Any(author => author.Id == filteringParameters.AuthorId));
+        }
+
+        // Sorting
+        var sortTitleByAsc = sortingParameters.SortDirection != SortDirection.Desc;
+        var sortAvailableCopiesByAsc = sortingParameters.SortDirection != SortDirection.Desc;
+
+        query = sortingParameters.SortBy switch
+        {
+            BookSortBy.Title when sortTitleByAsc =>
+                query.OrderBy(book => book.Title),
+
+            BookSortBy.Title =>
+                query.OrderByDescending(book => book.Title),
+
+            BookSortBy.AvailableCopies when sortAvailableCopiesByAsc =>
+                query.OrderBy(book => book.AvailableCopies),
+            BookSortBy.AvailableCopies =>
+                query.OrderByDescending(book => book.AvailableCopies),
+
+            _ => query.OrderBy(book => book.Id)
+        };
+
+        // Total pages calculation (optional)
+        var totalBooks = await query.CountAsync();
+        var totalPages = (int)Math.Ceiling((double)totalBooks / pagination.PageSize);
+
+        var books = await query
+        .Skip((pagination.PageNumber - 1) * pagination.PageSize)
+        .Take(pagination.PageSize)
+        .ToListAsync();
+
+        var readDto = books.Select(_mapper.ToReadDto).ToList();
+
+        // Set pagination headers in the response
+        Response.Headers.Append("X-Total-Count", totalBooks.ToString());
+        Response.Headers.Append("X-Total-Pages", totalPages.ToString());
+        return Ok(readDto);
+    }
+
+  
+
+
+
+

@@ -1,0 +1,45 @@
+Protecting properties with FromQuery attribute
+
+The FromQuery attribute can be used to explicitly map query parameters from the URL to class properties or action method parameters, ensuring that the correct values are bound even if the parameter names differ.
+
+For query parameters, we can use the name property of the fromQuery attribute to explicitly log the parameter name in the URL.
+
+In case of a PaginationParameters class, we can use the FromQuery attribute with the Name property to map the query parameters explicitly to the class properties in the URL. For example:
+
+```csharp
+public class PaginationParameters
+{
+    [FromQuery(Name = "PageNumber")]
+    public int PageNumber { get; set; } = 1;
+
+    [FromQuery(Name = "PageSize")]
+    public int PageSize { get; set; } = 3;
+}
+```
+
+In case of not implementing a PaginationParameters class, we can still use the FromQuery attribute directly on the action method parameters to map query parameters from the URL. For example:
+
+```csharp
+[HttpGet]
+public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery(Name = "PageNumber")] int pageNumber = 1,
+    [FromQuery(Name = "PageSize")] int pageSize = 3)
+{
+    var books = await _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .OrderBy(book => book.Id)
+        .Skip((pageNumber - 1) * pageSize)
+        .Take(pageSize)
+        .ToListAsync();
+
+    var totalBooks = await _dbContext.Books.CountAsync();
+    var totalPages = (int)Math.Ceiling((double)totalBooks / pageSize);
+    Response.Headers.Append("X-Total-Count", totalBooks.ToString());
+    Response.Headers.Append("X-Total-Pages", totalPages.ToString());
+
+    var readDto = books.Select(_mapper.ToReadDto).ToList();
+    return Ok(readDto);
+}
+```
+So [FromQuery(Name = "")] forces the query parameter to be explicitly mapped from the URL, even if the parameter name in the method or class property differs from the query parameter name.

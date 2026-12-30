@@ -1,0 +1,52 @@
+Nested Resources in Minimal APIs refer to handling routes where one resource is nested under another, such as books under a specific author or categories under a specific library. This allows for more structured and hierarchical URL patterns, making it clear that certain resources are related to others.
+
+GET api/categories/{categoryId}/books
+
+In this example, we are fetching books that belong to a specific category. The `{categoryId}` in the URL indicates that the category is nested under the categories resource, and we are interested in the books related to that particular category.
+
+
+
+Example usage of a nested resource endpoint in Minimal APIs:
+
+  private static async Task<Results<Ok<List<ReadBookDto>>, ProblemHttpResult>>
+  GetBooksByCategory(
+    int id,
+    LibraryDbContext dbContext,
+    [AsParameters] PaginationParameters pagination,
+    HttpContext httpContext,
+    BookMappingProfile mapper
+    )
+  {
+    var category = await dbContext.Categories.FindAsync(id);
+    if (category == null)
+    {
+      return TypedResults.Problem(
+      title: "Not Found",
+      detail: $"Item with Id: {id} is not found",
+      statusCode: StatusCodes.Status404NotFound
+      );
+    }
+
+    var query = dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .Where(book => book.CategoryId == id)
+        .AsQueryable();
+
+    // Total pages calculation (optional)
+    var totalBooks = await query.CountAsync();
+    var totalPages = (int)Math.Ceiling((double)totalBooks / pagination.PageSize);
+
+    var books = await query
+    .OrderBy(book => book.Id)
+    .Skip((pagination.PageNumber - 1) * pagination.PageSize)
+    .Take(pagination.PageSize)
+    .ToListAsync();
+
+    var readDto = books.Select(mapper.ToReadDto).ToList();
+    // Set pagination headers in the response
+    httpContext.Response.Headers.Append("X-Total-Count", totalBooks.ToString());
+    httpContext.Response.Headers.Append("X-Total-Pages", totalPages.ToString());
+
+    return TypedResults.Ok(readDto);
+  }

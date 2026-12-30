@@ -1,0 +1,47 @@
+ModelState represents the state of model binding and validation in ASP.NET Core. It contains information about whether the model binding was successful and any validation errors that occurred during the process.
+
+You can check the validity of the model state using the `ModelState.IsValid` property, which returns `true` if there are no errors and `false` otherwise.
+
+Example:
+
+```csharp
+if (!ModelState.IsValid)
+{
+    return BadRequest(ModelState);
+}
+```
+
+In this example, if the model state is not valid, a `BadRequest` response is returned with the details of the validation errors. This allows the client to understand what went wrong with the submitted data.
+
+ModelState stores the results of model binding and validation for each property in your model. It contains a collection of key-value pairs, where the key is the property name and the value is a `ModelStateEntry` object that holds the attempted value and any associated validation errors.
+
+You can access the errors for a specific property using `ModelState["PropertyName"].Errors`. This returns a collection of `ModelError` objects, each containing information about a specific validation error for that property.
+
+Example:
+
+```csharp
+var titleErrors = ModelState["Title"].Errors;
+foreach (var error in titleErrors)
+{
+    Console.WriteLine(error.ErrorMessage);
+}
+```
+
+So ModelState stores the results of model binding and validation for each property in your model, but it does not validate the data itself. Validation is typically performed using data annotations or custom validation logic on your model or DTO classes. ModelState simply captures the outcome of that validation process.
+
+In API `Controllers, applying the `[ApiController]` attribute automatically performs model validation and returns a `BadRequest` response if the model state is invalid, eliminating the need to manually check `ModelState.IsValid` in your action methods. But we still need to implement the `ModelState.IsValid` check in MVC controllers to handle validation errors appropriately.
+
+Example in an MVC controller:
+
+```csharp
+public IActionResult Create(Book model)
+{
+    if (!ModelState.IsValid)
+    {
+        return View(model);
+    }
+
+    // Proceed with creating the book
+    return RedirectToAction("Index");
+}
+```

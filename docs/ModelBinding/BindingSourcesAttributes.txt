@@ -1,0 +1,39 @@
+Binding Sources Attributes
+
+In ASP.NET Core, you can explicitly specify the source of data for your endpoint parameters using binding source attributes. These attributes help make your intentions clear and avoid ambiguity. Common binding source attributes include:
+
+- `[FromRoute]`: Binds data from the route. Tell the parameter to get its value from the route data. Like in a GetById endpoint where the `id` comes from the URL.
+
+- `[FromQuery]`: Binds data from the query string. Like in pagination scenarios where you pass `pageNumber` and `pageSize` as query parameters.
+
+- `[FromBody]`: Binds data from the request body, typically in JSON or form format. FromBody is used when we want to explicitly tell the framework that it should bind the request body to the parameters.
+A good example of using [FromBody] is in a CreateBook endpoint where the book details are sent in the request body as JSON.
+  `[HttpPost]
+  public async Task<ActionResult<ReadBookDto>> CreateBook([FromBody] CreateBookDto createDto)
+  {
+      // Implementation here
+  }`
+
+- `[FromHeader]`: Binds data from the HTTP request headers. Common example are a common language, API version, or authentication token.
+Example:
+  `[HttpGet]
+  public async Task<ActionResult<ReadBookDto>> GetBookByHeader([FromHeader(Name = "X-Api-Version")] string apiVersion)
+  {
+      // Implementation here
+  }`
+
+- `[FromParameter]`: Binds data from the action method parameters. This is less commonly used but can be helpful in certain scenarios where you want to explicitly bind from the parameters.
+Example:
+  `[HttpGet]
+  public async Task<ActionResult<ReadBookDto>> GetBookByParameter([FromParameter] int id)
+  {
+      // Implementation here
+  }`
+
+- `[FromCookie]`: Binds data from the HTTP request cookies.
+
+- `[AsParameters]`: Binds data from the action method parameters as a complex object. This is useful when you want to group multiple parameters into a single object.
+`[AsParameters]` tells the framework to decompose the object and bind each property individually from query parameters.
+`[AsParameters]` is used in Minimal APIs to bind complex objects from query parameters, making it easier to handle multiple related parameters as a single object.
+
+If no binding source is specified, ASP.NET Core will use a default binding source based on the parameter type and the HTTP method. For example, simple types like `int` or `string` are typically bound from the route or query string, while complex types are usually bound from the request body.

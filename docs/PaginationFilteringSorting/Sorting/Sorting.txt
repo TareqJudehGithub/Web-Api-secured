@@ -1,0 +1,4 @@
+Sorting
+Sorting refers to arranging data in a specific order based on one or more fields. In web APIs, sorting is commonly applied to query results to allow clients to retrieve data in a desired order, such as ascending or descending by a particular property.
+
+In sorting, the client specifies two things, which field to sort by and in which direction.

@@ -2,8 +2,6 @@ Pagination parameters class for handling page number and page size with validati
 
 By using this class, we can encapsulate the pagination logic and ensure that the page number and page size are always within valid ranges. Also, it helps to keep the controller actions clean preventing same code repetition in every controller.action and focused on handling requests rather than validating pagination parameters.
 
-
-
 using System;
 
 namespace LibraryManagement.Api.RequestParameters;
@@ -18,6 +16,8 @@ public class PaginationParameters
 
   private int _pageNumber = DefaultPageNumber;
   private int _pageSize = DefaultPageSize;
+
+    [FromQuery(Name = "PageNumber")]
   public int PageNumber
   {
     get
@@ -36,6 +36,7 @@ public class PaginationParameters
       }
     }
   }
+    [FromQuery(Name = "PageSize")]
   public int PageSize
   {
     get
@@ -59,3 +60,31 @@ public class PaginationParameters
     }
   }
 }
+
+
+In the controller actions, we can now use this class to handle pagination parameters. For example, we can accept an instance of `PaginationParameters` as a parameter in our action methods, and the class will automatically validate and provide default values for the page number and page size if they are not specified or are out of range.
+
+
+[HttpGet]
+    // GET: URL: /api/books?PageNumber=3&pageSize=10
+   public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery] PaginationParameters pagination)
+    {
+        var books = await _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .OrderBy(book => book.Id)
+        .Skip((pagination.PageNumber - 1) * pagination.PageSize)
+        .Take(pagination.PageSize)
+        .ToListAsync();
+
+        // Total pages calculation (optional)
+        var totalBooks = await _dbContext.Books.CountAsync();
+        var totalPages = (int)Math.Ceiling((double)totalBooks / pagination.PageSize);
+        // Set pagination headers in the response
+        Response.Headers.Append("X-Total-Count", totalBooks.ToString());
+        Response.Headers.Append("X-Total-Pages", totalPages.ToString());
+
+        var readDto = books.Select(_mapper.ToReadDto).ToList();
+        return Ok(readDto);
+    }

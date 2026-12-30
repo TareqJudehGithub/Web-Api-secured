@@ -1,0 +1,57 @@
+Binding Sources
+  Binding is mapping of incoming request data to the parameters of your endpoint methods. It determines where the framework should look for the data, such as the route, query string, headers, cookies, or the request body.
+
+  The binding source is simply where the data comes from.
+  Common binding sources include:
+  - Route data: Values extracted from the URL path.
+  - Query string: Values from the URL query parameters.
+  - Headers: Values from the HTTP request headers.
+  - Cookies: Values from the HTTP request cookies.
+  - Body: Data from the request body, typically in JSON or form format.
+
+  As developers, we don't need to write any code here, because ASP.Net Core is smart and automatically determines the appropriate binding source for your endpoint parameters based on their names, types, and attributes. However, you can explicitly specify the binding source using attributes like `[FromRoute]`, `[FromQuery]`, `[FromHeader]`, `[FromCookie]`, and `[FromBody]` to make your intentions clear and avoid ambiguity. 
+
+  Let take this endpoint method as an example:
+    [HttpGet("{id:int}")]
+      public async Task<ActionResult<ReadBookDto>> GetBookById(int id)
+      {
+          // Implementation here
+      }
+
+  For example here, the `id` parameter comes from the URL.
+  And we define it here with the route template.
+  ASP.NET Core sees that `id` is a simple type, and that there is a matching segment in the route template.
+  So it automatically binds it from the route.
+  We didn't have to write anything special.
+
+  The `id` parameter is bound from the route data because it matches the `{id:int}` route template. You could also explicitly specify the binding source using `[FromRoute]` like this:
+
+    [HttpGet("{id:int}")]
+      public async Task<ActionResult<ReadBookDto>> GetBookById([FromRoute] int id)
+      {
+          // Implementation here
+      }
+
+  Another example: 
+   [HttpPost]
+    public async Task<ActionResult<ReadBookDto>> CreateBook( CreateBookDto createDto)
+    {
+        // Implementation here
+    }
+    Here createDto is a complex type, a class.
+
+  ASP.NET Core sees that, and automatically assumes the value will come from the request body, where it expects JSON. Again, no attributes needed.
+  We could also explicitly specify the binding source using `[FromBody]` like we did in the example, but it's not strictly necessary for complex types.
+
+  [HttpPost]
+    public async Task<ActionResult<ReadBookDto>> CreateBook( [FromBody] CreateBookDto createDto)
+    {
+        // Implementation here
+    }
+
+
+  In summary:
+  - Simple types (like `int`, `string`, `bool`) are usually bound from route data or query string.
+  - Complex types (like classes) are usually bound from the request body.
+  - You can explicitly specify the binding source using attributes like `[FromRoute]`, `[FromQuery]`, `[FromHeader]`, `[FromCookie]`, and `[FromBody]` to make your intentions clear.
+

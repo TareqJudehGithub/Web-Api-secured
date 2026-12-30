@@ -1,0 +1,90 @@
+Filtering Implementation
+
+1. Define a new record BookFilteringParameters in RequestParameters folder.
+
+The BookFilteringParameters record defines the filtering criteria for books. It includes optional properties for title, categoryId, and authorId.
+
+namespace LibraryManagement.Api.RequestParameters;
+
+public record BookFilteringParameters(
+  string? title,
+  int? categoryId,
+  int? authorId
+);
+
+
+Why optionals? Because when filtering, you may not always want to filter by all criteria. By making the properties optional, you allow the client to specify only the criteria they are interested in, while leaving the others unspecified. This provides flexibility in querying the data.
+
+2. In Books controller, update GetAllBooks endpoint to accept BookFilteringParameters as a query parameter.
+
+public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery] PaginationParameters pagination,
+    [FromQuery] BookFilteringParameters filteringParameters
+    )
+
+3. Create a new query variable to start building the query for retrieving books from the database.
+
+  var query =  _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .AsQueryable();
+
+AsQueryable explained: 
+The AsQueryable method is used to convert the collection of books into an IQueryable. This allows you to build dynamic queries by chaining additional filtering conditions based on the provided filtering parameters. It enables deferred execution, meaning the query is not executed against the database until it is actually enumerated, allowing you to apply multiple filters efficiently.
+
+IQueryable is a type representing a query that has not been executed yet and can still be extended. Without it, we would get a type mismatch when trying to chain WHERE calls later.
+
+4. Now we can conditionally apply filters based on the provided filtering parameters.
+
+ // Filter by Title
+        if (filteringParameters.Title is not null)
+        {
+            query = query
+            .Where(book => book.Title.Contains(filteringParameters.Title));
+        }
+        // Filter by Category
+        if (filteringParameters.CategoryId is not null)
+        {
+            query = query
+            .Where(category => category.CategoryId == filteringParameters.CategoryId);
+        }
+        // Filter by Author
+        if (filteringParameters.AuthorId is not null)
+        {
+            query = query
+            .Where(book => book.Authors
+            .Any(author => author.Id == filteringParameters.AuthorId));
+        }
+
+  In the filtering Title query, we check if the Title property of the filtering parameters is not null. If it is provided, we apply a filter using the Contains method to match books whose titles contain the specified substring.
+
+  In the filtering Category query, we simply compare the CategoryId of the book with the provided CategoryId. Since each book has a single category, this straightforward equality check is sufficient.
+
+  In the filtering Author query, we used Any method because Books and Author has a many-to-many relationship. 
+  The Any method checks if any of the authors associated with a book match the specified authorId, allowing us to filter books by their authors correctly. It is like asking "does this book have at least one author with this ID?"
+
+  By applying these conditional filters, we ensure that only the books matching the specified criteria are retrieved from the database. If a particular filtering parameter is not provided, the corresponding filter is simply skipped, allowing for flexible and dynamic querying based on the client's input.
+
+5. Next, we count total books matching the applied filters.
+
+        var totalBooks = await query.CountAsync();
+        var totalPages = (int)Math.Ceiling((double)totalBooks / pagination.PageSize);
+
+  countAsync sends the first SQL statement, counting the rows matching filters.  
+
+        
+6. Finally, we retrieve the paginated list of books based on the applied filters and pagination parameters and execute the query to get the results.
+
+        var books = await query
+        .OrderBy(book => book.Id)
+        .Skip((pagination.PageNumber - 1) * pagination.PageSize)
+        .Take(pagination.PageSize)
+        .ToListAsync();
+  
+  And toListAsync sends the second, a select SQL statement with the same filters plus pagination.This subsequent query with OrderBy, Skip, and Take fetches the paginated results. 
+  This separation ensures efficient pagination by first determining the total count and then retrieving only the required subset of data.
+
+7. Set pagination headers in the response for the client to know the total count and total pages of the filtered results.
+ 
+    Response.Headers.Append("X-Total-Count", totalBooks.ToString());
+    Response.Headers.Append("X-Total-Pages", totalPages.ToString());  

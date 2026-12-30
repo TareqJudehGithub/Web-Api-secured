@@ -1,0 +1,4 @@
+Filtering
+
+Filtering allows you to retrieve a subset of data based on specific criteria. In ASP.NET Core, you can achieve filtering by using query parameters in your endpoints. For example, if you have a collection of books and you want to filter them by genre.
+

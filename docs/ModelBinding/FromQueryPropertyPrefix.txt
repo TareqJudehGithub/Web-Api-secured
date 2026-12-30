@@ -1,0 +1,18 @@
+FromQueryPropertyPrefix explained:
+
+using Microsoft.AspNetCore.Mvc;
+
+namespace LibraryManagement.Api.RequestParameters;
+
+public record BookFilteringParameters(
+  [property: FromQuery(Name = "title")] string? Title,
+  [property: FromQuery(Name = "categoryId")] int? CategoryId,
+  [property: FromQuery(Name = "authorId")] int? AuthorId
+);
+
+Our type is a record and those lines are actually constructor parameters.
+The properties are generated from them automatically.
+So when we write the attribute like this, it gets applied to the constructor parameter, not the property.
+We need to be explicit about where we want it to go and we can do that with the property prefix.
+Now ASP.NET Core applies the attribute to the right place.
+

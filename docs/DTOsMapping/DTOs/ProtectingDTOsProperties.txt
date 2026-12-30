@@ -1,0 +1,15 @@
+Protecting properties with DTOs [JsonPropertyName("PropertyName")]
+The JsonPropertyName attribute can be used in DTO classes to explicitly map JSON properties from the request body to class properties, ensuring that the correct values are bound even if the JSON property names differ from the class property names.
+
+Example:
+
+```csharp
+public class CreateBookDto
+{
+    [JsonPropertyName("Title")]
+    public string Title { get; set; }
+
+    [JsonPropertyName("AuthorIds")]
+    public List<int> AuthorIds { get; set; }
+}
+```
