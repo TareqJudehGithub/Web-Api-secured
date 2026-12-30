@@ -6,6 +6,7 @@ Sorting Implementation
 
   In SortDirection.cs, define the enum for the sorting direction, either ascending or descending.
 
+```csharp
   namespace LibraryManagement.Api.RequestParameters.Enums;
 
   public enum BookSortBy
@@ -21,9 +22,11 @@ Sorting Implementation
     Asc,
     Desc
   }
+```
 
+2. Now, in the RequestParameters folder, and next to the Enums subfolder, create a new record named `SortingParameters.cs`
 
-  2. Now, in the RequestParameters folder, and next to the Enums subfolder, create a new record named `SortingParameters.cs`
+```csharp
   using LibraryManagement.Api.RequestParameters.Enums;
   using Microsoft.AspNetCore.Mvc;
 
@@ -36,7 +39,7 @@ Sorting Implementation
     [FromQuery(Name = "sortDirection")]
     public SortDirection? SortDirection { get; set; } = Enums.SortDirection.Asc;
   }
-
+```
 
 `SortingParameters.cs` explained: 
 
@@ -51,18 +54,21 @@ Without 'struct' and because SortingParameters is generic, sorting was not worki
 3. Now to the BooksController.GetAllBooks method.
   Add  [FromQuery] SortingParameters<BookSortBy> sortingParameters to the method signature of GetAllBooks in BooksController.
 
-     // GET: api/book?PageNumber=1&PageSize=3&sortBy=titles&sortDirection=asc
-    [HttpGet]
-    public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
-    [FromQuery] PaginationParameters pagination,
-    [FromQuery] BookFilteringParameters filteringParameters,
-    [FromQuery] SortingParameters<BookSortBy> sortingParameters
-    )
+```csharp
+  // GET: api/book?PageNumber=1&PageSize=3&sortBy=titles&sortDirection=asc
+  [HttpGet]
+  public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+  [FromQuery] PaginationParameters pagination,
+  [FromQuery] BookFilteringParameters filteringParameters,
+  [FromQuery] SortingParameters<BookSortBy> sortingParameters
+  )
+```
 
   The sorting logic should be below the filtering and above the pagination logic and the query in the GetAllBooks method. This ensures that the results are first filtered according to the specified criteria and then sorted based on the sorting parameters provided by the client. 
 
   Here's the full code:
 
+    ```csharp
   // GET: api/book?PageNumber=1&PageSize=3&sortBy=titles&sortDirection=asc
     [HttpGet]
     public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
@@ -133,9 +139,36 @@ Without 'struct' and because SortingParameters is generic, sorting was not worki
         Response.Headers.Append("X-Total-Pages", totalPages.ToString());
         return Ok(readDto);
     }
-
+  ```
   
 
+
+    Sorting switch query explained:
+    ```csharp
+     query = sortingParameters.SortBy switch
+        {
+            BookSortBy.Title when sortTitleByAsc =>
+                query.OrderBy(book => book.Title),
+
+            BookSortBy.Title =>
+                query.OrderByDescending(book => book.Title),
+
+            BookSortBy.AvailableCopies when sortAvailableCopiesByAsc =>
+                query.OrderBy(book => book.AvailableCopies),
+            BookSortBy.AvailableCopies =>
+                query.OrderByDescending(book => book.AvailableCopies),
+
+            _ => query.OrderBy(book => book.Id)
+        };
+    ```
+
+   The switch expression evaluates the SortBy property of the sortingParameters.
+   For each case, it checks if the sort direction is ascending or descending.
+   If ascending, it orders the query by the specified property in ascending order.
+   If descending, it orders the query by the specified property in descending order.
+   The default case orders the query by the book's Id.
+
+   Note: `when` is used in the switch expression to conditionally apply the ascending order only if the sort direction is ascending.
 
 
 

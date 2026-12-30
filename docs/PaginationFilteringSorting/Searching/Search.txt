@@ -1,0 +1,54 @@
+Search implementation
+
+To implement search functionality, you typically need to:
+1. Capture the search query from the user input.
+2. Filter the dataset based on the search query.
+3. Return the filtered results to the user.
+
+
+1. Creating a SearchParameter record
+  Under RequestParameters folder, create a new record called `SearchParameter` to encapsulate the search query.
+
+    using LibraryManagement.Api.RequestParameters.Enums;
+    using Microsoft.AspNetCore.Mvc;
+
+    namespace LibraryManagement.Api.RequestParameters;
+
+    public record SearchParameter
+    (
+      [property: FromQuery(Name = "searchTitle")] string? searchTitle
+    );
+
+
+2. Next, in BooksController.GetAllBooks method, accept the `SearchParameter` as a query parameter and use it to filter the results.
+
+  // GET: api/book?PageNumber=1&PageSize=3&sortBy=titles&sortDirection=asc
+    [HttpGet]
+    public async Task<ActionResult<List<ReadBookDto>>> GetAllBooks(
+    [FromQuery] PaginationParameters pagination,
+    [FromQuery] BookFilteringParameters filteringParameters,
+    [FromQuery] SortingParameters<BookSortBy> sortingParameters,
+    [FromQuery] SearchParameter searchParameter
+    )
+
+3. Implement the search query right after you define the query variable   and before you execute any filtering or sorting logic.
+
+    var query = _dbContext.Books
+        .Include(book => book.Category)
+        .Include(book => book.Authors)
+        .AsQueryable();
+
+        // Search
+        var searchTitle = searchParameter.searchTitle;
+        if (!string.IsNullOrWhiteSpace(searchTitle))
+        {
+            var lowerCaseSearchTitle = searchTitle.Trim().ToLower();
+            query = query
+                .Where(book => book.Title
+                .ToLower()
+                .Contains(lowerCaseSearchTitle));
+        }
+
+And that's it.
+Notice how we introduced .Trim().ToLower() on both the search query and the book title to ensure a case-insensitive and whitespace-trimmed search. This helps improve the accuracy and reliability of the search functionality.
+
